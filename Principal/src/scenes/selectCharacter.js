@@ -7,7 +7,7 @@ export default class selectCharacter extends Phaser.Scene{
     {
         this.rescale = 0
         this.playerData = this.registry.get('playerData');
-        this.characters = this.cache.json.get('characterData');
+        this.characters = this.registry.get('characterData');
         const TYPE_STYLES = {
             Programming: { color: 0xe7d63c, hex: '#e7d63c'},
             Design:      { color: 0xe74c3c, hex: '#e74c3c'},
@@ -38,7 +38,7 @@ export default class selectCharacter extends Phaser.Scene{
             });
             image.setOrigin(0.5, 0.5)
             button.on('pointerover', ()=> {
-                this.tweens.killTweensOf;
+                this.tweens.killTweensOf(image);
                 const backflip = this.tweens.add({
                     targets: [image],
                     duration: 300,
@@ -66,7 +66,8 @@ export default class selectCharacter extends Phaser.Scene{
         this.playerData.programmingPoints = 0;
         this.playerData.designPoints = 0;
         this.playerData.managementPoints = 0;
-        this.playerData.playerSkillsID = prof.skills;
+        this.playerData.playerSkillsID = [...prof.skills]; //hay que clonarlos para que se modifiquen durante la partida
+        this.playerData.skillsLevels = [...prof.skillsLevels];
         this.scene.start('dialogueScene', {dialogueIndex: 0});
     }
 }

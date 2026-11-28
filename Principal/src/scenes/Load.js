@@ -55,7 +55,10 @@ export default class Load extends Phaser.Scene{
         this.load.json('dialogues', 'dialogues.json') //Todos los diálogos del juego
 
         this.load.start(); 
-        this.load.on('complete', () => {this.registry.set('playerData', this.cache.json.get('playerData')); this.scene.start('startMenu')}); // Esto mira si la escena termino de cargra preguntar a toni si es asi porque los saque con una busqueda rápida
+        this.load.on('complete', () => {
+            this.registry.set('playerData', structuredClone(this.cache.json.get('playerData')));
+            this.registry.set('characterData', structuredClone(this.cache.json.get('characterData'))); 
+            this.scene.start('startMenu')}); // Esto mira si la escena termino de cargra preguntar a toni si es asi porque los saque con una busqueda rápida
 
     }
 

@@ -9,6 +9,7 @@ import RPGScene from "./scenes/RPGScene.js";
 import StartMenu from "./scenes/startMenu.js";
 import selectCharacter from "./scenes/selectCharacter.js";
 import dialogueScene from "./scenes/dialogueScene.js";
+import defeatScene from "./scenes/defeatScene.js";
 let config = {
     parent: 'Juego',
     type: Phaser.AUTO,
@@ -20,7 +21,7 @@ let config = {
     },
     pixelArt: false,
     backgroundColor: '#ff69b4',
-    scene: [Load,MenuScene,ManagementGame,programmingMinigame,minigameEndScene, RPGScene, DesignGame, StartMenu, selectCharacter, dialogueScene],
+    scene: [Load,MenuScene,ManagementGame,programmingMinigame,minigameEndScene, RPGScene, DesignGame, StartMenu, selectCharacter, dialogueScene, defeatScene],
     physics: {
         default: 'arcade', // elegir motor
         arcade: { // propiedades del motor

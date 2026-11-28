@@ -1,4 +1,4 @@
-export default class selectCharacter extends Phaser.Scene{
+export default class dialogueScene extends Phaser.Scene{
     constructor()
     {
         super({key:'dialogueScene'});
@@ -132,7 +132,6 @@ export default class selectCharacter extends Phaser.Scene{
     }
     /**Mete al sprite correspondiente por la derecha */
     enterRightCharacter(characterName) {
-        console.log(characterName)
         this.rightSprite.setTexture(characterName);
         this.rightSprite.setPosition(1350, this.targetY);
         this.rightSprite.setVisible(true);
