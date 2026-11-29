@@ -36,6 +36,8 @@ export default class Load extends Phaser.Scene{
         // Minijuego Design
         this.load.image('obstacles', 'MinijuegoDesign/obstacles.png');
         this.load.image('player', 'MinijuegoDesign/player.png');
+        this.load.image('backgroundMenuChooseMiniGame', 'MinijuegoDesign/BackgroundMenuChooseMiniGame.jpg');
+        this.load.image('BackgroundDesign', 'MinijuegoDesign/backgroundDesign.jpg');
         // Minijuego Programacion
         this.load.spritesheet('playerprog','MinijuegoProgramming/playerprog.png',{frameWidth:64,frameHeight:64});
         this.load.image('objectprog', 'MinijuegoProgramming/objectprog.png');
@@ -51,10 +53,15 @@ export default class Load extends Phaser.Scene{
         this.load.json('levelsData', 'levels.json'); //Compendio de niveles con la lista de los indices de 
         this.load.json('playerData', 'player.json'); // Datos del jugador
         this.load.json('characterData', 'character.json'); // Datos base de los profesores
-            this.load.json('level1', 'levelgestion1.json');
+
+        this.load.json('chat', 'chat.json'); // Mensajes aleatorios del chat
+        this.load.json('dialogues', 'dialogues.json') //Todos los diálogos del juego
 
         this.load.start(); 
-        this.load.on('complete', () => {this.registry.set('playerData', this.cache.json.get('playerData')); this.scene.start('startMenu')}); // Esto mira si la escena termino de cargra preguntar a toni si es asi porque los saque con una busqueda rápida
+        this.load.on('complete', () => {
+            this.registry.set('playerData', structuredClone(this.cache.json.get('playerData')));
+            this.registry.set('characterData', structuredClone(this.cache.json.get('characterData'))); 
+            this.scene.start('startMenu')}); // Esto mira si la escena termino de cargra preguntar a toni si es asi porque los saque con una busqueda rápida
 
     }
 
