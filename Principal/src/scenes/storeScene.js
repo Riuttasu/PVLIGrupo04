@@ -56,6 +56,7 @@ export default class StoreScene extends Phaser.Scene {
         this.Marcos();
         this.TeacherPanel();
         this.MejorasPanel();
+        this.drawOnlyHealthBar();
 
     }
     //metodo que crea el panel de la tienda
@@ -93,6 +94,41 @@ export default class StoreScene extends Phaser.Scene {
 
         //barra de energy
         //no se como ponerlo TnT
+    }
+    drawOnlyHealthBar(){
+        // Borramos la energía
+        this.energyGraphics = this.add.graphics(); //Objeto vacío donde describiremos la forma de la barra
+        const g = this.energyGraphics;
+        g.clear(); 
+        // Preparamos una nueva
+        const bx = 350, by = 50, bw = 260, bh = 80; //posiciones y tamaño de la barra
+        const pct = Phaser.Math.Clamp(this.displayedEnergy / this.maxEnergy, 0, 1); // nos aseguramos que la energía no se desborde
+
+        // Fondo blanco Relleno naranja
+        g.fillStyle(0xffffff, 1);
+        g.fillRect(bx, by, bw, bh);
+        // Relleno naranja
+        g.fillStyle(0xf39c12, 0.85);
+        g.fillRect(bx + 3, by + 3, (bw - 6) * pct, bh - 6);
+        // Borde de la batería
+        g.lineStyle(3, 0xe67e22, 1);
+        g.strokeRect(bx, by, bw, bh);
+
+        // Lineas diagonales como en el GDD a lo celdas de batería
+        g.lineStyle(2, 0xe67e22, 0.5);
+        for (let sx = bx + 15; sx < bx + bw - 10; sx += 18) {
+            g.lineBetween(sx, by + bh - 4, sx + 10, by + 4);
+        }
+        // La punta, la guinda :D
+        g.lineStyle(3, 0xe67e22, 1)
+        g.strokeRect(bx + bw, by + 15, 12, 50);
+
+        // Actualizamos el texto de energía
+        this.energyText = this.add.text(460, 77, '', {
+            font: 'bold 16px Arial',
+            color: '#2c3e50'
+        }).setOrigin(0.5);
+        this.energyText.setText(`Energía: ${this.currentEnergy}/${this.maxEnergy}`);
     }
     //metodo que crea el panel de mejoras
     //tiene los botones de las habilidades (estos tienen que ser botones)
@@ -181,7 +217,6 @@ export default class StoreScene extends Phaser.Scene {
             }
         }).setOrigin(0);
     }
-
     //los marcos que se ven en el fondo de la tienda
     Marcos(){
         this.marcoInfoProfe = this.add.rectangle(0, 0, 310, 210, 0x00120f).setOrigin(0).setStrokeStyle(5, 0xFFFFFF);
@@ -189,5 +224,4 @@ export default class StoreScene extends Phaser.Scene {
         this.marcoMejoras = this.add.rectangle(0, 210, 740, 410, 0x00120f).setOrigin(0).setStrokeStyle(5, 0xFFFFFF);
         this.marcoDescription = this.add.rectangle(740, 0, 360, 620, 0x00120f).setOrigin(0).setStrokeStyle(5, 0xFFFFFF);
     }
-
 }
