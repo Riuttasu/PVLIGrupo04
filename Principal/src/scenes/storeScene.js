@@ -50,7 +50,9 @@ export default class StoreScene extends Phaser.Scene {
         } 
 
         //energia que tiene actualmente el jugador
+        this.maxEnergy = this.playerData.maxHealth; //Energía máxima
         this.currentEnergy = this.playerData.maxHealth;
+        this.displayedEnergy = this.currentEnergy; // Para la animación de la barra
 
         //metodos
         this.Marcos();
@@ -148,44 +150,67 @@ export default class StoreScene extends Phaser.Scene {
         */
 
         for (let i = 0; i < this.skillsList.length;++i){
+            this.color = HABILITY_STATUSES['NotPurchased'].color;
+            this.hex = HABILITY_STATUSES['NotPurchased'].hex
+            for(let j = 0; j < this.currentProf.skills.length; ++j){
+                if (this.currentProf.skills[j] == this.skillsList[i].id){
+                    this.color = HABILITY_STATUSES['Purchased'].color;
+                    this.hex = HABILITY_STATUSES['Purchased'].hex;
+                }
+            }
             if (this.skillsList[i].type == "Management"){
                 let skill = this.add.rectangle(25, 250 + (single * 50), 200, 30, 0x00120f).setOrigin(0).
-                setStrokeStyle(2, HABILITY_STATUSES['NotPurchased'].color);
+                setStrokeStyle(2, this.color);
 
                 let skillText = this.add.text(120, 265 + (single * 50), `${this.skillsList[i].name}`, {
                     font: 'bold 18px Arial',        
-                    color: HABILITY_STATUSES['NotPurchased'].hex
+                    color: this.hex
                 }).setOrigin(0.5);
                 skill.setInteractive();
-                skill.on('pointerdown', ()=> {this.Description(this.skillsList[i].descriptionlarge)});
+                skill.on('pointerover', ()=> {
+                    skill.setFillStyle(0x0d4239)});
+                skill.on('pointerout', ()=> {
+                    skill.setFillStyle(0x00120f)});
+                skill.on('pointerdown', ()=> {
+                    this.Description(this.skillsList[i])});
                 
                 ++single;
                 this.buttonSkill.push(skill);
             }
             else if (this.skillsList[i].type == "Design"){
                 let skill = this.add.rectangle(265, 250 + (you * 50), 200, 30, 0x00120f).setOrigin(0).
-                setStrokeStyle(2, HABILITY_STATUSES['NotPurchased'].color);
+                setStrokeStyle(2, this.color);
 
                 let skillText = this.add.text(360, 265 + (you * 50), `${this.skillsList[i].name}`, {
                     font: 'bold 18px Arial',        
-                    color: HABILITY_STATUSES['NotPurchased'].hex
+                    color: this.hex
                 }).setOrigin(0.5);
                 skill.setInteractive();
-                skill.on('pointerdown', ()=> {this.Description(this.skillsList[i].descriptionlarge)});
+                skill.on('pointerover', ()=> {
+                    skill.setFillStyle(0x0d4239)});
+                skill.on('pointerout', ()=> {
+                    skill.setFillStyle(0x00120f)});
+                skill.on('pointerdown', ()=> {
+                    this.Description(this.skillsList[i])});
 
                 ++you;
                 this.buttonSkill.push(skill);
             }
             else if (this.skillsList[i].type == "Programming"){
                 let skill = this.add.rectangle(505, 250 + (all * 50), 200, 30, 0x00120f).setOrigin(0).
-                setStrokeStyle(2, HABILITY_STATUSES['NotPurchased'].color);
+                setStrokeStyle(2, this.color);
 
                 let skillText = this.add.text(600, 265 + (all * 50), `${this.skillsList[i].name}`, {
                     font: 'bold 18px Arial',        
-                    color: HABILITY_STATUSES['NotPurchased'].hex
+                    color: this.hex
                 }).setOrigin(0.5);
                 skill.setInteractive();
-                skill.on('pointerdown', ()=> {this.Description(this.skillsList[i].descriptionlarge)});
+                skill.on('pointerover', ()=> {
+                    skill.setFillStyle(0x0d4239)});
+                skill.on('pointerout', ()=> {
+                    skill.setFillStyle(0x00120f)});
+                skill.on('pointerdown', ()=> {
+                    this.Description(this.skillsList[i])});
 
                 ++all;
             }
@@ -194,7 +219,7 @@ export default class StoreScene extends Phaser.Scene {
     //metodo que crea el panel de descripcion de la habilidad
     // este metodo es usado cuando se hace click a los botones interactuables
     // esto muestra la descripcion de la habilidad
-    Description(description){
+    Description(skill){
         //primero destruye si ya ha escrito algo
         if (this.descriptionTitle) { // titulo que solo va a poner "DESCRITION"
             this.descriptionTitle.destroy();
@@ -202,20 +227,55 @@ export default class StoreScene extends Phaser.Scene {
         if (this.descriptionText) { // la descripcion de verdad
             this.descriptionText.destroy();
         }
+        if (this.icon) { // la descripcion de verdad
+            this.icon.destroy();
+        }
+
         // titulo
         this.descriptionTitle = this.add.text(920, 75, "DESCRIPTION", {
             font: 'bold 18px Arial',        
             color: '#ffffff',
         }).setOrigin(0.5);
         
+        //icono
+        this.icon = this.add.graphics();
+        this.drawTypeSymbol(this.icon, TYPE_STYLES[skill.type], 1050, 50, 7);
         //descripcion 
-        this.descriptionText = this.add.text(780, 100, description, {
+        this.descriptionText = this.add.text(780, 100, skill.descriptionshort, {
             font: 'bold 18px Arial',        
             color: '#ffffff',
             wordWrap: {
-            width: 200
+            width: 300
             }
         }).setOrigin(0);
+
+        this.botonComprar = this.add.rectangle (920, 500, 200, 30,0x00120f).setOrigin(0.5).
+        setStrokeStyle(2, 0xffffff);
+        this.comprarText = this.add.text(920, 500, "Comprar", {
+            font: 'bold 18px Arial',        
+            color: '#ffffff',
+        }).setOrigin(0.5);
+        this.botonComprar.setInteractive();
+
+        this.botonComprar.on('pointerover', ()=> {
+            this.botonComprar.setFillStyle(0x0d4239)});
+        this.botonComprar.on('pointerout', ()=> {
+            this.botonComprar.setFillStyle(0x00120f)});
+        this.botonComprar.on('pointerdown', ()=> {
+            this.buy(skill)});
+
+    }
+    drawTypeSymbol(graphics, style, x, y, radius) {
+        graphics.clear();
+        graphics.lineStyle(3, style.color, 1);
+        //Con un switchi se dibuja la forma correcta
+        if (style.shape === 'circle') {
+            graphics.strokeCircle(x, y, radius);
+        } else if (style.shape === 'triangle') {
+            graphics.strokeTriangle(x, y - radius, x - radius, y + radius, x + radius, y + radius);
+        } else {
+            graphics.strokeRect(x - radius, y - radius, radius * 2, radius * 2);
+        }
     }
     //los marcos que se ven en el fondo de la tienda
     Marcos(){
@@ -223,5 +283,8 @@ export default class StoreScene extends Phaser.Scene {
         this.marcoInfoEnergy = this.add.rectangle(310, 0, 430, 210, 0x00120f).setOrigin(0).setStrokeStyle(5, 0xFFFFFF);
         this.marcoMejoras = this.add.rectangle(0, 210, 740, 410, 0x00120f).setOrigin(0).setStrokeStyle(5, 0xFFFFFF);
         this.marcoDescription = this.add.rectangle(740, 0, 360, 620, 0x00120f).setOrigin(0).setStrokeStyle(5, 0xFFFFFF);
+    }
+    buy(skill){
+        
     }
 }

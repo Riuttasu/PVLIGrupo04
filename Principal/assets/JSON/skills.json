@@ -7,18 +7,17 @@
     "damage": [25,30],
     "targetType": "single",
     "descriptionshort": "Inflije daño de proframación a un objetivo.",
-    "descriptionlarge ": "Miky desciende de los cielo de EDA para hacer tu algoritmo  más eficiente."
+    "descriptionlarge": "Miky desciende de los cielo de EDA para hacer tu algoritmo  más eficiente."
   },
   {
     "id": "2",
     "name": "Pintura Amarilla",
     "type": "Design",
     "typedamage": "Split Attack",
-
     "damage": [20],
     "targetType": "single",
     "descriptionshort": "Deals damage to all three enemies. The selected enemy takes increased damage, while the others receive a reduced fraction of the original damage.",
-    "descriptionlarge " : "Covers your game with yellow stains so the player doesn't get lost or frustrated."
+    "descriptionlarge": "Covers your game with yellow stains so the player doesn't get lost or frustrated."
   },
   {
     "id": "3",
@@ -39,7 +38,7 @@
     "damage": [3],
     "targetType": "single",
     "descriptionshort": "Freezes the selected enemy in its current position, preventing it from attacking you",
-    "descriptionlarge ": "You shout at your duck in the cafeteria. Everyone stares, but who cares? You've got a mojito and a duck."
+    "descriptionlarge": "You shout at your duck in the cafeteria. Everyone stares, but who cares? You've got a mojito and a duck."
   },
   {
     "id": "5",
@@ -69,7 +68,7 @@
     "damage": [25],
     "targetType": "single",
     "descriptionshort": "Deals design damage to one active enemies.",
-    "descriptionlarge ": "Ask Fede for advice on how to trick players convincingly during the game. He calls NVIDIA's CEO for help."
+    "descriptionlarge": "Ask Fede for advice on how to trick players convincingly during the game. He calls NVIDIA's CEO for help."
   },
   {
     "id": "8",
@@ -99,7 +98,7 @@
     "damage": [40],
     "targetType": "single",
     "descriptionshort": "Deals super effective management  damage to one active enemies.",
-    "descriptionlarge " : "Overwhelmed by the lack of help, Arturo arrives with his goblins to organize your project. You've never seen such a tidy Product Backlog!"
+    "descriptionlarge": "Overwhelmed by the lack of help, Arturo arrives with his goblins to organize your project. You've never seen such a tidy Product Backlog!"
   },
   {
     "id": "11",
@@ -109,7 +108,7 @@
     "damage": [10],
     "targetType": "single",
     "descriptionshort": "Seleciona una casilla para que reciba daño constante durante x turnos",
-    "descriptionlarge " : "Vas a la cafeteria y en la maquina caen DOS PEDAZOS DE BOLSAS CHOCOBOMBS es hora de atacar"
+    "descriptionlarge": "Vas a la cafeteria y en la maquina caen DOS PEDAZOS DE BOLSAS CHOCOBOMBS es hora de atacar"
   }
 
 ]
