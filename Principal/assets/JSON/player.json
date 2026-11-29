@@ -1,9 +1,10 @@
 {
-    "characterID": 1,
+    "characterID": 2,
     "level": 1,
     "maxHealth": 100,
     "programmingPoints": 0,
     "designPoints": 0,
     "managementPoints": 0,
-    "playerSkillsID":[0,1,2,3,4]
+    "playerSkillsID":[],
+    "skillsLevels":[]
 }
