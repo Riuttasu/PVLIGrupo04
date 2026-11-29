@@ -53,6 +53,7 @@ export default class Load extends Phaser.Scene{
         this.load.json('levelsData', 'levels.json'); //Compendio de niveles con la lista de los indices de 
         this.load.json('playerData', 'player.json'); // Datos del jugador
         this.load.json('characterData', 'character.json'); // Datos base de los profesores
+      this.load.json('levelsGestion', 'levelgestion1.json'); // Datos base de los profesores
 
         this.load.json('chat', 'chat.json'); // Mensajes aleatorios del chat
         this.load.json('dialogues', 'dialogues.json') //Todos los diálogos del juego

@@ -10,23 +10,37 @@ export default class ManagementGame extends Phaser.Scene{
    // diversas bolas hacia arriba y conseguir juntar 3 del mismo color, al conseguirlo  se eliminarán las bolas y  conseguira puntos, el juego se pasa al llegar al objetivo previsto
 init(datos)
 {
-    this.nombreNivel = datos.nivel; //  Consigo los datos del nivel
+   this.playerData = this.registry.get('playerData');
 }
   LeerArchivo()
 {
-    let datos = this.cache.json.get(this.nombreNivel); // cambiar
-    let nivel = datos.level; // Consigo el nivel 
-    if (nivel == null)
-    {
-      this.LevelRandom(); 
+    let levels = this.cache.json.get('levelsGestion'); 
+     let IdLevel = this.playerData.level; 
+     let LevelSelected = null; 
+let i = 0; 
+while(i<levels.length)
+{
+   if(levels[i].id == IdLevel && LevelSelected == null)
+   {
+    LevelSelected = levels[i]; 
+   }
+   i++; 
+}
+  if (LevelSelected == null)  
+  {
+     this.LevelRandom(); 
       return; 
-    }
+  }
 
-    for(let f = 0; f < nivel.length; f++) // lo relleno
+   this.nivel = LevelSelected.Level; 
+   console.log(this.nive + " " + LevelSelected.Level);
+   this.limit = LevelSelected.Time; 
+
+    for(let f = 0; f < this.nivel.length; f++) // lo relleno
     {
-        for(let c = 0; c < nivel[f].length; c++)
+        for(let c = 0; c < this.nivel[f].length; c++)
         {
-            let color = nivel[f][c];
+            let color = this.nivel[f][c];
 
             let ball = new Ball(this, 0, 0, 0, color, 0);
 
@@ -172,7 +186,8 @@ init(datos)
         Background.setOrigin(0,0);  //Pongo su origen en el 0
         Background.setDisplaySize(1100,620);
       
-        this.cont = 0; // Contador para el tiempo;
+        
+        this.nivel //Nivel en el que estoy
         this.limit = 1800 // Tiempo expresado en segundos // esto se leria de un archivo mejor
         this.player =  new Player(this,500,400,'player');
 
@@ -320,8 +335,11 @@ init(datos)
 
     }
 
-    update()
+    update(dt)
     {
+      this.limit-= dt/1000;
+        if (this.minigameTime <= 0) { this.EndMinigame(false);}; 
+
       if (this.info.Score == this.Goat)
       {
          this.scene.launch('minigameEndScene', {
