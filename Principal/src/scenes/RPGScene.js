@@ -20,8 +20,14 @@ export default class RPGScene extends Phaser.Scene {
         this.levelKey = data.levelKey || 'level1';
         //Guardamos el playerData del registro 
         this.playerData = this.registry.get('playerData');
-        //this.playerData.characterID = 0; //Debug para elegir el profe 
-        this.playerData.maxHealth = 1000;
+        //Debug para elegir el profe con o sin mejoras
+        //this.playerData.characterID = 0; 
+        //this.playerData.maxHealth = 100;
+        //this.playerData.skillsLevels[0]++;
+        //this.playerData.skillsLevels[2]++;
+        //this.playerData.skillsLevels[1]++;
+        //this.playerData.skillsLevels[3]++;
+        //this.playerData.playerSkillsID.push(7)  
         this.cooldown = 0;
         this.turns = 1;
         this.isEnemyTurn = false;
@@ -34,7 +40,7 @@ export default class RPGScene extends Phaser.Scene {
 
         //Guardamos en variables los jsons
         this.messagesList = this.cache.json.get('chat');
-        const skills = this.cache.json.get('skillsData').map(data => new Skill(data));
+        const skills = this.cache.json.get('skillsData').map(data => new Skill(data, this.playerData.skillsLevels[0]));
         this.skillsList = []; 
         //Asignamos a la lista de habilidades de la batalla las habilidades que tiene el jugador en su json
         for (let i = 0; i < this.playerData.playerSkillsID.length; i++) {
@@ -44,7 +50,7 @@ export default class RPGScene extends Phaser.Scene {
         const levelsData = this.cache.json.get('levelsData'); 
         this.enemyQueue = [...levelsData[this.playerData.level - 1]]; //LLeva los indices de los enemigos del nivel del jugador
         //El character lo necestimos para el sprite y el nombre del profe
-        const characters = this.cache.json.get('characterData');
+        const characters = this.registry.get('characterData')
         this.currentProf = characters[this.playerData.characterID % 3];
 
         // Estado del combate
@@ -159,9 +165,9 @@ export default class RPGScene extends Phaser.Scene {
     /** Pinta la barra de energia y las barras de progreso con los datos concretos*/
     updateHealthBar() {
         //Animacion de barra
-        this.tweens.killTweensOf(this);
+        this.tweens.killTweensOf(this.aniHealtBar);
         //(Info de un blog de por ahí) Es un tween que se hace el método del onUpdate tanto con la versión inicial como la actualizada
-        this.tweens.add({
+        this.aniHealtBar = this.tweens.add({
             targets: this, 
             displayedEnergy: this.currentEnergy,
             duration: 400,
@@ -596,6 +602,7 @@ export default class RPGScene extends Phaser.Scene {
         this.input.keyboard.on('keydown-Z', () => this.handleConfirm());
         this.input.keyboard.on('keydown-ENTER', () => this.handleConfirm());
         this.input.keyboard.on('keydown-ESC', () => this.cancelTargetSelection());
+        this.input.keyboard.on('keydown-Q', ()=>{this.scene.start('defeatScene')});
     }
     /** Si pulsa ESC y está seleccionando el enemigo al que atacar, deja de hacerlo */
     cancelTargetSelection() {
@@ -882,7 +889,7 @@ export default class RPGScene extends Phaser.Scene {
             // Tras un ratin, vuelve al menú
             this.time.delayedCall(4000, () => {
                 //this.playerData.characterID++; //Debug para ver a todos los profes en combate
-                this.scene.start('MenuScene');
+                this.scene.start('dialogueScene', {dialogueIndex: 1});
             });
         }
         else if (this.currentEnergy <= 0 && !this.isGameOver) {
@@ -898,7 +905,7 @@ export default class RPGScene extends Phaser.Scene {
             }).setOrigin(0.5);
             //Tras un ratín vuelve al menú
             this.time.delayedCall(3000, () => {
-                this.scene.start('MenuScene', { isWin: false, backgroundScene: 'RPGScene' });
+                this.scene.start('defeatScene', { isWin: false, backgroundScene: 'RPGScene' });
             });
         }
     }

@@ -1,10 +1,10 @@
 export default class Skill {
-    constructor(skillData) {
+    constructor(skillData, level) {
         this.id = skillData.id;
         this.name = skillData.name;
         this.type = skillData.type;
         this.typedamage = skillData.typedamage
-        this.damage = skillData.damage;
+        this.damage = skillData.damage[level];
         this.targetType = skillData.targetType; // "single" o "all"
         this.descriptionshort = skillData.descriptionshort;
         this.descriptionlarge = skillData.descriptionlarge;
