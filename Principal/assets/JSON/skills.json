@@ -1,17 +1,17 @@
 [
   {
     "id": "1",
-    "name": "Ask Miki for help",
+    "name": "Pedir ayuda a Miky",
     "type": "Programming",
     "typedamage": "basic",
     "damage": [25,30],
     "targetType": "single",
-    "descriptionshort": "Deals programming damage to one target.",
-    "descriptionlarge": "Miki descends from the heavens of EDA to make your algorithm more efficient."
+    "descriptionshort": "Inflije daño de proframación a un objetivo.",
+    "descriptionlarge": "Miky desciende de los cielo de EDA para hacer tu algoritmo  más eficiente."
   },
   {
     "id": "2",
-    "name": "Yellow Paint",
+    "name": "Pintura Amarilla",
     "type": "Design",
     "typedamage": "Split Attack",
     "damage": [20],
@@ -21,7 +21,7 @@
   },
   {
     "id": "3",
-    "name": "Talk About Your Feelings",
+    "name": "Hablar de tus sentimientos",
     "type": "Management",
     "typedamage": "Restoration",
     "damage": [15],
@@ -32,7 +32,7 @@
   
   {
     "id": "4",
-    "name": "Duck",
+    "name": "Patos",
     "type": "Management",
     "typedamage": "Freeze",
     "damage": [3],
@@ -72,7 +72,7 @@
   },
   {
     "id": "8",
-    "name": "Kidnap Camilo",
+    "name": "Secuestrar a Camilo",
     "type": "Design",
     "typedamage": "Effective",
     "damage": [40],
@@ -101,13 +101,14 @@
     "descriptionlarge": "Overwhelmed by the lack of help, Arturo arrives with his goblins to organize your project. You've never seen such a tidy Product Backlog!"
   },
   {
-      "id": "11",
-      "name": "U n a M I N A",
-      "type": "Management",
-      "typedamage": "Bomb",
-      "damage": [10],
-      "targetType": "single",
-      "descriptionshort": "Mete bomba",
-      "descriptionlarge": "El Youtuber Pazos64 lo dice de una manera muy divertida"
+    "id": "11",
+    "name": "Chocobombs",
+    "type": "Management",
+    "typedamage": "Bomb",
+    "damage": [10],
+    "targetType": "single",
+    "descriptionshort": "Seleciona una casilla para que reciba daño constante durante x turnos",
+    "descriptionlarge": "Vas a la cafeteria y en la maquina caen DOS PEDAZOS DE BOLSAS CHOCOBOMBS es hora de atacar"
   }
+
 ]
