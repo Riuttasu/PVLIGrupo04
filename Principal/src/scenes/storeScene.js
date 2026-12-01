@@ -32,6 +32,19 @@ export default class StoreScene extends Phaser.Scene {
     }
     create(){
         // varialbles
+        
+        //La musica
+        this.musicBackground = this.sound.add('shopsong', { //La configuro como que al llegar al final se repite y con su volumen
+            loop: true,
+            volume: 0.2
+        }); 
+        this.musicBackground.play();  //La enciendo
+
+        //Efectos de sonido
+       
+       
+
+
         //jugador actual (esto esta en el json de characterData)
         const characters = this.cache.json.get('characterData');
         this.currentProf = characters[this.playerData.characterID ];
@@ -163,7 +176,27 @@ export default class StoreScene extends Phaser.Scene {
         3. escribe el nombre de la habilidad
         4. hacer que si haces click al método, aparezca la descripcion (mas detalles en el metodo description(description))
         */
+        // Título DISEÑO
+        let design = this.add.rectangle(265, 230, 200, 35, 0xff69b4).setOrigin(0);
+        let designText = this.add.text(365, 247, "DISEÑO", {
+        font: 'bold 18px Arial',
+        color: '#ffffff'
+        }).setOrigin(0.5);
 
+       // Título PROGRAMACIÓN
+       let program = this.add.rectangle(505, 230, 200, 35, 0xe7d63c).setOrigin(0);
+       let programText = this.add.text(605, 247, "PROGRAMACIÓN", {
+        font: 'bold 18px Arial',
+       color: '#ffffff'
+       }).setOrigin(0.5);
+
+      // Título GESTIÓN
+      let management = this.add.rectangle(25, 230, 200, 35, 0x2ecc71).setOrigin(0);
+      let managementText = this.add.text(125, 247, "GESTIÓN", {
+      font: 'bold 18px Arial',
+      color: '#ffffff'
+      }).setOrigin(0.5);
+      
         for (let i = 0; i < this.skillsList.length;++i){
             this.color = HABILITY_STATUSES['NotPurchased'].color;
             this.hex = HABILITY_STATUSES['NotPurchased'].hex
@@ -174,10 +207,11 @@ export default class StoreScene extends Phaser.Scene {
                 }
             }
             if (this.skillsList[i].type == "Management"){
-                let skill = this.add.rectangle(25, 250 + (single * 50), 200, 30, 0x00120f).setOrigin(0).
+                let skill = this.add.rectangle(25, 280 + (single * 50), 200, 30, 0x00120f).setOrigin(0).
+            
                 setStrokeStyle(2, this.color);
 
-                let skillText = this.add.text(120, 265 + (single * 50), `${this.skillsList[i].name}`, {
+                let skillText = this.add.text(120, 290 + (single * 50), `${this.skillsList[i].name}`, {
                     font: 'bold 16px Arial',        
                     color: this.hex
                 }).setOrigin(0.5);
@@ -193,10 +227,10 @@ export default class StoreScene extends Phaser.Scene {
                 this.buttonSkill.push(skill);
             }
             else if (this.skillsList[i].type == "Design"){
-                let skill = this.add.rectangle(265, 250 + (you * 50), 200, 30, 0x00120f).setOrigin(0).
+                let skill = this.add.rectangle(265, 280 + (you * 50), 200, 30, 0x00120f).setOrigin(0).
                 setStrokeStyle(2, this.color);
 
-                let skillText = this.add.text(360, 265 + (you * 50), `${this.skillsList[i].name}`, {
+                let skillText = this.add.text(360, 290 + (you * 50), `${this.skillsList[i].name}`, {
                     font: 'bold 16px Arial',        
                     color: this.hex
                 }).setOrigin(0.5);
@@ -212,10 +246,10 @@ export default class StoreScene extends Phaser.Scene {
                 this.buttonSkill.push(skill);
             }
             else if (this.skillsList[i].type == "Programming"){
-                let skill = this.add.rectangle(505, 250 + (all * 50), 200, 30, 0x00120f).setOrigin(0).
+                let skill = this.add.rectangle(505, 280 + (all * 50), 200, 30, 0x00120f).setOrigin(0).
                 setStrokeStyle(2, this.color);
 
-                let skillText = this.add.text(600, 265 + (all * 50), `${this.skillsList[i].name}`, {
+                let skillText = this.add.text(600, 290 + (all * 50), `${this.skillsList[i].name}`, {
                     font: 'bold 16px Arial',        
                     color: this.hex
                 }).setOrigin(0.5);
@@ -305,6 +339,11 @@ export default class StoreScene extends Phaser.Scene {
         // añadir a la lista de habilidades del profe la nueva habilidad
         this.currentProf.skills.push(skill.id);
         console.log(this.currentProf.skills);
+
+        //Reproducimos sonido de compra
+          this.sound.play('getskill', {
+        volume: 0.5
+    });
         // cambiar el color del rectangulo
         rect.setStrokeStyle(2, HABILITY_STATUSES['Purchased'].color);
         text.setColor(HABILITY_STATUSES['Purchased'].hex);

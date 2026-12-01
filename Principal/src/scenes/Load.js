@@ -28,6 +28,10 @@ export default class Load extends Phaser.Scene{
         this.load.image('Toni', 'Prof/Toni.png');
         this.load.image('Pablo', 'Prof/Pablo.png');
         this.load.image('Ruben', 'Prof/Ruben.png');
+          //shop
+         this.load.image("designPanel",'Shop/desingpanel.png' );
+           this.load.image("managementPanel",'Shop/gestpanel.png' );
+             this.load.image("programmingPanel",'Shop/programpanel.png' );
         // Minijuego Gestion 
         this.load.image('BackgroundManagment', 'MinijuegoManagement/FondoGestion.jpg');
         this.load.image('Player', 'MinijuegoManagement/Player.png');
@@ -56,6 +60,13 @@ export default class Load extends Phaser.Scene{
 
         this.load.json('chat', 'chat.json'); // Mensajes aleatorios del chat
         this.load.json('dialogues', 'dialogues.json') //Todos los diálogos del juego
+
+    
+
+        //Musica
+         this.load.setPath("../Principal/assets/AUD/")
+          this.load.audio("shopsong", 'shop.mp3')
+            this.load.audio("getskill", 'getskill.mp3')
 
         this.load.start(); 
         this.load.on('complete', () => {
