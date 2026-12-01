@@ -1,35 +1,39 @@
-export default class Player extends Phaser.GameObjects.Sprite{
+export default class Player extends Phaser.GameObjects.Container{
 
     constructor(scene,x,y)
     {
-        super(scene,x,y,'Arrow')
+        super(scene,x,y)
+
+        this.arrow= scene.add.image(0,-100,'Arrow'); 
+        this.profe = scene.add.image(0,500,'Player'); 
+        this.add([this.arrow, this.profe]); 
         scene.add.existing(this);
-        this.setScale(0.5);
-       
-      this.angleFlecha = -90;
-       this.angle=-this.angleFlecha;
-      this.key = this.scene.input.keyboard.addKeys('W,A,D');
+
         this.setScale(0.2);
+        this.profe.setScale(2);
+       
+      this.angleFlecha = 0;
+      this.arrow.setAngle(this.angleFlecha); // para girar solo la flecha
+      this.key = this.scene.input.keyboard.addKeys('W,A,D');
+        
       
     }
     move()
+{
+    if (this.key.A.isDown)
     {
-       if (this.key.A.isDown)
-        {
         this.angleFlecha -= 2;
-        }
+    }
     else if (this.key.D.isDown)
-       {
+    {
         this.angleFlecha += 2;
-       }
+    }
 
     if (this.angleFlecha >= -180 && this.angleFlecha <= 0)
-       {
-        this.angle = this.angleFlecha;
-       }
-    
-     
+    {
+        this.arrow.setAngle(this.angleFlecha);
     }
+}
 
     init()
     {
