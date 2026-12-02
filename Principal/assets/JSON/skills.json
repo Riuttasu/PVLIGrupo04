@@ -29,7 +29,6 @@
     "descriptionshort": "You recover part of your aura.",
     "descriptionlarge": "You sit down and talk to your duck about life's difficulties and problems."
   },
-  
   {
     "id": "4",
     "name": "Patos",
@@ -42,7 +41,7 @@
   },
   {
     "id": "5",
-    "name": "Recursion",
+    "name": "Recursión",
     "type": "Programming",
     "typedamage": "Double Attack",
     "damage": [15],
@@ -110,5 +109,4 @@
     "descriptionshort": "Seleciona una casilla para que reciba daño constante durante x turnos",
     "descriptionlarge": "Vas a la cafeteria y en la maquina caen DOS PEDAZOS DE BOLSAS CHOCOBOMBS es hora de atacar"
   }
-
 ]
