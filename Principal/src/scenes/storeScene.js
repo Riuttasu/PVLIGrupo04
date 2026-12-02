@@ -54,6 +54,18 @@ export default class StoreScene extends Phaser.Scene {
         this.designPoints = this.playerData.designPoints;
         this.programmingPoints = this.playerData.programmingPoints;
 
+// PUNTOS DE PRUEBA
+this.playerData.managementPoints = 100;
+this.playerData.programmingPoints = 100;
+this.playerData.designPoints = 100;
+
+// Actualizamos las variables de la tienda
+this.managementPoints = this.playerData.managementPoints;
+this.programmingPoints = this.playerData.programmingPoints;
+this.designPoints = this.playerData.designPoints;
+
+
+
         //habilidades existentes en el JSON
         const skills = this.cache.json.get('skillsData').map(data => new Skill(data));
         //lista de habilidades que tiene el jugador
@@ -85,7 +97,7 @@ export default class StoreScene extends Phaser.Scene {
             this.salir.setFillStyle(0x0d4239)});
         this.salir.on('pointerout', ()=> {
             this.salir.setFillStyle(0x00120f)});
-        this.salir.on('pointerdown', ()=> {
+        this.salir.on('pointerdown', ()=> { this.musicBackground.stop();
            this.scene.start('MenuScene');});
 
     }
@@ -124,7 +136,51 @@ export default class StoreScene extends Phaser.Scene {
 
         //barra de energy
         //no se como ponerlo TnT
+          this.managementButton = this.add.circle(  680, 90, 20, 0x00120f).setStrokeStyle(2, 0x2ecc71);
+
+         this.managementButtonText = this.add.text(  680, 90, "+", {
+        font: 'bold 25px Arial',
+        color: '#2ecc71'
     }
+).setOrigin(0.5);
+
+this.managementButton.setInteractive(); 
+
+this.managementButton.on('pointerdown', () =>{ this.upgradeManagement(); })
+
+  }
+
+upgradeManagement()
+{
+    console.log("holaaaaaa")
+    let cost = 10;
+    if(this.managementPoints < cost)
+    {
+        console.log("jaen")
+        return; 
+    }
+
+     console.log("Murcia")
+    this.managementPoint -= cost; 
+  // aumentamos el aura
+    this.maxEnergy +=10; 
+    this.currentEnergy += 10; 
+    this.displayedEnergy += 10; 
+
+     //Reproducimos sonido de compra
+          this.sound.play('getskill', {
+        volume: 0.5}); 
+
+    this.managementText.setText(`${this.managementPoints}`); 
+
+    this.energyGraphics.clear(); 
+    this.drawOnlyHealthBar(); 
+
+
+}
+
+
+
     drawOnlyHealthBar(){
         // Borramos la energía
         this.energyGraphics = this.add.graphics(); //Objeto vacío donde describiremos la forma de la barra
@@ -160,6 +216,15 @@ export default class StoreScene extends Phaser.Scene {
         }).setOrigin(0.5);
         this.energyText.setText(`Energía: ${this.currentEnergy}/${this.maxEnergy}`);
     }
+
+    
+
+
+
+
+
+
+
     //metodo que crea el panel de mejoras
     //tiene los botones de las habilidades (estos tienen que ser botones)
     MejorasPanel(){
@@ -291,7 +356,7 @@ export default class StoreScene extends Phaser.Scene {
         this.drawTypeSymbol(this.icon, TYPE_STYLES[skill.type], 1050, 50, 7);
         //descripcion 
         this.descriptionText = this.add.text(780, 100, 
-            `Tipo: ${skill.type}\nObjetivo: ${skill.targetType}\n\n${skill.descriptionshort}`
+            `Tipo: ${skill.type}\nObjetivo: ${skill.targetType}\n\n${skill.descriptionshort}\n\n${skill.descriptionlarge}\n\nCoste: ${skill.cost}\n`
             , {
             font: 'bold 14px Arial',        
             color: '#ffffff',
@@ -336,6 +401,37 @@ export default class StoreScene extends Phaser.Scene {
         this.marcoDescription = this.add.rectangle(740, 0, 360, 620, 0x00120f).setOrigin(0).setStrokeStyle(5, 0xFFFFFF);
     }
     buy(skill, rect, text){
+
+
+        let point = 0;
+        let cost = skill.cost;
+
+     // Miramos si ya tienes la habilidad
+     if(this.currentProf.skills.includes(skill.id))
+     {
+      point = this.designPoints
+      if(point>= skill.cost)
+      {
+        this.designPoints -= cost; 
+         // Aqui tendriamos que cambiarlo del archivo
+         this.designText.setText(`${this.designPoints}`);
+          console.log("Habilidad mejorada");
+      }
+      else{return}
+     }
+     else{
+        point = this.programmingPoints;
+      if(point>= skill.cost)
+      {
+         this.programmingPoints -= cost; 
+         // Aqui tendriamos que cambiarlo del archivo
+         this.managementText.setText(`${this.managementPoints}`);
+          console.log("Habilidad comprada");
+      }
+      else{return}
+     }
+
+
         // añadir a la lista de habilidades del profe la nueva habilidad
         this.currentProf.skills.push(skill.id);
         console.log(this.currentProf.skills);
