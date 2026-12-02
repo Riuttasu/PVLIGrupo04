@@ -26,7 +26,7 @@ export default class MenuChooseMiniGame extends Phaser.Scene {
 
         //titulo
         let textTitle =
-        new Phaser.GameObjects.Text(this, this.scale.width / 2, 100, "ELIGE UN MINIJUEGO", { fontFamily: 'Georgia, "Goudy Bookletter 1911", Times, serif' });
+        new Phaser.GameObjects.Text(this, this.scale.width / 3.5, 100, "ELIGE UN MINIJUEGO", { fontFamily: 'Georgia, "Goudy Bookletter 1911", Times, serif' });
         textTitle.setOrigin(0.5, 0.5);
         textTitle.setScale(2, 2);
         textTitle.setStroke('#000000', 6)
