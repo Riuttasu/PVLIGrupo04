@@ -39,7 +39,8 @@ export default class MenuChooseMiniGame extends Phaser.Scene {
 
         //titulo
         let textTitle =
-        new Phaser.GameObjects.Text(this, this.scale.width / 3.5, 100, "ELIGE UN MINIJUEGO", { fontFamily: 'Georgia, "Goudy Bookletter 1911", Times, serif' });
+        new Phaser.GameObjects.Text(this, this.scale.width / 3.5, 100, "ELIGE UN MINIJUEGO", 
+        { fontFamily: 'Georgia, "Goudy Bookletter 1911", Times, serif' });
         textTitle.setOrigin(0.5, 0.5);
         textTitle.setScale(2, 2);
         textTitle.setStroke('#000000', 6)
@@ -148,7 +149,9 @@ export default class MenuChooseMiniGame extends Phaser.Scene {
         const descriptionCard = this.add.rectangle(0, 0, 350, 600, 10, 0xdfe6e9);
         descriptionCard.setStrokeStyle(5, TYPE_STYLES.Programming.color);
 
-        this.DescriptionText = this.add.text(0, 0, 
+        this.imgProg = this.add.image(0, -175, 'ProgramingMinigame').setDisplaySize(300, 200);
+
+        this.DescriptionText = this.add.text(0, 50, 
             "Minijuego de Programación:\nEste minijuego mejora tus habilidad de programación.\n\nControles:\nPulsa las teclas A, D para moverte", {
             font: 'bold 18px Arial',        
             color: '#ffffff',
@@ -156,7 +159,7 @@ export default class MenuChooseMiniGame extends Phaser.Scene {
                 width: 330
             }
         }).setOrigin(0.5);
-        this.DescriptionContainer.add([descriptionCard, this.DescriptionText]);
+        this.DescriptionContainer.add([descriptionCard, this.DescriptionText, this.imgProg]);
     }
 
     //descripcion del minijuego de diseño
@@ -165,7 +168,9 @@ export default class MenuChooseMiniGame extends Phaser.Scene {
         const descriptionCard = this.add.rectangle(0, 0, 350, 600, 10, 0xdfe6e9);
         descriptionCard.setStrokeStyle(5, TYPE_STYLES.Design.color);
 
-        this.DescriptionText = this.add.text(0, 0, 
+        this.imgDesign = this.add.image(0, -175, 'DesignMinigame').setDisplaySize(300, 200);
+
+        this.DescriptionText = this.add.text(0, 50, 
             "Minijuego de Diseño:\nEste minijuego mejora tus habilidad de diseño.\n\nControles:\nPulsa la tecla espaciadora para saltar", {
             font: 'bold 18px Arial',        
             color: '#ffffff',
@@ -173,14 +178,17 @@ export default class MenuChooseMiniGame extends Phaser.Scene {
                 width: 330
             }
         }).setOrigin(0.5);
-        this.DescriptionContainer.add([descriptionCard, this.DescriptionText]);
+        this.DescriptionContainer.add([descriptionCard, this.DescriptionText, this.imgDesign]);
     }
     //descripcion del minijuego de gestión
     DescriptionManagement(){
         this.DescriptionContainer = this.add.container(900, 310);
         const descriptionCard = this.add.rectangle(0, 0, 350, 600, 10, 0xdfe6e9);
         descriptionCard.setStrokeStyle(5, TYPE_STYLES.Management.color);
-        this.DescriptionText = this.add.text(0, 0, 
+
+        this.imgManagement = this.add.image(0, -175, 'ManagementMinigame').setDisplaySize(300, 200);
+
+        this.DescriptionText = this.add.text(0, 50, 
             "Minijuego de Gestión:\nEste minijuego mejora tus habilidad de gestión.\n\nControles:\nPulsa las teclas...", {
             font: 'bold 18px Arial',        
             color: '#ffffff',
@@ -188,6 +196,6 @@ export default class MenuChooseMiniGame extends Phaser.Scene {
                 width: 330
             }
         }).setOrigin(0.5);
-        this.DescriptionContainer.add([descriptionCard, this.DescriptionText]);
+        this.DescriptionContainer.add([descriptionCard, this.DescriptionText, this.imgManagement]);
     }
 }
