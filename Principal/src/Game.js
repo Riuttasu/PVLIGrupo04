@@ -12,7 +12,6 @@ import selectCharacter from "./scenes/selectCharacter.js";
 import StoreScene from "./scenes/storeScene.js";
 import dialogueScene from "./scenes/dialogueScene.js";
 import defeatScene from "./scenes/defeatScene.js";
-import MenuChooseMiniGame from "./scenes/MenuChooseMiniGame.js";
 
 let config = {
     parent: 'Juego',

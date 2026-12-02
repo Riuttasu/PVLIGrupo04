@@ -1,9 +1,20 @@
-/**esta es una escena que sirve para elegir el minijuego */
+/**esta es una escena que sirve para elegir el minijuego:
+ * nos enseña las estadisisticas del personaje, la foto del profe.
+ * están los botones para elegir el minijuego y te lleva a las escenas correspondientes al hacer click en el boton.
+ * Si pasas el ratón por encima de cada boton te sale una descripcion del minijuego:
+ * - qué hace.
+ * - los controles.
+ * - y una imagen de como se va a ver el minijuego.
+ * Se añadirá un fondo.
+*/
+
+// estos son los colores que se van a usar para cada tipo.
 const TYPE_STYLES = {
     Programming: { color: 0xe7d63c, hex: '#e7d63c', shape: 'circle', label: 'Prog.' },
     Design:      { color: 0xe74c3c, hex: '#e74c3c', shape: 'triangle', label: 'Desi.' },
     Management:  { color: 0x2ecc71, hex: '#2ecc71', shape: 'square', label: 'Mang.' }
 };
+
 export default class MenuChooseMiniGame extends Phaser.Scene {
     constructor() {
         super({key: 'MenuChooseMiniGame'});
@@ -14,10 +25,11 @@ export default class MenuChooseMiniGame extends Phaser.Scene {
     create() {
 
         //fondo de la escena
-         //Fondo moradito, ya no es moradito, ahora es emo
+        //Fondo moradito, ya no es moradito, ahora es emo
         this.cameras.main.setBackgroundColor('#00120f');
 
-         const characters = this.cache.json.get('characterData');
+        //Cogemos la informacion del personaje actual del juego 
+        const characters = this.cache.json.get('characterData');
         this.currentProf = characters[this.playerData.characterID ];
 
         //la energia de cada tipo:
@@ -33,12 +45,15 @@ export default class MenuChooseMiniGame extends Phaser.Scene {
         textTitle.setStroke('#000000', 6)
         this.add.existing(textTitle);
 
+        //metodos
         this.ButtonMinigame();
         this. Stadistics();
         this.TeacherPhoto();
         
     }
-    // Crea los botones para elegir el minijuego y sus descripciones
+    // Crea los botones para elegir el minijuego
+    // y que se puedan interacuar con ellos 
+    // (mira los q hay en la descripcion de arriba para saber que hacen los botones).
     ButtonMinigame(){
         //boton para ir al minijuego de gestion
         let BotonManagement = this.add.rectangle(550,400,250,50,0x2ecc71).setStrokeStyle(4, 0x000000);
@@ -75,30 +90,36 @@ export default class MenuChooseMiniGame extends Phaser.Scene {
         BotonManagement.on('pointerdown', ()=>{this.scene.start('ManagementGame')}) // usamos flechi inportante ehhhh
         Botonprogramming.on('pointerdown', ()=>{this.scene.start('programmingMinigame')}) // usamos flechi inportante ehhhh
         BotonDesign.on('pointerdown', ()=>{this.scene.start('DesignGame')}) // usamos flechi inportante ehhhh
+        
         //que al pasar el mouse por encima del boton que salga la descripcion del minijuego
         BotonManagement.on('pointerover', ()=>{this.DescriptionManagement()})
         Botonprogramming.on('pointerover', ()=>{this.DescriptionProgramming()})
         BotonDesign.on('pointerover', ()=>{this.DescriptionDesign()})
+        
         //que al quitar el mouse del boton que desaparezca la descripcion del minijuego
         BotonManagement.on('pointerout', ()=>{this.DescriptionContainer.destroy()})
         Botonprogramming.on('pointerout', ()=>{this.DescriptionContainer.destroy()})
         BotonDesign.on('pointerout', ()=>{this.DescriptionContainer.destroy()})
     }
+    
     //Crea las barras de estadisticas de cada tipo 
     Stadistics(){
         this.profStadisticsContainer = this.add.container(900, 100);
         
+        //Crea la capsula 
         this.StadisticsDesign = this.add.rectangle(250, 475, 40, 200, 0xffffff).setStrokeStyle(4, TYPE_STYLES.Design.color);
         this.StadisticsManagement = this.add.rectangle(310, 475, 40, 200, 0xffffff).setStrokeStyle(4, TYPE_STYLES.Management.color);
         this.StadisticsProgrammings = this.add.rectangle(370, 475, 40, 200, 0xffffff).setStrokeStyle(4, TYPE_STYLES.Programming.color);
 
-        //TODO: hacer que la barra de energia se llene dependiendo de los puntos del jugador
-        this.BarraDesign = this.add.rectangle(230, 575, 40, this.designPoints*2, 0xf29f96).setOrigin(0, 1);
-        this.BarraManagement = this.add.rectangle(290, 575, 40, this.managementPoints*2, 0x87ecb1).setOrigin(0, 1);
-        this.BarraProgrammings = this.add.rectangle(350, 575, 40, this.programmingPoints*2, 0xf7f0aa).setOrigin(0, 1);
+        //la barra de energia se llene dependiendo de los puntos del jugador
+        this.BarraDesign = this.add.rectangle(230, 575, 40, this.designPoints, 0xf29f96).setOrigin(0, 1);
+        this.BarraManagement = this.add.rectangle(290, 575, 40, this.managementPoints, 0x87ecb1).setOrigin(0, 1);
+        this.BarraProgrammings = this.add.rectangle(350, 575, 40, this.programmingPoints, 0xf7f0aa).setOrigin(0, 1);
 
     }
-    //Crea la foto del profesor, su nombre y el estilo del profesor
+
+    //Crea la foto del profesor, su nombre y el estilo del profesor (el color que determina su tipo).
+    //Esto lo hago cogiendo la informacion de JSON.
     TeacherPhoto(){
         //foto de profesor, nombre del profesor, y estilo del profesor (color)
         this.profPhotoContainer = this.add.container(120, 475);
@@ -112,7 +133,16 @@ export default class MenuChooseMiniGame extends Phaser.Scene {
         }).setOrigin(0.5);
         this.profPhotoContainer.add([profCard, profSprite, profName]);
     }
-    //Son las funciones que muestran la descripcion de cada minijuego, se llaman al pasar el mouse por encima del boton correspondiente
+
+    /**Los tres siguientes metodos son las funciones que muestran la descripcion de cada minijuego, 
+    * se llaman al pasar el mouse por encima del boton correspondiente.
+    * 
+    * En resumen, se crea un contenedor donde tiene el rectangulo donde se va a mostrar la descripcion
+    * y el texto de la descripcion.
+    * despues ya pongo una foto de cada minijuego cogiendolo de la capeta.
+    */
+
+    //descripcion del minijuego de programación
     DescriptionProgramming(){
         this.DescriptionContainer = this.add.container(900, 310);
         const descriptionCard = this.add.rectangle(0, 0, 350, 600, 10, 0xdfe6e9);
@@ -128,6 +158,8 @@ export default class MenuChooseMiniGame extends Phaser.Scene {
         }).setOrigin(0.5);
         this.DescriptionContainer.add([descriptionCard, this.DescriptionText]);
     }
+
+    //descripcion del minijuego de diseño
     DescriptionDesign(){
         this.DescriptionContainer = this.add.container(900, 310);
         const descriptionCard = this.add.rectangle(0, 0, 350, 600, 10, 0xdfe6e9);
@@ -143,6 +175,7 @@ export default class MenuChooseMiniGame extends Phaser.Scene {
         }).setOrigin(0.5);
         this.DescriptionContainer.add([descriptionCard, this.DescriptionText]);
     }
+    //descripcion del minijuego de gestión
     DescriptionManagement(){
         this.DescriptionContainer = this.add.container(900, 310);
         const descriptionCard = this.add.rectangle(0, 0, 350, 600, 10, 0xdfe6e9);
