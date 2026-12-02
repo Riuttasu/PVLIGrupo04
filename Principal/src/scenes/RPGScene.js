@@ -58,8 +58,9 @@ export default class RPGScene extends Phaser.Scene {
         this.currentEnergy = this.maxEnergy; // Energía actual
         this.displayedEnergy = this.currentEnergy; // Para la animación de la barra
         //##### Cuando los niveles estén diseñados en el levels habrá que asignarlo según la variable del levels #####
-        this.statGoal = 100; // Objetivo temporal de progreso por estadística en el desafío
+        this.statGoal = (this.playerData.level - 1) * 10 + 100; // Objetivo temporal de progreso por estadística en el desafío
         this.statProgress = { Programming: 0, Design: 0, Management: 0 }; //Progreso de las barras de objetivos
+        this.doubleAttackActive = false; // Flag para saber si la habilidad de doble ataque se ha usado
 
         // Slots de enemigos
         this.activeSlots = [null, null, null]; 
@@ -346,13 +347,7 @@ export default class RPGScene extends Phaser.Scene {
         descGfx.lineStyle(5, 0x2c3e50, 1);
         descGfx.strokeRoundedRect(-125, -98, 250, 196, 16);
 
-        this.targetBarsGfx = this.add.graphics();
         this.descTypeIcon = this.add.graphics();
-        // Texto de coste de energía(por defecto en 0), título y descripción
-        this.energyCostText = this.add.text(-68, -74, '0', {
-            font: 'bold 18px Arial',
-            color: '#e67e22'
-        }).setOrigin(0, 0.5);
         this.descTitleText = this.add.text(0, -36, 'Descripción', {
             font: 'bold 18px Arial',
             color: '#2c3e50'
@@ -365,8 +360,7 @@ export default class RPGScene extends Phaser.Scene {
         }).setOrigin(0.5);
 
         this.descContainer.add([
-            descGfx, this.targetBarsGfx, this.descTypeIcon,
-            this.energyCostText, this.descTitleText, this.descBodyText
+            descGfx, this.descTypeIcon, this.descTitleText, this.descBodyText
         ]);
         this.skillsPanelContainer.add([this.carruselContainer, this.descContainer]);
     }
@@ -418,28 +412,11 @@ export default class RPGScene extends Phaser.Scene {
         this.drawTypeSymbol(this.nextSkillIcon, nextStyle, 108, 68, 7);
 
         // Descripción
-        // Actualizamos el texto de coste de energía, título y descripción de la habilidad seleccionada
-        this.energyCostText.setText(`-${currSkill.energyCost}`);
+        // Actualizamos el texto del título y descripción de la habilidad seleccionada
         this.descTitleText.setText(`Descripción (Prog: +${currSkill.damage})`);
         this.descBodyText.setText(currSkill.descriptionshort);
         this.drawTypeSymbol(this.descTypeIcon, currStyle, 98, -74, 10);
 
-        // Dibujar las 3 barritas de objetivo (1 llena = single, 3 llenas = all). Más adelantes habrá que hacer en caso de 2 cuando se incorporen las habilidades
-        const tg = this.targetBarsGfx;
-        tg.clear();
-        const activeBars = currSkill.targetType === 'all' ? 3 : 1; // Ya se hará un switch para 2 cuando se incorporen más habilidades, así se ve más simple de momento
-        for (let b = 0; b < 3; b++) {
-            //posiciones 
-            const bx = -108 + b * 12;
-            const by = -86;
-            if (b < activeBars) { // De momento solo hay 1, pero más adelante tendría que ir comprobando por posiciones más bien
-                tg.fillStyle(0x5d6d7e, 1);
-                tg.fillRect(bx, by, 8, 24);
-            } else {
-                tg.lineStyle(2, 0x5d6d7e, 1);
-                tg.strokeRect(bx, by, 8, 24);
-            }
-        }
     }
     /** Crea el bocadillo de diálogo, el chat y el espacio del avatar del profesor */
     setupCharacterPanel() {
@@ -508,7 +485,7 @@ export default class RPGScene extends Phaser.Scene {
         const profCard = this.add.rectangle(0, 0, 230, 250, 0xdfe6e9);
         profCard.setStrokeStyle(5, TYPE_STYLES[this.currentProf.style].color);
 
-        const profSprite = this.add.image(0, -15, this.currentProf.sprite).setDisplaySize(160, 200);
+        const profSprite = this.add.image(0, -15, this.currentProf.sprite).setDisplaySize(150, 200);
         const profName = this.add.text(0, 100, `Prof. ${this.currentProf.name}`, {
             font: 'bold 18px Arial',        
             color: '#2c3e50'
@@ -732,8 +709,8 @@ export default class RPGScene extends Phaser.Scene {
                 this.damageSlot(idx, skill.damage, skill.type);
                 const leftIdx = (idx + 1) % 3;
                 const rightIdx = (idx + 2) % 3; 
-                this.damageSlot(leftIdx, skill.damage / skill.secondDamage, skill.type);
-                this.damageSlot(rightIdx, skill.damage / skill.secondDamage, skill.type);
+                this.damageSlot(leftIdx, skill.secondDamage, skill.type);
+                this.damageSlot(rightIdx, skill.secondDamage, skill.type);
             });
             }; break;
             case "Restoration":{
@@ -747,9 +724,9 @@ export default class RPGScene extends Phaser.Scene {
                 this.pushChat("Freeze")
             }; break;
             case "Double Attack":{
-                this.enemy.takeDamage(skill.damage, skill.type)
+                this.damageSlot(targetSlotIndex, skill.damage, skill.type);
                 this.pushChat("Double Attack")
-                this.turns++;
+                if(!this.doubleAttackActive) {this.turns++; this.doubleAttackActive = true;}
             }; break;
             case "Effective":{
                 targets.forEach(idx => this.damageSlot(idx, skill.damage, skill.type, 3));
@@ -763,15 +740,7 @@ export default class RPGScene extends Phaser.Scene {
             }; break;
             default:console.log("QUE ES ESTO?????"); break;
         }
-        // Sumar progreso a la barra superior del tipo correspondiente
         
-        if (skill.typedamage !== "Restoration" && this.enemy.isComplete()) {
-            
-            this.activeSlots[targetSlotIndex % 3] = null;
-            
-            this.statProgress[this.enemy.type] = Math.min(this.statGoal, this.statProgress[this.enemy.type] + this.enemy.maxHp);
-        
-        }
         this.turns--;
         this.updateHealthBar();
         this.refreshSlotsDisplay();
@@ -788,7 +757,6 @@ export default class RPGScene extends Phaser.Scene {
         enemy.critMul = critMul;
         enemy.takeDamage(damage, type);
         enemy.critMul = 2;
-
         if (enemy.isComplete()) {
             this.activeSlots[slotIndex] = null;
             this.statProgress[enemy.type] = Math.min(
@@ -835,7 +803,7 @@ export default class RPGScene extends Phaser.Scene {
                     this.refreshSlotsDisplay(); // Si llega a 0, le quita el tinte azulado
                 }
             });
-
+            this.doubleAttackActive = false; // Reseteamos el doble ataque para que no se quede activo en el siguiente turno
             delay += 750; // Esperamos 0.75s entre cada enemigo (da tiempo sobrado al tween de 0.4s)
         });
 
@@ -882,7 +850,7 @@ export default class RPGScene extends Phaser.Scene {
                 stroke: '#2c3e50',
                 strokeThickness: 6
             }).setOrigin(0.5);
-
+            this.playerData.level++;
             // Tras un ratin, vuelve al menú
             this.time.delayedCall(4000, () => {
                 //this.playerData.characterID++; //Debug para ver a todos los profes en combate

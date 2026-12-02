@@ -29,8 +29,8 @@ export default class dialogueScene extends Phaser.Scene{
         this.leftEntered = false;
         this.currentRightChar = null;
         //Sprites
-        this.leftSprite = this.add.image(-250, this.targetY, this.playerProfName).setVisible(false);
-        this.rightSprite = this.add.image(1350, this.targetY, this.playerProfName).setVisible(false);
+        this.leftSprite = this.add.image(-250, this.targetY, this.playerProfName).setVisible(false).setDisplaySize(600, 800);
+        this.rightSprite = this.add.image(1350, this.targetY, this.playerProfName).setVisible(false).setDisplaySize(600, 800);
         //Panel
         this.panel = this.add.container(0,0)
         const panelGfx = this.add.graphics();
@@ -165,7 +165,7 @@ export default class dialogueScene extends Phaser.Scene{
     applySpeakerFocus(sprite, isSpeaking) {
         this.tweens.add({
             targets: sprite,
-            scale: isSpeaking ? 1 : 0.92,
+            scale: isSpeaking ? 0.2 : 0.18,
             alpha: isSpeaking ? 1 : 0.65,
             duration: 220,
             ease: 'Power2'

@@ -25,11 +25,11 @@ export default class selectCharacter extends Phaser.Scene{
             button.on('pointerdown', ()=> {this.setProfesor(this.characters[i], i)})
             
             //Les ponemos las imágenes
-            let image = this.add.image(220 + 330*i,225, names[i]).setDisplaySize(200, 350);
+            let image = this.add.image(220 + 330*i,225, names[i]).setDisplaySize(300, 400);
             image.setOrigin(0,1)
             this.tweens.add({
                 targets: [ image ],
-                scaleY: 0.55,
+                scaleY: 0.11,
                 duration: 300,
                 ease: 'Sine.easeInOut',
                 yoyo: true,
@@ -38,12 +38,11 @@ export default class selectCharacter extends Phaser.Scene{
             });
             image.setOrigin(0.5, 0.5)
             button.on('pointerover', ()=> {
-                this.tweens.killTweensOf(image);
                 const backflip = this.tweens.add({
                     targets: [image],
                     duration: 300,
                     y: 125,
-                    scaleY: -0.2,
+                    scaleY: -0.05,
                     yoyo: true,
                     ease: "Linear"
                 })

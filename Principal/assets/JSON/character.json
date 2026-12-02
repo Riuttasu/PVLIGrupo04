@@ -21,7 +21,7 @@
         "name": "Ruben",
         "sprite": "Ruben",
         "style": "Programming",
-        "skills":[0,1,2,3,7],
+        "skills":[0,1,2,3],
         "skillsAble":[0,1,2,3,5,6,7],
         "skillsLevels":[0,0,0,0],
         "iniHealth": 300

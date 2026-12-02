@@ -65,7 +65,7 @@
     "name": "Chocobombs",
     "type": "Management",
     "typedamage": "Bomb",
-    "damage": [2,3,5],
+    "damage": [2,4,8],
     "targetType": "single",
     "descriptionshort": "Seleciona una casilla para que reciba daño constante durante x turnos",
     "descriptionlarge": "Vas a la cafeteria y en la maquina caen DOS PEDAZOS DE BOLSAS CHOCOBOMBS es hora de atacar"
@@ -75,7 +75,7 @@
     "name": "Recursión",
     "type": "Programming",
     "typedamage": "Double Attack",
-    "damage": [15],
+    "damage": [4,6,8,10],
     "targetType": "single",
     "descriptionshort": "Deal programming damage to a selected target and gain an extra turn to attack again.",
     "descriptionlarge": "Write a recursive function that makes your code more efficient and beautiful!"
