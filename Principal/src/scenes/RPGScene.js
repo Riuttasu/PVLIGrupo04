@@ -58,7 +58,7 @@ export default class RPGScene extends Phaser.Scene {
         this.currentEnergy = this.maxEnergy; // Energía actual
         this.displayedEnergy = this.currentEnergy; // Para la animación de la barra
         //##### Cuando los niveles estén diseñados en el levels habrá que asignarlo según la variable del levels #####
-        this.statGoal = 1000; // Objetivo temporal de progreso por estadística en el desafío
+        this.statGoal = 100; // Objetivo temporal de progreso por estadística en el desafío
         this.statProgress = { Programming: 0, Design: 0, Management: 0 }; //Progreso de las barras de objetivos
 
         // Slots de enemigos
@@ -203,15 +203,12 @@ export default class RPGScene extends Phaser.Scene {
             const liquidFill = this.add.rectangle(0, cardH / 2 - 4, cardW - 8, 0, 0xe74c3c, 0.35).setOrigin(0.5, 1);
             const cardBorder = this.add.graphics();
             const typeIcon = this.add.graphics();
-            // Agrregamos el nivel tambien
-            const levelBadge = this.add.text(-cardW / 2 + 16, -cardH / 2 + 14, `${this.playerData.level}`, {
-                font: 'bold 16px Arial',
-                color: '#2c3e50'
-            }).setOrigin(0, 0);
             // Nombre del enemigo
-            const nameText = this.add.text(0, -64, `Tarea ${i + 1}`, {
-                font: 'bold 16px Arial',
-                color: '#2c3e50'
+            const nameText = this.add.text(0, -74, ``, {
+                font: 'bold 12px Arial',
+                color: '#2c3e50',
+                align: 'center',
+                wordWrap: { width: 120 },
             }).setOrigin(0.5);
             // Sprite del enemigo y su vida
             const enemySprite = this.add.image(0, 4, 'enemyFace1').setDisplaySize(86, 86);
@@ -220,7 +217,7 @@ export default class RPGScene extends Phaser.Scene {
                 color: '#2c3e50'
             }).setOrigin(0.5);
 
-            container.add([cardBg, liquidFill, cardBorder, typeIcon, levelBadge, nameText, enemySprite, hpText]);
+            container.add([cardBg, liquidFill, cardBorder, typeIcon, nameText, enemySprite, hpText]);
             this.slotContainers.push({
                 container, cardBg, liquidFill, cardBorder, typeIcon, nameText, enemySprite, hpText, cardW, cardH
             });
@@ -734,9 +731,9 @@ export default class RPGScene extends Phaser.Scene {
                 targets.forEach(idx => {
                 this.damageSlot(idx, skill.damage, skill.type);
                 const leftIdx = (idx + 1) % 3;
-                const rightIdx = (idx + 2) % 3; //
-                this.damageSlot(leftIdx, skill.damage / 2, skill.type);
-                this.damageSlot(rightIdx, skill.damage / 2, skill.type);
+                const rightIdx = (idx + 2) % 3; 
+                this.damageSlot(leftIdx, skill.damage / skill.secondDamage, skill.type);
+                this.damageSlot(rightIdx, skill.damage / skill.secondDamage, skill.type);
             });
             }; break;
             case "Restoration":{
