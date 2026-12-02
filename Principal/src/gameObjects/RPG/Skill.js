@@ -4,6 +4,7 @@ export default class Skill {
         this.name = skillData.name;
         this.type = skillData.type;
         this.typedamage = skillData.typedamage
+        this.cost = skillData.cost; 
         this.damage = skillData.damage[level];
         this.targetType = skillData.targetType; // "single" o "all"
         this.descriptionshort = skillData.descriptionshort;

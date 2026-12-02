@@ -32,6 +32,19 @@ export default class StoreScene extends Phaser.Scene {
     }
     create(){
         // varialbles
+        
+        //La musica
+        this.musicBackground = this.sound.add('shopsong', { //La configuro como que al llegar al final se repite y con su volumen
+            loop: true,
+            volume: 0.2
+        }); 
+        this.musicBackground.play();  //La enciendo
+
+        //Efectos de sonido
+       
+       
+
+
         //jugador actual (esto esta en el json de characterData)
         const characters = this.cache.json.get('characterData');
         this.currentProf = characters[this.playerData.characterID ];
@@ -40,6 +53,18 @@ export default class StoreScene extends Phaser.Scene {
         this.managementPoints =this.playerData.managementPoints;
         this.designPoints = this.playerData.designPoints;
         this.programmingPoints = this.playerData.programmingPoints;
+
+// PUNTOS DE PRUEBA
+this.playerData.managementPoints = 100;
+this.playerData.programmingPoints = 100;
+this.playerData.designPoints = 100;
+
+// Actualizamos las variables de la tienda
+this.managementPoints = this.playerData.managementPoints;
+this.programmingPoints = this.playerData.programmingPoints;
+this.designPoints = this.playerData.designPoints;
+
+
 
         //habilidades existentes en el JSON
         const skills = this.cache.json.get('skillsData').map(data => new Skill(data));
@@ -72,7 +97,7 @@ export default class StoreScene extends Phaser.Scene {
             this.salir.setFillStyle(0x0d4239)});
         this.salir.on('pointerout', ()=> {
             this.salir.setFillStyle(0x00120f)});
-        this.salir.on('pointerdown', ()=> {
+        this.salir.on('pointerdown', ()=> { this.musicBackground.stop();
            this.scene.start('MenuScene');});
 
     }
@@ -111,7 +136,51 @@ export default class StoreScene extends Phaser.Scene {
 
         //barra de energy
         //no se como ponerlo TnT
+          this.managementButton = this.add.circle(  680, 90, 20, 0x00120f).setStrokeStyle(2, 0x2ecc71);
+
+         this.managementButtonText = this.add.text(  680, 90, "+", {
+        font: 'bold 25px Arial',
+        color: '#2ecc71'
     }
+).setOrigin(0.5);
+
+this.managementButton.setInteractive(); 
+
+this.managementButton.on('pointerdown', () =>{ this.upgradeManagement(); })
+
+  }
+
+upgradeManagement()
+{
+    console.log("holaaaaaa")
+    let cost = 10;
+    if(this.managementPoints < cost)
+    {
+        console.log("jaen")
+        return; 
+    }
+
+     console.log("Murcia")
+    this.managementPoint -= cost; 
+  // aumentamos el aura
+    this.maxEnergy +=10; 
+    this.currentEnergy += 10; 
+    this.displayedEnergy += 10; 
+
+     //Reproducimos sonido de compra
+          this.sound.play('getskill', {
+        volume: 0.5}); 
+
+    this.managementText.setText(`${this.managementPoints}`); 
+
+    this.energyGraphics.clear(); 
+    this.drawOnlyHealthBar(); 
+
+
+}
+
+
+
     drawOnlyHealthBar(){
         // Borramos la energía
         this.energyGraphics = this.add.graphics(); //Objeto vacío donde describiremos la forma de la barra
@@ -147,6 +216,15 @@ export default class StoreScene extends Phaser.Scene {
         }).setOrigin(0.5);
         this.energyText.setText(`Energía: ${this.currentEnergy}/${this.maxEnergy}`);
     }
+
+    
+
+
+
+
+
+
+
     //metodo que crea el panel de mejoras
     //tiene los botones de las habilidades (estos tienen que ser botones)
     MejorasPanel(){
@@ -163,7 +241,27 @@ export default class StoreScene extends Phaser.Scene {
         3. escribe el nombre de la habilidad
         4. hacer que si haces click al método, aparezca la descripcion (mas detalles en el metodo description(description))
         */
+        // Título DISEÑO
+        let design = this.add.rectangle(265, 230, 200, 35, 0xff69b4).setOrigin(0);
+        let designText = this.add.text(365, 247, "DISEÑO", {
+        font: 'bold 18px Arial',
+        color: '#ffffff'
+        }).setOrigin(0.5);
 
+       // Título PROGRAMACIÓN
+       let program = this.add.rectangle(505, 230, 200, 35, 0xe7d63c).setOrigin(0);
+       let programText = this.add.text(605, 247, "PROGRAMACIÓN", {
+        font: 'bold 18px Arial',
+       color: '#ffffff'
+       }).setOrigin(0.5);
+
+      // Título GESTIÓN
+      let management = this.add.rectangle(25, 230, 200, 35, 0x2ecc71).setOrigin(0);
+      let managementText = this.add.text(125, 247, "GESTIÓN", {
+      font: 'bold 18px Arial',
+      color: '#ffffff'
+      }).setOrigin(0.5);
+      
         for (let i = 0; i < this.skillsList.length;++i){
             this.color = HABILITY_STATUSES['NotPurchased'].color;
             this.hex = HABILITY_STATUSES['NotPurchased'].hex
@@ -174,10 +272,11 @@ export default class StoreScene extends Phaser.Scene {
                 }
             }
             if (this.skillsList[i].type == "Management"){
-                let skill = this.add.rectangle(25, 250 + (single * 50), 200, 30, 0x00120f).setOrigin(0).
+                let skill = this.add.rectangle(25, 280 + (single * 50), 200, 30, 0x00120f).setOrigin(0).
+            
                 setStrokeStyle(2, this.color);
 
-                let skillText = this.add.text(120, 265 + (single * 50), `${this.skillsList[i].name}`, {
+                let skillText = this.add.text(120, 290 + (single * 50), `${this.skillsList[i].name}`, {
                     font: 'bold 16px Arial',        
                     color: this.hex
                 }).setOrigin(0.5);
@@ -193,10 +292,10 @@ export default class StoreScene extends Phaser.Scene {
                 this.buttonSkill.push(skill);
             }
             else if (this.skillsList[i].type == "Design"){
-                let skill = this.add.rectangle(265, 250 + (you * 50), 200, 30, 0x00120f).setOrigin(0).
+                let skill = this.add.rectangle(265, 280 + (you * 50), 200, 30, 0x00120f).setOrigin(0).
                 setStrokeStyle(2, this.color);
 
-                let skillText = this.add.text(360, 265 + (you * 50), `${this.skillsList[i].name}`, {
+                let skillText = this.add.text(360, 290 + (you * 50), `${this.skillsList[i].name}`, {
                     font: 'bold 16px Arial',        
                     color: this.hex
                 }).setOrigin(0.5);
@@ -212,10 +311,10 @@ export default class StoreScene extends Phaser.Scene {
                 this.buttonSkill.push(skill);
             }
             else if (this.skillsList[i].type == "Programming"){
-                let skill = this.add.rectangle(505, 250 + (all * 50), 200, 30, 0x00120f).setOrigin(0).
+                let skill = this.add.rectangle(505, 280 + (all * 50), 200, 30, 0x00120f).setOrigin(0).
                 setStrokeStyle(2, this.color);
 
-                let skillText = this.add.text(600, 265 + (all * 50), `${this.skillsList[i].name}`, {
+                let skillText = this.add.text(600, 290 + (all * 50), `${this.skillsList[i].name}`, {
                     font: 'bold 16px Arial',        
                     color: this.hex
                 }).setOrigin(0.5);
@@ -257,7 +356,7 @@ export default class StoreScene extends Phaser.Scene {
         this.drawTypeSymbol(this.icon, TYPE_STYLES[skill.type], 1050, 50, 7);
         //descripcion 
         this.descriptionText = this.add.text(780, 100, 
-            `Tipo: ${skill.type}\nObjetivo: ${skill.targetType}\n\n${skill.descriptionshort}`
+            `Tipo: ${skill.type}\nObjetivo: ${skill.targetType}\n\n${skill.descriptionshort}\n\n${skill.descriptionlarge}\n\nCoste: ${skill.cost}\n`
             , {
             font: 'bold 14px Arial',        
             color: '#ffffff',
@@ -302,9 +401,45 @@ export default class StoreScene extends Phaser.Scene {
         this.marcoDescription = this.add.rectangle(740, 0, 360, 620, 0x00120f).setOrigin(0).setStrokeStyle(5, 0xFFFFFF);
     }
     buy(skill, rect, text){
+
+
+        let point = 0;
+        let cost = skill.cost;
+
+     // Miramos si ya tienes la habilidad
+     if(this.currentProf.skills.includes(skill.id))
+     {
+      point = this.designPoints
+      if(point>= skill.cost)
+      {
+        this.designPoints -= cost; 
+         // Aqui tendriamos que cambiarlo del archivo
+         this.designText.setText(`${this.designPoints}`);
+          console.log("Habilidad mejorada");
+      }
+      else{return}
+     }
+     else{
+        point = this.programmingPoints;
+      if(point>= skill.cost)
+      {
+         this.programmingPoints -= cost; 
+         // Aqui tendriamos que cambiarlo del archivo
+         this.managementText.setText(`${this.managementPoints}`);
+          console.log("Habilidad comprada");
+      }
+      else{return}
+     }
+
+
         // añadir a la lista de habilidades del profe la nueva habilidad
         this.currentProf.skills.push(skill.id);
         console.log(this.currentProf.skills);
+
+        //Reproducimos sonido de compra
+          this.sound.play('getskill', {
+        volume: 0.5
+    });
         // cambiar el color del rectangulo
         rect.setStrokeStyle(2, HABILITY_STATUSES['Purchased'].color);
         text.setColor(HABILITY_STATUSES['Purchased'].hex);
