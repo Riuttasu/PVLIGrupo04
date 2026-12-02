@@ -11,6 +11,7 @@ import selectCharacter from "./scenes/selectCharacter.js";
 import StoreScene from "./scenes/storeScene.js";
 import dialogueScene from "./scenes/dialogueScene.js";
 import defeatScene from "./scenes/defeatScene.js";
+import MenuChooseMiniGame from "./scenes/MenuChooseMiniGame.js";
 
 let config = {
     parent: 'Juego',
@@ -23,7 +24,7 @@ let config = {
     },
     pixelArt: false,
     backgroundColor: '#ff69b4',
-    scene: [Load,MenuScene,ManagementGame,programmingMinigame,minigameEndScene, RPGScene, DesignGame, StartMenu, selectCharacter, StoreScene, dialogueScene, defeatScene],
+    scene: [Load,MenuScene,ManagementGame,programmingMinigame,minigameEndScene, RPGScene, DesignGame, StartMenu, selectCharacter, StoreScene, dialogueScene, defeatScene, MenuChooseMiniGame],
     physics: {
         default: 'arcade', // elegir motor
         arcade: { // propiedades del motor

@@ -36,6 +36,10 @@ export default class MenuScene extends Phaser.Scene{
    Boton4.setScale(0.2);
    Boton4.setTint(0xff0000);
    Boton4.setInteractive();
+    let Boton5 = this.add.image(100,600,'SceneButton')
+   Boton5.setScale(0.2);
+   Boton5.setTint(0xff0000);
+   Boton5.setInteractive();
    if (this.lastGameResult == 'programmingMinigame') this.playerData.programmingPoints += 10;
    if (this.lastGameResult == 'DesignGame') this.playerData.designPoints += 10;
    if (this.lastGameResult == 'ManagementGame') this.playerData.managementPoints += 10;
@@ -45,6 +49,7 @@ export default class MenuScene extends Phaser.Scene{
    Boton2.on('pointerdown', ()=>{this.scene.start('DesignGame')}) // usamos flechi inportante ehhhh
    Boton3.on('pointerdown', ()=>{this.scene.start('RPGScene')}) // usamos flechi inportante ehhhh
    Boton4.on('pointerdown', ()=>{this.scene.start('StoreScene')}) // usamos flechi inportante ehhhh
+   Boton5.on('pointerdown', ()=>{this.scene.start('MenuChooseMiniGame')}) // usamos flechi inportante ehhhh
    //Registro de playerData para proximas escenas
    this.registry.set('playerData', this.playerData);
    }
