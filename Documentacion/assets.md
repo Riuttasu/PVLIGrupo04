@@ -30,3 +30,6 @@ La mayoría de los recursos gráficos utilizados hasta el momento se han obtenid
 ### Musica
 https://www.fesliyanstudios.com/es/royalty-free-music/downloads-c/techno-music/42 música del fondo de la tienda
 https://www.myinstants.com/es/instant/minecraft-xp-sound-1-30960/ sonido cuando compras la habilidad
+
+###  Enlaces a los recursos externos concedidos
+

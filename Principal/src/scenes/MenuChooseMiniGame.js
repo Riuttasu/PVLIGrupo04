@@ -12,6 +12,7 @@ export default class MenuChooseMiniGame extends Phaser.Scene {
         this.playerData = this.registry.get('playerData');
     }
     create() {
+
         //fondo de la escena
          //Fondo moradito, ya no es moradito, ahora es emo
         this.cameras.main.setBackgroundColor('#00120f');
