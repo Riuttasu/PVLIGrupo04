@@ -23,6 +23,6 @@ export default class startMenu extends Phaser.Scene{
         let optionsButton = this.add.image(900,450,'optionsButton');
         optionsButton.setDisplaySize(300,120);
         optionsButton.setInteractive();
-        optionsButton.on('pointerdown', ()=>{this.scene.start('options');})
+        optionsButton.on('pointerdown', ()=>{this.scene.start('options',{mainMenu: true});})
     }
 }
