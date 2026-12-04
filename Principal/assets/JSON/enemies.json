@@ -1,37 +1,86 @@
 [
   {
-    "id": "1",
-    "name": "enemy_01",
+    "id": "0",
+    "name": "El inventario de tu personaje tiene 3,5 manzanas",
     "type": "Programming",
-    "maxHp": 100,
-    "sprite": "enemyFace2"
+    "maxHp": 10,
+    "sprite": "enemyFace1"
+  },
+  {
+    "id": "1",
+    "name": "Te sale una notificacion de tu gacha favorito",
+    "type": "Management",
+    "maxHp": 10,
+    "sprite": "enemyFace3"
   },
   {
     "id": "2",
-    "name": "enemy_02",
-    "type": "Design",
-    "maxHp": 80,
+    "name": "Todas las colisiones están desplazadas",
+    "type": "Programming",
+    "maxHp": 20,
     "sprite": "enemyFace1"
   },
   {
     "id": "3",
-    "name": "enemy_03",
-    "type": "Management",
-    "maxHp": 120,
-    "sprite": "enemyFace3"
-  },
-  {
-    "id": "4",
-    "name": "enemy_04",
-    "type": "Programming",
-    "maxHp": 90,
+    "name": "No hay GDD",
+    "type": "Design",
+    "maxHp": 20,
     "sprite": "enemyFace2"
   },
   {
-    "id": "5",
-    "name": "enemy_05",
+    "id": "4",
+    "name": "Llevas 2h trabajando sin comentar nada",
     "type": "Management",
-    "maxHp": 110,
+    "maxHp": 20,
     "sprite": "enemyFace3"
+  },
+  {
+    "id": "5",
+    "name": "Tu madre no se puede pasar el juego",
+    "type": "Design",
+    "maxHp": 30,
+    "sprite": "enemyFace2"
+  },
+  {
+    "id": "6",
+    "name": "Tienes un merge conflict y eres el único en el equipo",
+    "type": "Management",
+    "maxHp": 30,
+    "sprite": "enemyFace3"
+  },
+  {
+    "id": "7",
+    "name": "El juego no se reescala al cambiar la resolución",
+    "type": "Programming",
+    "maxHp": 40,
+    "sprite": "enemyFace1"
+  },
+  {
+    "id": "8",
+    "name": "No da tiempo a meter los elementos Roguelite",
+    "type": "Management",
+    "maxHp": 40,
+    "sprite": "enemyFace3"
+  },
+  {
+    "id": "9",
+    "name": "Hay que refactorizar todo el código",
+    "type": "Programming",
+    "maxHp": 50,
+    "sprite": "enemyFace1"
+  },
+  {
+    "id": "10",
+    "name": "La gente se pierde en el mundo y no tienen minimapa",
+    "type": "Design",
+    "maxHp": 50,
+    "sprite": "enemyFace2"
+  },
+  {
+    "id": "11",
+    "name": "Tu mecánica principal está patentada por la consola roja",
+    "type": "Design",
+    "maxHp": 60,
+    "sprite": "enemyFace2"
   }
 ]

@@ -40,13 +40,15 @@ export default class Load extends Phaser.Scene{
         this.load.image('Pablo', 'Prof/Pablo.png');
         this.load.image('Ruben', 'Prof/Ruben.png');
         // Minijuego Gestion 
-        this.load.image('BackgroundManagment', 'MinijuegoManagement/FondoGestion.jpg');
+        this.load.image('BackgroundManagment', 'MinijuegoManagement/Fondo.jpg');
         this.load.image('Player', 'MinijuegoManagement/Player.png');
         this.load.image('Ball', 'MinijuegoManagement/Ball.png'); 
         this.load.image('Arrow', 'MinijuegoManagement/Arrow.png');
         // Minijuego Design
         this.load.image('obstacles', 'MinijuegoDesign/obstacles.png');
         this.load.image('player', 'MinijuegoDesign/player.png');
+        this.load.image('backgroundMenuChooseMiniGame', 'MinijuegoDesign/BackgroundMenuChooseMiniGame.jpg');
+        this.load.image('BackgroundDesign', 'MinijuegoDesign/backgroundDesign.jpg');
         // Minijuego Programacion
         this.load.spritesheet('playerprog','MinijuegoProgramming/playerprog.png',{frameWidth:64,frameHeight:64});
         this.load.image('objectprog', 'MinijuegoProgramming/objectprog.png');
@@ -63,9 +65,15 @@ export default class Load extends Phaser.Scene{
         this.load.json('playerData', 'player.json'); // Datos del jugador
         this.load.json('characterData', 'character.json'); // Datos base de los profesores
         this.load.json('progobjects','progobjects.json'); // Nombres objetos minijuego programacion
+        this.load.json('levelsGestion', 'levelgestion1.json'); // Datos base de los profesores
+        this.load.json('chat', 'chat.json'); // Mensajes aleatorios del chat
+        this.load.json('dialogues', 'dialogues.json') //Todos los diálogos del juego
 
         this.load.start(); 
-        this.load.on('complete', () => {this.registry.set('playerData', this.cache.json.get('playerData')); this.scene.start('startMenu')}); // Esto mira si la escena termino de cargra preguntar a toni si es asi porque los saque con una busqueda rápida
+        this.load.on('complete', () => {
+            this.registry.set('playerData', structuredClone(this.cache.json.get('playerData')));
+            this.registry.set('characterData', structuredClone(this.cache.json.get('characterData'))); 
+            this.scene.start('startMenu')}); // Esto mira si la escena termino de cargra preguntar a toni si es asi porque los saque con una busqueda rápida
 
     }
 

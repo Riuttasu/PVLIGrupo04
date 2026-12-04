@@ -10,8 +10,12 @@ import startMenu from "./scenes/startMenu.js";
 import selectCharacter from "./scenes/selectCharacter.js";
 import credits from "./scenes/credits.js";
 import optionsScene from "./scenes/optionsScene.js";
-import pausableScene from "./scenes/pausableScene.js";
 import pauseScene from "./scenes/pauseScene.js";
+import MenuChooseMiniGame from "./scenes/MenuChooseMiniGame.js";
+import StoreScene from "./scenes/storeScene.js";
+import dialogueScene from "./scenes/dialogueScene.js";
+import defeatScene from "./scenes/defeatScene.js";
+
 let config = {
     parent: 'Juego',
     type: Phaser.AUTO,
@@ -23,7 +27,10 @@ let config = {
     },
     pixelArt: false,
     backgroundColor: '#ff69b4',
-    scene: [Load,MenuScene,ManagementGame,programmingMinigame,minigameEndScene, RPGScene, DesignGame, startMenu, selectCharacter,credits,optionsScene,pauseScene],
+    scene: [Load,MenuScene,ManagementGame,programmingMinigame,minigameEndScene, 
+            RPGScene, DesignGame, startMenu, selectCharacter, StoreScene, dialogueScene, defeatScene, MenuChooseMiniGame,
+            pauseScene,optionsScene,credits],
+
     physics: {
         default: 'arcade', // elegir motor
         arcade: { // propiedades del motor
