@@ -144,15 +144,15 @@ this.managementButton.on('pointerdown', () =>{ this.upgradeManagement(); })
 
 upgradeManagement()
 {
-    console.log("holaaaaaa")
+    
     let cost = 10;
     if(this.managementPoints < cost)
     {
-        console.log("jaen")
+        
         return; 
     }
 
-     console.log("Murcia")
+    
     this.managementPoint -= cost; 
   // aumentamos el aura
     this.maxEnergy +=10; 
@@ -417,7 +417,7 @@ upgradeManagement()
       {
          this.programmingPoints -= cost; 
          // Aqui tendriamos que cambiarlo del archivo
-         this.managementText.setText(`${this.managementPoints}`);
+         this.programmingTextText.setText(`${this.programmingPoints}`);
           console.log("Habilidad comprada");
       }
       else{return}
