@@ -54,15 +54,7 @@ export default class StoreScene extends Phaser.Scene {
         this.designPoints = this.playerData.designPoints;
         this.programmingPoints = this.playerData.programmingPoints;
 
-// PUNTOS DE PRUEBA
-this.playerData.managementPoints = 100;
-this.playerData.programmingPoints = 100;
-this.playerData.designPoints = 100;
 
-// Actualizamos las variables de la tienda
-this.managementPoints = this.playerData.managementPoints;
-this.programmingPoints = this.playerData.programmingPoints;
-this.designPoints = this.playerData.designPoints;
 
 
 
