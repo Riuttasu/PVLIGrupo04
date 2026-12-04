@@ -1,14 +1,15 @@
 import ProgObject from "../gameObjects/Programming/ProgObject.js";
 import ProgPlayer from "../gameObjects/Programming/ProgPlayer.js";
 import Minigametimer from "../gameObjects/UI/MinigameTimer.js";
+import pausableScene from "./pausableScene.js";
 
 /**
  * Escena del minijuego de programacion
  */
-export default class programmingMinigame extends Phaser.Scene {
+export default class programmingMinigame extends pausableScene {
     constructor()
     {
-        super({key: 'programmingMinigame'})
+        super('programmingMinigame')
     }
     init(data)
     {
@@ -16,6 +17,7 @@ export default class programmingMinigame extends Phaser.Scene {
         data.numObjects ? this.numObjects = minigameObjects : this.numObjects = 25;
     }
     create(){    
+        super.create();
         // Tiempo transcurrido
         this.timePassed = 0; 
         // Fondo

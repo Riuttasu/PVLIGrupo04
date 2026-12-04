@@ -16,6 +16,7 @@ Los assets disponibles actualmente son, en su mayoría, placeholders que no lleg
 - **Player:** imagen genérica del jugador (en distintas carpetas te puedes encontrar con imágenes de jugador distintos).
 - **PlayerProp:** placeholder del jugador para el minijuego de programación.
 - **obstacles:** obstáculo que aparece en el minijuego de diseño.
+- **Sala de técnicos** en el menú de opciones, sacada de [text](https://informatica.ucm.es/servicios-fdi)
 
 ### Decisiones artísticas
 

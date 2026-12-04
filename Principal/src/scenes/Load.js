@@ -21,7 +21,7 @@ export default class Load extends Phaser.Scene{
         this.lod.setDisplaySize(400,400);
         // Load Fuente
         this.load.setPath("../Principal/assets/TTF/") // Path
-        this.load.font('paperFont','Paperkind-vm8zO.ttf')
+        this.load.font('paperFont','ChirumiruPapercutFont-lDLe.ttf')
         // Load Imagenes
         this.load.setPath("../Principal/assets/IMG/") // Path
         // UI
@@ -29,8 +29,12 @@ export default class Load extends Phaser.Scene{
         this.load.image('GithubBackground', 'UI/GithubBackground.png');
         this.load.image('playButton','UI/playButton.png');
         this.load.image('creditsButton','UI/creditsButton.png');
+        this.load.image('optionsButton', 'UI/optionsButton.png');
         this.load.image('backButton','UI/backButton.png');
-        this.load.image('startBackground','UI/startBackgroud');
+        this.load.image('soundBall','UI/soundBall.png');
+        // Start, opciones y creditos
+        this.load.image('startBackground','UI/startBackgroud.png');
+        this.load.image('optionsBackground','UI/optionsBackground.png');
         // Profesores 
         this.load.image('Toni', 'Prof/Toni.png');
         this.load.image('Pablo', 'Prof/Pablo.png');
