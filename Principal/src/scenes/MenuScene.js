@@ -10,7 +10,7 @@ export default class MenuScene extends Phaser.Scene{
    } 
    init(data)
    {
-      this.lastGameResult = data;
+      this.lastGameResult = data
    }
    create()
    {

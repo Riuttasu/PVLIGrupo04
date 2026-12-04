@@ -6,6 +6,7 @@ export default class Skill {
         this.typedamage = skillData.typedamage
         this.cost = skillData.cost; 
         this.damage = skillData.damage[level];
+        this.secondDamage = skillData.secondDamage ? skillData.secondDamage[level] : null; // Asignar secondDamage que solo existe en split attack
         this.targetType = skillData.targetType; // "single" o "all"
         this.descriptionshort = skillData.descriptionshort;
         this.descriptionlarge = skillData.descriptionlarge;
