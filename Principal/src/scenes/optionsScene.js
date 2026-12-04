@@ -12,6 +12,7 @@ export default class optionsScene extends Phaser.Scene
     {
         if (data.mainMenu == undefined) this.isMain = false;
         else data.mainMenu ? this.isMain = true : this.isMain = false; 
+        if(data.key != undefined) this.backgroundScene = data.key;
     }
     create()
     {
@@ -37,7 +38,7 @@ export default class optionsScene extends Phaser.Scene
         }
         else {
             backButton.on('pointerdown', ()=>{
-                this.scene.resume('pause');
+                this.scene.start('pause',{key: `${this.backgroundScene}`});
                 this.scene.stop();
             })
         }

@@ -24,11 +24,11 @@ export default class pauseScene extends Phaser.Scene{
         /**Boton de opciones */
         let optionsButton = this.add.image(this.scale.width/2,300,'optionsButton');
         optionsButton.setDisplaySize(300,120);
-        optionsButton.setInteractive().on('pointerdown',()=>{this.scene.launch('options');});
+        optionsButton.setInteractive().on('pointerdown',()=>{this.scene.start('options',{key: `${this.backgroundKey}`});});
         /**Boton de main menu */
         let startButton = this.add.image(this.scale.width/2,450,'startButton');
         startButton.setDisplaySize(300,120);
-        startButton.setInteractive().on('pointerdown',()=>{this.scene.start('startMenu');});
+        startButton.setInteractive().on('pointerdown',()=>{this.scene.stop(`${this.backgroundKey}`);this.scene.start('startMenu');});
     }
     unpause(){
         this.scene.resume(`${this.backgroundKey}`);
