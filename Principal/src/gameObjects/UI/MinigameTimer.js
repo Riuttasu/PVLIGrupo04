@@ -5,7 +5,6 @@ export default class Minigametimer extends Phaser.GameObjects.Graphics
         super(scene,{"x": x,"y":y});
         this.scene.add.existing(this);
         this.maxTime = time;
-        console.log(this.x); console.log(this.y);
     }
     updateBar(timePassed)
     {

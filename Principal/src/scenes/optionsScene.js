@@ -16,6 +16,7 @@ export default class optionsScene extends Phaser.Scene
     }
     create()
     {
+        this.scene.bringToTop(this.scene.key);
         // Fondo
         let background = this.add.image(this.scale.width/2,this.scale.height/2,'optionsBackground');
         background.setDisplaySize(this.scale.width,this.scale.height);

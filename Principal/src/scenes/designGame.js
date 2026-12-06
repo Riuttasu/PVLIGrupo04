@@ -2,8 +2,9 @@
 import Player from '../gameObjects/MinijuegoDesign/player.js';
 import Obstacles from '../gameObjects/MinijuegoDesign/obstacles.js';
 import Minigametimer from '../gameObjects/UI/MinigameTimer.js';
+import pausableScene from './pausableScene.js';
 /** Esta sera la escena del juego de diseño donde creara el jugador y el obstaculo */
-export default class DesignGame extends Phaser.Scene{
+export default class DesignGame extends pausableScene{
     constructor(timeGame = 10)
     {
          super({key:'DesignGame'});
@@ -17,6 +18,7 @@ export default class DesignGame extends Phaser.Scene{
     }
         
     create() {
+        super.create(); // Create de pausablescene para poder pausar
         // fondo de la escena
         let background = this.add.image(0, 0, 'BackgroundDesign');
         background.setOrigin(0, 0);

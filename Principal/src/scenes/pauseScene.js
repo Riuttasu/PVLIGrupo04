@@ -10,6 +10,7 @@ export default class pauseScene extends Phaser.Scene{
         this.backgroundKey = data.key;
     }
     create(){
+        this.scene.bringToTop(this.scene.key);
         // Pausa de la escena anterior
         this.scene.pause(`${this.backgroundKey}`);
         // Hearing
@@ -26,7 +27,7 @@ export default class pauseScene extends Phaser.Scene{
         optionsButton.setDisplaySize(300,120);
         optionsButton.setInteractive().on('pointerdown',()=>{this.scene.start('options',{key: `${this.backgroundKey}`});});
         /**Boton de main menu */
-        let startButton = this.add.image(this.scale.width/2,450,'startButton');
+        let startButton = this.add.image(this.scale.width/2,450,'exitButton');
         startButton.setDisplaySize(300,120);
         startButton.setInteractive().on('pointerdown',()=>
         {
@@ -41,11 +42,11 @@ export default class pauseScene extends Phaser.Scene{
         this.scene.stop(`${this.backgroundKey}`);this.scene.start('startMenu');
     }
     areyousure(){
-        let text = this.add.text(this.scale.width/2-325,525,"Perderás tu progreso si sales :(...",
+        let text = this.add.text(0,525,"Salir al menu principal? Perderás tu progreso :(...",
             {fontStyle: 'bold', color: '#ff0000', fontSize: '30px',fontFamily: 'paperFont'}
         );
         text.setStroke('#000000',15);
-        let backButton = this.add.image(this.scale.width/2 + 250,550,'backButton');
+        let backButton = this.add.image(this.scale.width/2 + 250,550,'exitButton');
         backButton.setDisplaySize(150,60);
         backButton.setInteractive().on('pointerdown', ()=>{this.quit();});
     }

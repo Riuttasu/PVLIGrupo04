@@ -1,10 +1,12 @@
+import pausableScene from "./pausableScene.js";
+
 /**esta es una escena que sirve para elegir el minijuego */
-export default class MenuChooseMiniGame extends Phaser.Scene {
+export default class MenuChooseMiniGame extends pausableScene{
     constructor() {
         super({key: 'MenuChooseMiniGame'});
     }
     create() {
-
+        super.create(); // Super de pausablescene para poder pausar
         //fondo de la escena
         let Background = this.add.image(0, 0, 'backgroundMenuChooseMiniGame');
         Background.setOrigin(0, 0);

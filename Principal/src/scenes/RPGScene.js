@@ -1,6 +1,7 @@
 //Me he arrepentido un montón de poner números mágicos, Rubén tenía razón, prometo arreglarlos en algún momento
 import Skill from '../gameObjects/RPG/Skill.js';
 import Enemy from '../gameObjects/RPG/Enemy.js';
+import pausableScene from './pausableScene.js';
 /**
  * Objeto que guarda los estilos llamados Programming, Design y Management para la interfaz
  * El estilo contiene color(0x000000), hex(#000000), shape('circle'), label('Prog.')
@@ -10,7 +11,7 @@ const TYPE_STYLES = {
     Design:      { color: 0xe74c3c, hex: '#e74c3c', shape: 'triangle', label: 'Desi.' },
     Management:  { color: 0x2ecc71, hex: '#2ecc71', shape: 'square', label: 'Mang.' }
 };
-export default class RPGScene extends Phaser.Scene {
+export default class RPGScene extends pausableScene {
     constructor() {
         super({ key: 'RPGScene' });
         }
@@ -34,6 +35,7 @@ export default class RPGScene extends Phaser.Scene {
     }
 
     create() {
+        super.create(); // Create de la escena pausable para escuchar
         this.isGameOver = false; //Flag que determina el fin del juego
         //Fondo moradito, ya no es moradito, ahora es emo
         this.cameras.main.setBackgroundColor('#00120f');

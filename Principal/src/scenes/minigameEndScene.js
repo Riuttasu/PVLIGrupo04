@@ -1,4 +1,4 @@
-import panelMinigameEnd from "../gameObjects/UI/PanelMinigameEnd.js";
+import PanelMinigameEnd from "../gameObjects/UI/PanelMinigameEnd.js";
 /**
  * Escena de final de minijuego, pausa la escena que la llama en el launch y se lanza en paralelo a esa
  */
@@ -22,7 +22,8 @@ export default class minigameEndScene extends Phaser.Scene
     {
         // Pausa la escena que lo ha llamado
         if (this.backgroundScene != undefined) this.scene.pause(`${this.backgroundScene}`);
+        this.scene.bringToTop(this.scene.key);
         // Crea el container que tendrá toda la información
-        new panelMinigameEnd(this,0,0,this.isWin,this.backgroundScene);
+        new PanelMinigameEnd(this,0,0,this.isWin,this.backgroundScene);
     }
 }
