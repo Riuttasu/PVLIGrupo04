@@ -131,31 +131,30 @@ export default class StoreScene extends Phaser.Scene {
             font: 'bold 25px Arial',
             color: '#2ecc71'
         }).setOrigin(0.5);
-        //interaccion del boton
+
         this.managementButton.setInteractive(); 
-        this.managementButton.on('pointerdown', () =>{ this.upgradeManagement(); });
+
+        this.managementButton.on('pointerdown', () =>{ this.upgradeManagement(); })
+
     }
-    
-    /**Metodo que es llamado por el boton de mejora de energia.
-     * Suma la energia del jugador (10 por cada click) y resta los puntos de gestion (10 por cada click)
-     * Metodo que hay musiquita de aumento de energia.
-     */ 
+
     upgradeManagement()
     {
-        console.log("holaaaaaa")
+    
         let cost = 10;
         if(this.managementPoints < cost)
         {
-            console.log("jaen")
+        
             return; 
         }
 
-        console.log("Murcia")
+    
         this.managementPoint -= cost; 
-        // aumentamos el aura
+    // aumentamos el aura
         this.maxEnergy +=10; 
         this.currentEnergy += 10; 
         this.displayedEnergy += 10; 
+
 
         //Reproducimos sonido de compra
         this.sound.play('getskill', {
@@ -427,7 +426,7 @@ export default class StoreScene extends Phaser.Scene {
                 this.designPoints -= cost; 
                 // Aqui tendriamos que cambiarlo del archivo
                 this.designText.setText(`${this.designPoints}`);
-                    console.log("Habilidad mejorada");
+                console.log("Habilidad mejorada");
             }
             else{return}
         }
@@ -437,12 +436,11 @@ export default class StoreScene extends Phaser.Scene {
             {
                 this.programmingPoints -= cost; 
                 // Aqui tendriamos que cambiarlo del archivo
-                this.managementText.setText(`${this.managementPoints}`);
+                this.programmingText.setText(`${this.programmingPoints}`);
                 console.log("Habilidad comprada");
             }
             else{return}
         }
-
         // añadir a la lista de habilidades del profe la nueva habilidad
         this.currentProf.skills.push(skill.id);
         console.log(this.currentProf.skills);
