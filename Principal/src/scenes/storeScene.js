@@ -16,8 +16,9 @@ const TYPE_STYLES = {
     Design:      { color: 0xe74c3c, hex: '#e74c3c', shape: 'triangle', label: 'Desi.' },
     Management:  { color: 0x2ecc71, hex: '#2ecc71', shape: 'square', label: 'Mang.' }
 };
+
 const HABILITY_STATUSES = {
-    NotPurchased: { color: 0xff0000, hex: '#ff0000', label: 'NotPurchased' },   // no comprado
+    NotPurchased: { color: 0x6d6a6a, hex: '#6d6a6a', label: 'NotPurchased' },   // no comprado
     Purchased:    { color: 0x0ff138, hex: '#0ff138', label: 'Purchased' },       // comprado pero no maxeado
     MaxedOut:     { color: 0x8234db, hex: '#8234db', label: 'Maxed Out' }        // maxeado
 };
@@ -54,10 +55,6 @@ export default class StoreScene extends Phaser.Scene {
         this.designPoints = this.playerData.designPoints;
         this.programmingPoints = this.playerData.programmingPoints;
 
-
-
-
-
         //habilidades existentes en el JSON
         const skills = this.cache.json.get('skillsData').map(data => new Skill(data));
         //lista de habilidades que tiene el jugador
@@ -77,9 +74,9 @@ export default class StoreScene extends Phaser.Scene {
         this.MejorasPanel();
         this.drawOnlyHealthBar();
 
-        this.salir = this.add.rectangle (920, 600, 200, 30,0x00120f).setOrigin(0.5).
+        this.salir = this.add.rectangle (975, 75, 150, 30,0x00120f).setOrigin(0.5).
         setStrokeStyle(2, 0xffffff);
-        this.salirText = this.add.text(920, 600, "Salir", {
+        this.salirText = this.add.text(975, 75, "Salir", {
             font: 'bold 18px Arial',        
             color: '#ffffff',
         }).setOrigin(0.5);
@@ -108,70 +105,67 @@ export default class StoreScene extends Phaser.Scene {
         }).setOrigin(0.5);
         this.profPhotoContainer.add([profCard, profSprite, profName]);
 
+        //TODO: poner los simbolos al lado
         // Los puntos que tiene de cada tipo
-        this.profStadisticsContainer = this.add.container(250, 50)
-        this.managementText = this.add.text(0, 0, `${this.managementPoints}`, {
+        this.profStadisticsContainer = this.add.container(300, 50)
+        this.managementText = this.add.text(0, 0, `gestión: ${this.managementPoints}`, {
             font: 'bold 18px Arial',        
             color: TYPE_STYLES['Management'].hex
         }).setOrigin(0.5);
 
-        this.designText = this.add.text(0, 50, `${this.designPoints}`, {
+        this.designText = this.add.text(0, 50, `diseño: ${this.designPoints}`, {
             font: 'bold 18px Arial',        
             color: TYPE_STYLES['Design'].hex
         }).setOrigin(0.5);
 
-        this.programmingText = this.add.text(0, 100, `${this.programmingPoints}`, {
+        this.programmingText = this.add.text(0, 100, `programación: ${this.programmingPoints}`, {
             font: 'bold 18px Arial',        
             color: TYPE_STYLES['Programming'].hex
         }).setOrigin(0.5);
         this.profStadisticsContainer.add([this.managementText, this.designText, this.programmingText]);
 
-        //barra de energy
-        //no se como ponerlo TnT
-          this.managementButton = this.add.circle(  680, 90, 20, 0x00120f).setStrokeStyle(2, 0x2ecc71);
-
-         this.managementButtonText = this.add.text(  680, 90, "+", {
-        font: 'bold 25px Arial',
-        color: '#2ecc71'
+        // este es el boton para mejorar la energia 
+        //forma que va a terner el boton
+        this.managementButton = this.add.circle(  780, 90, 20, 0x00120f).setStrokeStyle(2, 0x2ecc71);
+        this.managementButtonText = this.add.text(  780, 90, "+", {
+            font: 'bold 25px Arial',
+            color: '#2ecc71'
+        }).setOrigin(0.5);
+        //interaccion del boton
+        this.managementButton.setInteractive(); 
+        this.managementButton.on('pointerdown', () =>{ this.upgradeManagement(); });
     }
-).setOrigin(0.5);
-
-this.managementButton.setInteractive(); 
-
-this.managementButton.on('pointerdown', () =>{ this.upgradeManagement(); })
-
-  }
-
-upgradeManagement()
-{
-    console.log("holaaaaaa")
-    let cost = 10;
-    if(this.managementPoints < cost)
+    
+    /**Metodo que es llamado por el boton de mejora de energia.
+     * Suma la energia del jugador (10 por cada click) y resta los puntos de gestion (10 por cada click)
+     * Metodo que hay musiquita de aumento de energia.
+     */ 
+    upgradeManagement()
     {
-        console.log("jaen")
-        return; 
-    }
+        console.log("holaaaaaa")
+        let cost = 10;
+        if(this.managementPoints < cost)
+        {
+            console.log("jaen")
+            return; 
+        }
 
-     console.log("Murcia")
-    this.managementPoint -= cost; 
-  // aumentamos el aura
-    this.maxEnergy +=10; 
-    this.currentEnergy += 10; 
-    this.displayedEnergy += 10; 
+        console.log("Murcia")
+        this.managementPoint -= cost; 
+        // aumentamos el aura
+        this.maxEnergy +=10; 
+        this.currentEnergy += 10; 
+        this.displayedEnergy += 10; 
 
-     //Reproducimos sonido de compra
-          this.sound.play('getskill', {
+        //Reproducimos sonido de compra
+        this.sound.play('getskill', {
         volume: 0.5}); 
 
-    this.managementText.setText(`${this.managementPoints}`); 
+        this.managementText.setText(`${this.managementPoints}`); 
 
-    this.energyGraphics.clear(); 
-    this.drawOnlyHealthBar(); 
-
-
-}
-
-
+        this.energyGraphics.clear(); 
+        this.drawOnlyHealthBar(); 
+    }
 
     drawOnlyHealthBar(){
         // Borramos la energía
@@ -179,7 +173,7 @@ upgradeManagement()
         const g = this.energyGraphics;
         g.clear(); 
         // Preparamos una nueva
-        const bx = 350, by = 50, bw = 260, bh = 80; //posiciones y tamaño de la barra
+        const bx = 475, by = 50, bw = 260, bh = 80; //posiciones y tamaño de la barra
         const pct = Phaser.Math.Clamp(this.displayedEnergy / this.maxEnergy, 0, 1); // nos aseguramos que la energía no se desborde
 
         // Fondo blanco Relleno naranja
@@ -202,24 +196,39 @@ upgradeManagement()
         g.strokeRect(bx + bw, by + 15, 12, 50);
 
         // Actualizamos el texto de energía
-        this.energyText = this.add.text(460, 77, '', {
+        this.energyText = this.add.text(600, 85, '', {
             font: 'bold 16px Arial',
             color: '#2c3e50'
         }).setOrigin(0.5);
         this.energyText.setText(`Energía: ${this.currentEnergy}/${this.maxEnergy}`);
     }
 
-    
-
-
-
-
-
-
-
     //metodo que crea el panel de mejoras
     //tiene los botones de las habilidades (estos tienen que ser botones)
     MejorasPanel(){
+        
+        // Título DISEÑO
+        let design = this.add.rectangle(425, 230, 200, 35, 0xff69b4).setOrigin(0);
+        let designText = this.add.text(530, 247, "DISEÑO", {
+            font: 'bold 18px Arial',
+            color: '#ffffff'
+        }).setOrigin(0.5);
+
+       // Título PROGRAMACIÓN
+       let program = this.add.rectangle(735, 230, 200, 35, 0xe7d63c).setOrigin(0);
+       let programText = this.add.text(840, 247, "PROGRAMACIÓN", {
+            font: 'bold 18px Arial',
+            color: '#ffffff'
+       }).setOrigin(0.5);
+
+        // Título GESTIÓN
+        let management = this.add.rectangle(115, 230, 200, 35, 0x2ecc71).setOrigin(0);
+        let managementText = this.add.text(220, 247, "GESTIÓN", {
+            font: 'bold 18px Arial',
+            color: '#ffffff'
+        }).setOrigin(0.5);
+        //TODO: hacer que cada boton tenga su logo
+
         //los botones que apareceran para las habilidades
         //esto son la posiciones temporales
         this.buttonSkill =[];
@@ -233,28 +242,8 @@ upgradeManagement()
         3. escribe el nombre de la habilidad
         4. hacer que si haces click al método, aparezca la descripcion (mas detalles en el metodo description(description))
         */
-        // Título DISEÑO
-        let design = this.add.rectangle(265, 230, 200, 35, 0xff69b4).setOrigin(0);
-        let designText = this.add.text(365, 247, "DISEÑO", {
-        font: 'bold 18px Arial',
-        color: '#ffffff'
-        }).setOrigin(0.5);
-
-       // Título PROGRAMACIÓN
-       let program = this.add.rectangle(505, 230, 200, 35, 0xe7d63c).setOrigin(0);
-       let programText = this.add.text(605, 247, "PROGRAMACIÓN", {
-        font: 'bold 18px Arial',
-       color: '#ffffff'
-       }).setOrigin(0.5);
-
-      // Título GESTIÓN
-      let management = this.add.rectangle(25, 230, 200, 35, 0x2ecc71).setOrigin(0);
-      let managementText = this.add.text(125, 247, "GESTIÓN", {
-      font: 'bold 18px Arial',
-      color: '#ffffff'
-      }).setOrigin(0.5);
-      
         for (let i = 0; i < this.skillsList.length;++i){
+            // determinar en que estado esta la habilidad (comprada, no comprada o maxeada)
             this.color = HABILITY_STATUSES['NotPurchased'].color;
             this.hex = HABILITY_STATUSES['NotPurchased'].hex
             for(let j = 0; j < this.currentProf.skills.length; ++j){
@@ -263,12 +252,13 @@ upgradeManagement()
                     this.hex = HABILITY_STATUSES['Purchased'].hex;
                 }
             }
+            // aqui empieza a crear los botones de cada habilidad que esta en el JSON
             if (this.skillsList[i].type == "Management"){
-                let skill = this.add.rectangle(25, 280 + (single * 50), 200, 30, 0x00120f).setOrigin(0).
+                let skill = this.add.rectangle(90, 280 + (single * 50), 250, 30, 0x00120f).setOrigin(0).
             
                 setStrokeStyle(2, this.color);
 
-                let skillText = this.add.text(120, 290 + (single * 50), `${this.skillsList[i].name}`, {
+                let skillText = this.add.text(220, 295 + (single * 50), `${this.skillsList[i].name}`, {
                     font: 'bold 16px Arial',        
                     color: this.hex
                 }).setOrigin(0.5);
@@ -284,10 +274,10 @@ upgradeManagement()
                 this.buttonSkill.push(skill);
             }
             else if (this.skillsList[i].type == "Design"){
-                let skill = this.add.rectangle(265, 280 + (you * 50), 200, 30, 0x00120f).setOrigin(0).
+                let skill = this.add.rectangle(400, 280 + (you * 50), 250, 30, 0x00120f).setOrigin(0).
                 setStrokeStyle(2, this.color);
 
-                let skillText = this.add.text(360, 290 + (you * 50), `${this.skillsList[i].name}`, {
+                let skillText = this.add.text(530, 295 + (you * 50), `${this.skillsList[i].name}`, {
                     font: 'bold 16px Arial',        
                     color: this.hex
                 }).setOrigin(0.5);
@@ -303,10 +293,10 @@ upgradeManagement()
                 this.buttonSkill.push(skill);
             }
             else if (this.skillsList[i].type == "Programming"){
-                let skill = this.add.rectangle(505, 280 + (all * 50), 200, 30, 0x00120f).setOrigin(0).
+                let skill = this.add.rectangle(710, 280 + (all * 50), 250, 30, 0x00120f).setOrigin(0).
                 setStrokeStyle(2, this.color);
 
-                let skillText = this.add.text(600, 290 + (all * 50), `${this.skillsList[i].name}`, {
+                let skillText = this.add.text(840, 295 + (all * 50), `${this.skillsList[i].name}`, {
                     font: 'bold 16px Arial',        
                     color: this.hex
                 }).setOrigin(0.5);
@@ -325,6 +315,8 @@ upgradeManagement()
     //metodo que crea el panel de descripcion de la habilidad
     // este metodo es usado cuando se hace click a los botones interactuables
     // esto muestra la descripcion de la habilidad
+
+    //TODO: hacer que apareza un paner de la habilidad escogida y que tengo un boton de quitar.
     Description(skill, rect, text){
         //primero destruye si ya ha escrito algo
         if (this.descriptionTitle) { // titulo que solo va a poner "DESCRITION"
@@ -337,17 +329,42 @@ upgradeManagement()
             this.icon.destroy();
         }
 
+        this.descriptionMarco = this.add.rectangle(550, 310, 500, 450, 0x00120f).setOrigin(0.5).setStrokeStyle(5, 0xFFFFFF);
         // titulo
-        this.descriptionTitle = this.add.text(920, 75, "DESCRIPTION", {
+        this.descriptionTitle = this.add.text(550, 150, "DESCRIPTION", {
             font: 'bold 18px Arial',        
             color: '#ffffff',
         }).setOrigin(0.5);
 
         //icono
         this.icon = this.add.graphics();
-        this.drawTypeSymbol(this.icon, TYPE_STYLES[skill.type], 1050, 50, 7);
+        this.drawTypeSymbol(this.icon, TYPE_STYLES[skill.type], 350, 125, 7);
+        // quitar
+        this.botonQuitar = this.add.rectangle (750, 125, 30, 30,0x00120f).setOrigin(0.5).
+        setStrokeStyle(2, 0xffffff);
+        this.quitarText = this.add.text(750, 125, "x", {
+            font: 'bold 18px Arial',        
+            color: '#ffffff',
+        }).setOrigin(0.5);
+
+        this.botonQuitar.setInteractive();
+
+        this.botonQuitar.on('pointerover', ()=> {
+            this.botonQuitar.setFillStyle(0x0d4239)});
+        this.botonQuitar.on('pointerout', ()=> {
+            this.botonQuitar.setFillStyle(0x00120f)});
+        this.botonQuitar.on('pointerdown', ()=> {
+            this.descriptionTitle.destroy();
+            this.descriptionText.destroy();
+            this.icon.destroy();
+            this.botonQuitar.destroy();
+            this.quitarText.destroy();
+            this.botonComprar.destroy();
+            this.comprarText.destroy();
+            this.descriptionMarco.destroy();
+        });
         //descripcion 
-        this.descriptionText = this.add.text(780, 100, 
+        this.descriptionText = this.add.text(550, 300, 
             `Tipo: ${skill.type}\nObjetivo: ${skill.targetType}\n\n${skill.descriptionshort}\n\n${skill.descriptionlarge}\n\nCoste: ${skill.cost}\n`
             , {
             font: 'bold 14px Arial',        
@@ -355,14 +372,16 @@ upgradeManagement()
             wordWrap: {
             width: 300
             }
-        }).setOrigin(0);
+        }).setOrigin(0.5);
 
-        this.botonComprar = this.add.rectangle (920, 500, 200, 30,0x00120f).setOrigin(0.5).
+        //boton de comprar
+        this.botonComprar = this.add.rectangle (550, 500, 200, 30,0x00120f).setOrigin(0.5).
         setStrokeStyle(2, 0xffffff);
-        this.comprarText = this.add.text(920, 500, "Comprar", {
+        this.comprarText = this.add.text(550, 500, "Comprar", {
             font: 'bold 18px Arial',        
             color: '#ffffff',
         }).setOrigin(0.5);
+        //hacerlo interactuable
         this.botonComprar.setInteractive();
 
         this.botonComprar.on('pointerover', ()=> {
@@ -373,6 +392,8 @@ upgradeManagement()
             this.buy(skill, rect, text)});
 
     }
+
+    // dibujar el simbolo de cada tipo
     drawTypeSymbol(graphics, style, x, y, radius) {
         graphics.clear();
         graphics.lineStyle(3, style.color, 1);
@@ -387,51 +408,49 @@ upgradeManagement()
     }
     //los marcos que se ven en el fondo de la tienda
     Marcos(){
-        this.marcoInfoProfe = this.add.rectangle(0, 0, 310, 210, 0x00120f).setOrigin(0).setStrokeStyle(5, 0xFFFFFF);
-        this.marcoInfoEnergy = this.add.rectangle(310, 0, 430, 210, 0x00120f).setOrigin(0).setStrokeStyle(5, 0xFFFFFF);
-        this.marcoMejoras = this.add.rectangle(0, 210, 740, 410, 0x00120f).setOrigin(0).setStrokeStyle(5, 0xFFFFFF);
-        this.marcoDescription = this.add.rectangle(740, 0, 360, 620, 0x00120f).setOrigin(0).setStrokeStyle(5, 0xFFFFFF);
+        this.marcoInfoProfe = this.add.rectangle(0, 0, 400, 210, 0x00120f).setOrigin(0).setStrokeStyle(5, 0xFFFFFF);
+        this.marcoInfoEnergy = this.add.rectangle(400, 0, 700, 210, 0x00120f).setOrigin(0).setStrokeStyle(5, 0xFFFFFF);
+        this.marcoMejoras = this.add.rectangle(0, 210, 1100, 410, 0x00120f).setOrigin(0).setStrokeStyle(5, 0xFFFFFF);
     }
+
+    // esto es llamado cada vez que pulsas el boton de comprar
     buy(skill, rect, text){
-
-
         let point = 0;
         let cost = skill.cost;
 
-     // Miramos si ya tienes la habilidad
-     if(this.currentProf.skills.includes(skill.id))
-     {
-      point = this.designPoints
-      if(point>= skill.cost)
-      {
-        this.designPoints -= cost; 
-         // Aqui tendriamos que cambiarlo del archivo
-         this.designText.setText(`${this.designPoints}`);
-          console.log("Habilidad mejorada");
-      }
-      else{return}
-     }
-     else{
-        point = this.programmingPoints;
-      if(point>= skill.cost)
-      {
-         this.programmingPoints -= cost; 
-         // Aqui tendriamos que cambiarlo del archivo
-         this.managementText.setText(`${this.managementPoints}`);
-          console.log("Habilidad comprada");
-      }
-      else{return}
-     }
-
+        // Miramos si ya tienes la habilidad
+        if(this.currentProf.skills.includes(skill.id))
+        {
+            point = this.designPoints
+            if(point>= skill.cost)
+            {
+                this.designPoints -= cost; 
+                // Aqui tendriamos que cambiarlo del archivo
+                this.designText.setText(`${this.designPoints}`);
+                    console.log("Habilidad mejorada");
+            }
+            else{return}
+        }
+        else{
+            point = this.programmingPoints;
+            if(point>= skill.cost)
+            {
+                this.programmingPoints -= cost; 
+                // Aqui tendriamos que cambiarlo del archivo
+                this.managementText.setText(`${this.managementPoints}`);
+                console.log("Habilidad comprada");
+            }
+            else{return}
+        }
 
         // añadir a la lista de habilidades del profe la nueva habilidad
         this.currentProf.skills.push(skill.id);
         console.log(this.currentProf.skills);
 
         //Reproducimos sonido de compra
-          this.sound.play('getskill', {
-        volume: 0.5
-    });
+        this.sound.play('getskill', {
+            volume: 0.5});
+
         // cambiar el color del rectangulo
         rect.setStrokeStyle(2, HABILITY_STATUSES['Purchased'].color);
         text.setColor(HABILITY_STATUSES['Purchased'].hex);

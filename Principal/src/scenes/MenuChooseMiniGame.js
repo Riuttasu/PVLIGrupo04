@@ -189,7 +189,7 @@ export default class MenuChooseMiniGame extends Phaser.Scene {
         this.imgManagement = this.add.image(0, -175, 'ManagementMinigame').setDisplaySize(300, 200);
 
         this.DescriptionText = this.add.text(0, 50, 
-            "Minijuego de Gestión:\nEste minijuego mejora tus habilidad de gestión.\n\nControles:\nPulsa las teclas...", {
+            "Minijuego de Gestión:\nEste minijuego mejora tus habilidad de gestión.\n\nControles:\nPulsa las teclas A y D para mover la flechita y W para lanzar la bola", {
             font: 'bold 18px Arial',        
             color: '#ffffff',
             wordWrap: {
