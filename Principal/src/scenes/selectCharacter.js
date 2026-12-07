@@ -5,9 +5,14 @@ export default class selectCharacter extends Phaser.Scene{
     }
     create()
     {
-        if(!this.sound.isPlaying('mainMenuMusic')){
+        const musicKeys = ["musicMenuToni", "musicMenuPablo", "musicMenuRuben"];
+        if (!this.sound.isPlaying('mainMenuMusic')) {
             this.sound.stopAll();
-            this.sound.play('mainMenuMusic', { loop: true });
+            this.currentMusic = this.sound.add('mainMenuMusic', { loop: true });
+            this.currentMusic.play();
+        } else {
+            // Si ya venía sonando de la escena anterior
+            this.currentMusic = this.sound.get('mainMenuMusic');
         }
         this.rescale = 0
         this.playerData = this.registry.get('playerData');
@@ -42,6 +47,7 @@ export default class selectCharacter extends Phaser.Scene{
             });
             image.setOrigin(0.5, 0.5)
             button.on('pointerover', ()=> {
+                this.changeMusic(musicKeys[i]); //Cambiamos la música al pasar el ratón por encima de cada profe
                 const backflip = this.tweens.add({
                     targets: [image],
                     duration: 300,
@@ -61,6 +67,19 @@ export default class selectCharacter extends Phaser.Scene{
             })
             
         };
+    }
+    changeMusic(key) {
+        // Si ya está sonando la música de este profesor
+        if (this.currentMusic && this.currentMusic.key === key) return;
+
+        // Guardamos el segundo para que continue igual
+        let currentTime = 0;
+        if (this.currentMusic && this.currentMusic.isPlaying) {
+            currentTime = this.currentMusic.seek;
+            this.currentMusic.stop();
+        }
+        this.currentMusic = this.sound.add(key, { loop: true });
+        this.currentMusic.play({ seek: currentTime });
     }
     setProfesor(prof, index){
         this.playerData.characterID = index;

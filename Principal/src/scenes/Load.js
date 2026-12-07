@@ -71,8 +71,12 @@ export default class Load extends Phaser.Scene{
         this.load.json('dialogues', 'dialogues.json') //Todos los diálogos del juego
         // Cargamos la musica
         this.load.setPath("../Principal/assets/AUDIO/music/") // Path
-        this.load.audio('mainMenuMusic', 'mainMenu.mp3');
-        this.load.audio('dialogueMusic', 'dialogue.mp3');
+        this.load.audio('mainMenuMusic', 'mainMenu/mainMenu.mp3');
+        this.load.audio('musicMenuToni', 'mainMenu/menuToni.mp3');
+        this.load.audio('musicMenuPablo', 'mainMenu/menuPablo.mp3');
+        this.load.audio('dialogueMusic', 'dialogue/dialogue.mp3');
+        this.load.audio('dialogueToniMusic', 'dialogue/dialogueToni.mp3');
+        this.load.audio('dialoguePabloMusic', 'dialogue/dialoguePablo.mp3');
         this.load.audio('minigameSelectionMusic', 'minigameSelection.mp3');
         this.load.audio('minigameMusic', 'minigame.mp3');
         this.load.audio('shopMusic', 'shop.mp3');
