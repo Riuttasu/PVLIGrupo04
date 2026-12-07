@@ -69,6 +69,14 @@ export default class Load extends Phaser.Scene{
         this.load.json('levelsGestion', 'levelgestion1.json'); // Datos base de los profesores
         this.load.json('chat', 'chat.json'); // Mensajes aleatorios del chat
         this.load.json('dialogues', 'dialogues.json') //Todos los diálogos del juego
+        // Cargamos la musica
+        this.load.setPath("../Principal/assets/AUDIO/music/") // Path
+        this.load.audio('mainMenuMusic', 'mainMenu.mp3');
+        this.load.audio('dialogueMusic', 'dialogue.mp3');
+        this.load.audio('minigameSelectionMusic', 'minigameSelection.mp3');
+        this.load.audio('minigameMusic', 'minigame.mp3');
+        this.load.audio('shopMusic', 'shop.mp3');
+        this.load.audio('rpgMusic', 'RPGBattle.mp3');
 
         this.load.start(); 
         this.load.on('complete', () => {

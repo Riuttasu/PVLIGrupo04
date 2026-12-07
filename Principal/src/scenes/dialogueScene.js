@@ -12,6 +12,7 @@ export default class dialogueScene extends Phaser.Scene{
         this.dialogueIndex = data.dialogueIndex || 0;
     }
     create(){
+        this.sound.play('dialogueMusic', { loop: true });
         this.dialoguesData = this.cache.json.get('dialogues');
         this.player = this.registry.get('playerData');
         this.characters = this.cache.json.get('characterData');
@@ -72,7 +73,7 @@ export default class dialogueScene extends Phaser.Scene{
         //Inputs
         this.input.keyboard.on('keydown-Z', () => this.pass());
         this.input.keyboard.on('keydown-ENTER', () => this.pass());
-        this.input.keyboard.on('keydown-ESC', ()=>{this.scene.start('MenuScene')})
+        this.input.keyboard.on('keydown-ESC', ()=>{this.sound.stopAll(); this.scene.start('MenuScene')})
 
         this.pass(); //Para el primer diálogo
     }
@@ -80,7 +81,7 @@ export default class dialogueScene extends Phaser.Scene{
     pass(){
         this.panelIndex++;
         //Si se acabaron los dialogos se pasa de escena
-        if(this.panelIndex >= this.dialoguesList.length){this.scene.start('MenuScene'); return;}
+        if(this.panelIndex >= this.dialoguesList.length){this.sound.stopAll(); this.scene.start('MenuScene'); return;}
         //Modificar texto
         const currentPanel = this.dialoguesList[this.panelIndex]
         this.panelText.setText(currentPanel.text)

@@ -35,6 +35,7 @@ export default class RPGScene extends pausableScene {
     }
 
     create() {
+        this.sound.play('rpgMusic', { loop: true }); // Música
         super.create(); // Create de la escena pausable para escuchar
         this.isGameOver = false; //Flag que determina el fin del juego
         //Fondo moradito, ya no es moradito, ahora es emo

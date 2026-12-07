@@ -18,6 +18,7 @@ export default class DesignGame extends pausableScene{
     }
         
     create() {
+        this.sound.play('minigameMusic', { loop: false });
         super.create(); // Create de pausablescene para poder pausar
         // fondo de la escena
         let background = this.add.image(0, 0, 'BackgroundDesign');

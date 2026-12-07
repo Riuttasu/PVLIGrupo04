@@ -6,6 +6,10 @@ export default class startMenu extends Phaser.Scene{
     }
     create()
     {
+        if(!this.sound.isPlaying('mainMenuMusic')){
+            this.sound.stopAll();
+            this.sound.play('mainMenuMusic', { loop: true });
+        }
         // Fondo
         let fondo = this.add.image(0,0,'startBackground');
         fondo.setDisplaySize(this.scale.width,this.scale.height);

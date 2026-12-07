@@ -5,6 +5,10 @@ export default class selectCharacter extends Phaser.Scene{
     }
     create()
     {
+        if(!this.sound.isPlaying('mainMenuMusic')){
+            this.sound.stopAll();
+            this.sound.play('mainMenuMusic', { loop: true });
+        }
         this.rescale = 0
         this.playerData = this.registry.get('playerData');
         this.characters = this.registry.get('characterData');
@@ -67,6 +71,7 @@ export default class selectCharacter extends Phaser.Scene{
         this.playerData.managementPoints = 0;
         this.playerData.playerSkillsID = [...prof.skills]; //hay que clonarlos para que se modifiquen durante la partida
         this.playerData.skillsLevels = [...prof.skillsLevels];
+        this.sound.stopAll();
         this.scene.start('dialogueScene', {dialogueIndex: 0});
     }
 }

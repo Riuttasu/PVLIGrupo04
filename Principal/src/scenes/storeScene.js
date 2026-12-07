@@ -32,6 +32,7 @@ export default class StoreScene extends pausableScene {
         this.skillsData = this.registry.get('skillsData');
     }
     create(){
+        this.sound.play('shopMusic', { loop: true });
         super.create(); // Create de pausableScene para poder pausar
         // varialbles
         //jugador actual (esto esta en el json de characterData)
@@ -75,6 +76,7 @@ export default class StoreScene extends pausableScene {
         this.salir.on('pointerout', ()=> {
             this.salir.setFillStyle(0x00120f)});
         this.salir.on('pointerdown', ()=> {
+            this.sound.stopAll();
            this.scene.start('MenuScene');});
 
     }
