@@ -1,4 +1,5 @@
 import Skill from '../gameObjects/RPG/Skill.js';
+import pausableScene from './pausableScene.js';
 
 /**Esto va a ser la escena de la tienda / mejoras
  * y tendra los siguientes elementos:
@@ -22,7 +23,7 @@ const HABILITY_STATUSES = {
     MaxedOut:     { color: 0x8234db, hex: '#8234db', label: 'Maxed Out' }        // maxeado
 };
 
-export default class StoreScene extends Phaser.Scene {
+export default class StoreScene extends pausableScene {
     constructor() {
         super({ key: 'StoreScene' });
     }
@@ -31,6 +32,7 @@ export default class StoreScene extends Phaser.Scene {
         this.skillsData = this.registry.get('skillsData');
     }
     create(){
+        super.create(); // Create de pausableScene para poder pausar
         // varialbles
         //jugador actual (esto esta en el json de characterData)
         const characters = this.cache.json.get('characterData');

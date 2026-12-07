@@ -1,3 +1,8 @@
+const TYPE_STYLES = {
+    Toni: { color: 0xe7d63c, hex: '#e7d63c'},
+    Pablo: { color: 0xe74c3c, hex: '#e74c3c'},
+    Ruben: { color: 0x2ecc71, hex: '#2ecc71'}
+};
 export default class dialogueScene extends Phaser.Scene{
     constructor()
     {
@@ -24,8 +29,8 @@ export default class dialogueScene extends Phaser.Scene{
         this.leftEntered = false;
         this.currentRightChar = null;
         //Sprites
-        this.leftSprite = this.add.image(-250, this.targetY, this.playerProfName).setVisible(false);
-        this.rightSprite = this.add.image(1350, this.targetY, this.playerProfName).setVisible(false);
+        this.leftSprite = this.add.image(-250, this.targetY, this.playerProfName).setVisible(false).setDisplaySize(600, 800);
+        this.rightSprite = this.add.image(1350, this.targetY, this.playerProfName).setVisible(false).setDisplaySize(600, 800);
         //Panel
         this.panel = this.add.container(0,0)
         const panelGfx = this.add.graphics();
@@ -41,11 +46,11 @@ export default class dialogueScene extends Phaser.Scene{
             wordWrap: { width: 870 }
         }).setOrigin(0,0);
         //Panel con el nombre de quien habla
-        const nameBoxGfx = this.add.graphics();
-        nameBoxGfx.fillStyle(0x7acbf5, 1); 
-        nameBoxGfx.lineStyle(3, 0x002c5c, 1);
-        nameBoxGfx.fillRoundedRect(45, 435, 260, 38, 19);
-        nameBoxGfx.strokeRoundedRect(45, 435, 260, 38, 19);
+        this.nameBoxGfx = this.add.graphics();
+        this.nameBoxGfx.fillStyle(0x7acbf5, 1); 
+        this.nameBoxGfx.lineStyle(3, 0x002c5c, 1);
+        this.nameBoxGfx.fillRoundedRect(45, 435, 260, 38, 19);
+        this.nameBoxGfx.strokeRoundedRect(45, 435, 260, 38, 19);
         this.panelNameText = this.add.text(175, 454, '', {
             font: 'bold 24px Arial',
             color: '#0b2545'
@@ -63,13 +68,13 @@ export default class dialogueScene extends Phaser.Scene{
             ease: 'Sine.easeInOut'
         });
 
-        this.panel.add([panelGfx, nameBoxGfx, this.panelNameText, this.panelText, this.arrowSprite]);
+        this.panel.add([panelGfx, this.nameBoxGfx, this.panelNameText, this.panelText, this.arrowSprite]);
         //Inputs
         this.input.keyboard.on('keydown-Z', () => this.pass());
         this.input.keyboard.on('keydown-ENTER', () => this.pass());
         this.input.keyboard.on('keydown-ESC', ()=>{this.scene.start('MenuScene')})
 
-        this.pass();
+        this.pass(); //Para el primer diálogo
     }
     /** */
     pass(){
@@ -77,10 +82,20 @@ export default class dialogueScene extends Phaser.Scene{
         //Si se acabaron los dialogos se pasa de escena
         if(this.panelIndex >= this.dialoguesList.length){this.scene.start('MenuScene'); return;}
         //Modificar texto
-        this.panelText.setText(this.dialoguesList[this.panelIndex].text)
-        this.panelNameText.setText(this.dialoguesList[this.panelIndex].character)
-        this.updateCharacterSprites(this.dialoguesList[this.panelIndex].character);
+        const currentPanel = this.dialoguesList[this.panelIndex]
+        this.panelText.setText(currentPanel.text)
+        this.panelNameText.setText(currentPanel.character)
+        this.refreshRectangle(this.nameBoxGfx, TYPE_STYLES[currentPanel.character].color)
+        this.updateCharacterSprites(currentPanel.character);
     }
+    refreshRectangle(rect, color = 0x7acbf5){
+        rect.clear()
+        rect.fillStyle(color, 1); 
+        rect.lineStyle(3, 0x002c5c, 1);
+        rect.fillRoundedRect(45, 435, 260, 38, 19);
+        rect.strokeRoundedRect(45, 435, 260, 38, 19);
+    }
+
     /**Llama al resto de métodos para mover todos los sprites a su nuevo estado 
      * @param {*} speaker es el que está hablando en ese estado
     */
@@ -131,8 +146,8 @@ export default class dialogueScene extends Phaser.Scene{
         }
     }
     /**Mete al sprite correspondiente por la derecha */
-    enterRightCharacter(characterName) {
-        this.rightSprite.setTexture(characterName);
+    enterRightCharacter(characterName = 'enemyFace1') {
+        this.rightSprite.setTexture(characterName || 'enemyFace1');
         this.rightSprite.setPosition(1350, this.targetY);
         this.rightSprite.setVisible(true);
 
@@ -150,7 +165,7 @@ export default class dialogueScene extends Phaser.Scene{
     applySpeakerFocus(sprite, isSpeaking) {
         this.tweens.add({
             targets: sprite,
-            scale: isSpeaking ? 1 : 0.92,
+            scale: isSpeaking ? 0.2 : 0.18,
             alpha: isSpeaking ? 1 : 0.65,
             duration: 220,
             ease: 'Power2'
