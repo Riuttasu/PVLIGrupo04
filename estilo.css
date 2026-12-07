@@ -1,12 +1,14 @@
 /*Fuente custom*/
 @font-face {
   font-family: comicFont; 
-  src: url(/Principal/assets/TTF/Paperkind-vm8zO.ttf);
+  src: url(/Principal/assets/TTF/ChirumiruPapercutFont-lDLe.ttf);
 }
 /*HTML*/
 /*Fondo del todo*/
 body {
   background-color: rgb(255, 211, 227);
+  display: flex;
+  flex-direction: column;
   margin: 0;
   padding: 0;
 }
@@ -17,17 +19,16 @@ main {
   height: auto;
   min-height: 100vh;
   padding-top: 1px;
-  padding-top: 1px;
   margin: auto;
 }
 /*Encabezado grande*/
 h1 {
   /*Colores*/
-  background: #30075e;
+  background: #8155b3;
   color: white;
   /*Tamano letra y su estilo*/
   font-size: 50px;
-  font-family: "Comic Sans MS", "Comic Sans"; /*Jejejejeje comic sans*/
+  font-family: comicFont; /*Jejejejeje comic sans*/
   /*Espaciado de contenido*/
   padding: 1px;
   margin: 0;
@@ -54,7 +55,7 @@ h3{
   width: 75%;
   font-weight: 400;
   font-size: 30px;
-  font-family: "Comic Sans MS", "Comic Sans";
+  font-family: comicFont;
   font-style: normal;
   text-align: justify;
 }
@@ -74,16 +75,20 @@ h3{
 /*Los botones en si*/
 .sectionbutton {
   /*Estilo*/
-
+  background: url(/ImagesWeb/webButton.png);
   /*Tamaño*/
-  height: 30px;
+  height: 60px;
   width: 250px;
+  padding-top: 10px;
   /*Texto*/
-  font-size: 20px;
+  font-family: comicFont;
+  font-size: 30px;
   font-weight: 300;
   text-align: center;
   /*Otro*/
   display: inline-block;
+  background-size: 100% 100%;
+  border: 0px;
 }
 /*Redes*/
 .socialmedia{
