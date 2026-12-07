@@ -1,7 +1,8 @@
 const TYPE_STYLES = {
     Toni: { color: 0xe7d63c, hex: '#e7d63c'},
     Pablo: { color: 0xe74c3c, hex: '#e74c3c'},
-    Ruben: { color: 0x2ecc71, hex: '#2ecc71'}
+    Ruben: { color: 0x2ecc71, hex: '#2ecc71'},
+    Narrador: { color: 0x7acbf5, hex: '#7acbf5'}
 };
 export default class dialogueScene extends Phaser.Scene{
     constructor()
@@ -12,6 +13,7 @@ export default class dialogueScene extends Phaser.Scene{
         this.dialogueIndex = data.dialogueIndex || 0;
     }
     create(){
+        
         this.dialoguesData = this.cache.json.get('dialogues');
         this.player = this.registry.get('playerData');
         this.characters = this.cache.json.get('characterData');
@@ -72,15 +74,28 @@ export default class dialogueScene extends Phaser.Scene{
         //Inputs
         this.input.keyboard.on('keydown-Z', () => this.pass());
         this.input.keyboard.on('keydown-ENTER', () => this.pass());
-        this.input.keyboard.on('keydown-ESC', ()=>{this.scene.start('MenuScene')})
-
+        this.input.keyboard.on('keydown-ESC', ()=>{this.sound.stopAll(); this.scene.start('MenuScene')})
+        //Musica
+        switch(this.player.characterID) {
+            case 0:
+                this.sound.play('dialogueToniMusic', { loop: true });
+                break;
+            case 1:
+                this.sound.play('dialoguePabloMusic', { loop: true });
+                break;
+            //case 2:
+            //    this.sound.play('dialogueRubenMusic', { loop: true });
+            //    break;
+            default:
+                this.sound.play('dialogueMusic', { loop: true });
+        }
         this.pass(); //Para el primer diálogo
     }
     /** */
     pass(){
         this.panelIndex++;
         //Si se acabaron los dialogos se pasa de escena
-        if(this.panelIndex >= this.dialoguesList.length){this.scene.start('MenuScene'); return;}
+        if(this.panelIndex >= this.dialoguesList.length){this.sound.stopAll(); this.scene.start('MenuScene'); return;}
         //Modificar texto
         const currentPanel = this.dialoguesList[this.panelIndex]
         this.panelText.setText(currentPanel.text)

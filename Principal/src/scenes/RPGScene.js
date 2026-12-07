@@ -35,6 +35,7 @@ export default class RPGScene extends pausableScene {
     }
 
     create() {
+        this.sound.play('rpgMusic', { loop: true }); // Música
         super.create(); // Create de la escena pausable para escuchar
         this.isGameOver = false; //Flag que determina el fin del juego
         //Fondo moradito, ya no es moradito, ahora es emo
@@ -855,6 +856,7 @@ export default class RPGScene extends pausableScene {
             this.playerData.level++;
             // Tras un ratin, vuelve al menú
             this.time.delayedCall(4000, () => {
+                this.sound.stopAll();
                 //this.playerData.characterID++; //Debug para ver a todos los profes en combate
                 this.scene.start('dialogueScene', {dialogueIndex: 1});
             });
@@ -872,6 +874,7 @@ export default class RPGScene extends pausableScene {
             }).setOrigin(0.5);
             //Tras un ratín vuelve al menú
             this.time.delayedCall(3000, () => {
+                this.sound.stopAll();
                 this.scene.start('defeatScene', { isWin: false, backgroundScene: 'RPGScene' });
             });
         }
