@@ -86,9 +86,9 @@ export default class dialogueScene extends Phaser.Scene{
             case 1:
                 this.sound.play('dialoguePabloMusic', { loop: true });
                 break;
-            //case 2:
-            //    this.sound.play('dialogueRubenMusic', { loop: true });
-            //    break;
+            case 2:
+                this.sound.play('dialogueRubenMusic', { loop: true });
+                break;
             default:
                 this.sound.play('dialogueMusic', { loop: true });
         }

@@ -36,13 +36,6 @@ export default class StoreScene extends pausableScene {
         this.sound.play('shopMusic', { loop: true });
         super.create(); // Create de pausableScene para poder pausar
         // varialbles
-        
-        //La musica
-        this.musicBackground = this.sound.add('shopsong', { //La configuro como que al llegar al final se repite y con su volumen
-            loop: true,
-            volume: 0.2
-        }); 
-        this.musicBackground.play();  //La enciendo
 
         //Efectos de sonido
        
