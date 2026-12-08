@@ -29,7 +29,8 @@ export default class Player extends Phaser.GameObjects.Sprite {
     preUpdate(t,dt){
         // moviminento del jugador con la tecla espaciadora
         if (this.space.isDown && this.body.onFloor()) {
-            this.body.setVelocityY(-this.jumpSpeed); // saltar hacia arriba
+            this.body.setVelocityY(-this.jumpSpeed);
+             this.scene.sound.play('jump'); // saltar hacia arriba
         }
     }
 }
