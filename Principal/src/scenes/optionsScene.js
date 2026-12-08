@@ -16,7 +16,9 @@ export default class optionsScene extends Phaser.Scene
     }
     create()
     {
-        this.scene.bringToTop(this.scene.key);
+        // Salida por escape
+        this.input.keyboard.on('keydown-ESC', () => {this.quit()});
+        this.scene.bringToTop(this.scene.key); // Superpone la escena ante las demas
         // Fondo
         let background = this.add.image(this.scale.width/2,this.scale.height/2,'optionsBackground');
         background.setDisplaySize(this.scale.width,this.scale.height);
@@ -30,18 +32,15 @@ export default class optionsScene extends Phaser.Scene
         // Boton de volver  
         let backButton = this.add.image(this.scale.width/2,500,'backButton');
         backButton.setDisplaySize(300,120);
-        backButton.setInteractive();
-        // Funcion de volver, puede volver al menu principal o al de pausa
-        if (this.isMain){
-            backButton.on('pointerdown',()=>{
-                this.scene.start('startMenu')
-            })
-        }
+        backButton.setInteractive().on('pointerdown',()=>{this.quit();});
+    }
+    // Funcion de volver, puede volver al menu principal o al de pausa
+    quit(){
+        if (this.isMain)
+            this.scene.start('startMenu');
         else {
-            backButton.on('pointerdown', ()=>{
-                this.scene.start('pause',{key: `${this.backgroundScene}`});
-                this.scene.stop();
-            })
+            this.scene.start('pause',{key: `${this.backgroundScene}`});
+            this.scene.stop();
         }
     }
 }
