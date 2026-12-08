@@ -6,5 +6,6 @@
     "designPoints": 0,
     "managementPoints": 0,
     "playerSkillsID":[],
-    "skillsLevels":[]
+    "skillsLevels":[],
+    "isTutorialRPG": true
 }

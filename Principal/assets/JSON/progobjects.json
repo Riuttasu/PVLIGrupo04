@@ -1,0 +1,16 @@
+[   
+ "string",
+ "bool",
+ "int",
+ "double",
+ "decimal",
+ "for i = 0",
+ "if true",
+ "else if",
+ "else",
+ "function()",
+ "include",
+ "class",
+ "struct",
+ "extend"
+]

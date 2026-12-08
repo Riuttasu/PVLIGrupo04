@@ -4,7 +4,8 @@
 import Player from '../gameObjects/ManagementGame/Player.js';
 import Ball from '../gameObjects/ManagementGame/Ball.js';
 import InfoBar from '../gameObjects/ManagementGame/InfoBar.js';
-export default class ManagementGame extends Phaser.Scene{
+import pausableScene from './pausableScene.js';
+export default class ManagementGame extends pausableScene{
 
    // Scena del mimjuego de gestión en esta se controla la lógica del juego. En este juego se carcteriaza porque el jugador debe de lanzar
    // diversas bolas hacia arriba y conseguir juntar 3 del mismo color, al conseguirlo  se eliminarán las bolas y  conseguira puntos, el juego se pasa al llegar al objetivo previsto
@@ -181,7 +182,8 @@ while(i<levels.length)
     }
     create() //Feo pero feo el codigo este
     {
-     
+        this.sound.play('minigameMusic', { loop: false });
+      super.create(); // Create de pausableScene para poder pausar
         let Background =this.add.image(0,0,'BackgroundManagment'); // Cargo el fondo
         Background.setOrigin(0,0);  //Pongo su origen en el 0
         Background.setDisplaySize(1100,620);

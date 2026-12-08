@@ -19,11 +19,24 @@ export default class Load extends Phaser.Scene{
     
         this.lod = this.add.image( 550, 310,'mini');
         this.lod.setDisplaySize(400,400);
+        // Load Fuente
+        this.load.setPath("../Principal/assets/TTF/") // Path
+        this.load.font('paperFont','ChirumiruPapercutFont-lDLe.ttf')
         // Load Imagenes
         this.load.setPath("../Principal/assets/IMG/") // Path
         // UI
         this.load.image('SceneButton', 'UI/buttonscene.png');
-        this.load.image('GithubBackground', 'UI/GithubBackground.png')
+        this.load.image('GithubBackground', 'UI/GithubBackground.png');
+        this.load.image('playButton','UI/playButton.png');
+        this.load.image('creditsButton','UI/creditsButton.png');
+        this.load.image('optionsButton', 'UI/optionsButton.png');
+        this.load.image('exitButton', 'UI/exitButton.png');
+        this.load.image('backButton','UI/backButton.png');
+        // Start, opciones y creditos
+        this.load.image('gameLogo','UI/logo.png');
+        this.load.image('startBackground','UI/startBackground.png');
+        this.load.image('optionsBackground','UI/optionsBackground.png');
+        this.load.image('soundBall','UI/soundBall.png');
         // Profesores 
         this.load.image('Toni', 'Prof/Toni.png');
         this.load.image('Pablo', 'Prof/Pablo.png');
@@ -45,7 +58,7 @@ export default class Load extends Phaser.Scene{
         // Minijuego Programacion
         this.load.spritesheet('playerprog','MinijuegoProgramming/playerprog.png',{frameWidth:64,frameHeight:64});
         this.load.image('objectprog', 'MinijuegoProgramming/objectprog.png');
-        this.load.image('BackgroundProgramming', 'MinijuegoProgramming/backgroundprog.png');
+        this.load.image('BackgroundProgramming', 'MinijuegoProgramming/progBackground.png');
         // RPG
         this.load.image('enemyFace1', 'RPG/enemyFace1.png');
         this.load.image('enemyFace2', 'RPG/enemyFace2.png');
@@ -57,10 +70,22 @@ export default class Load extends Phaser.Scene{
         this.load.json('levelsData', 'levels.json'); //Compendio de niveles con la lista de los indices de 
         this.load.json('playerData', 'player.json'); // Datos del jugador
         this.load.json('characterData', 'character.json'); // Datos base de los profesores
-      this.load.json('levelsGestion', 'levelgestion1.json'); // Datos base de los profesores
-
+        this.load.json('progobjects','progobjects.json'); // Nombres objetos minijuego programacion
+        this.load.json('levelsGestion', 'levelgestion1.json'); // Datos base de los profesores
         this.load.json('chat', 'chat.json'); // Mensajes aleatorios del chat
         this.load.json('dialogues', 'dialogues.json') //Todos los diálogos del juego
+        // Cargamos la musica
+        this.load.setPath("../Principal/assets/AUDIO/music/") // Path
+        this.load.audio('mainMenuMusic', 'mainMenu/mainMenu.mp3');
+        this.load.audio('musicMenuToni', 'mainMenu/menuToni.mp3');
+        this.load.audio('musicMenuPablo', 'mainMenu/menuPablo.mp3');
+        this.load.audio('dialogueMusic', 'dialogue/dialogue.mp3');
+        this.load.audio('dialogueToniMusic', 'dialogue/dialogueToni.mp3');
+        this.load.audio('dialoguePabloMusic', 'dialogue/dialoguePablo.mp3');
+        this.load.audio('minigameSelectionMusic', 'minigameSelection.mp3');
+        this.load.audio('minigameMusic', 'minigame.mp3');
+        this.load.audio('shopMusic', 'shop.mp3');
+        this.load.audio('rpgMusic', 'RPGBattle.mp3');
 
     
 

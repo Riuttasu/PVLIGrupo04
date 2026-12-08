@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /**esta es una escena que sirve para elegir el minijuego:
  * nos enseña las estadisisticas del personaje, la foto del profe.
  * están los botones para elegir el minijuego y te lleva a las escenas correspondientes al hacer click en el boton.
@@ -16,6 +17,12 @@ const TYPE_STYLES = {
 };
 
 export default class MenuChooseMiniGame extends Phaser.Scene {
+=======
+import pausableScene from "./pausableScene.js";
+
+/**esta es una escena que sirve para elegir el minijuego */
+export default class MenuChooseMiniGame extends pausableScene{
+>>>>>>> ce526c097b60a51d29d0e3d4d7d9c0fc4625ceec
     constructor() {
         super({key: 'MenuChooseMiniGame'});
     }
@@ -23,7 +30,7 @@ export default class MenuChooseMiniGame extends Phaser.Scene {
         this.playerData = this.registry.get('playerData');
     }
     create() {
-
+        super.create(); // Super de pausablescene para poder pausar
         //fondo de la escena
         //Fondo moradito, ya no es moradito, ahora es emo
         this.cameras.main.setBackgroundColor('#00120f');

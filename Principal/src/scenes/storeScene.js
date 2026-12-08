@@ -1,4 +1,5 @@
 import Skill from '../gameObjects/RPG/Skill.js';
+import pausableScene from './pausableScene.js';
 
 /**Esto va a ser la escena de la tienda / mejoras
  * y tendra los siguientes elementos:
@@ -23,7 +24,7 @@ const HABILITY_STATUSES = {
     MaxedOut:     { color: 0x8234db, hex: '#8234db', label: 'Maxed Out' }        // maxeado
 };
 
-export default class StoreScene extends Phaser.Scene {
+export default class StoreScene extends pausableScene {
     constructor() {
         super({ key: 'StoreScene' });
     }
@@ -32,6 +33,8 @@ export default class StoreScene extends Phaser.Scene {
         this.skillsData = this.registry.get('skillsData');
     }
     create(){
+        this.sound.play('shopMusic', { loop: true });
+        super.create(); // Create de pausableScene para poder pausar
         // varialbles
         
         //La musica
@@ -86,7 +89,12 @@ export default class StoreScene extends Phaser.Scene {
             this.salir.setFillStyle(0x0d4239)});
         this.salir.on('pointerout', ()=> {
             this.salir.setFillStyle(0x00120f)});
+<<<<<<< HEAD
         this.salir.on('pointerdown', ()=> { this.musicBackground.stop();
+=======
+        this.salir.on('pointerdown', ()=> {
+            this.sound.stopAll();
+>>>>>>> ce526c097b60a51d29d0e3d4d7d9c0fc4625ceec
            this.scene.start('MenuScene');});
 
     }
