@@ -107,17 +107,34 @@ export default class MenuChooseMiniGame extends pausableScene{
     
     //Crea las barras de estadisticas de cada tipo 
     Stadistics(){
-        this.profStadisticsContainer = this.add.container(900, 100);
+        // this.profStadisticsContainer = this.add.container(900, 100);
         
-        //Crea la capsula 
-        this.StadisticsDesign = this.add.rectangle(250, 475, 40, 200, 0xffffff).setStrokeStyle(4, TYPE_STYLES.Design.color);
-        this.StadisticsManagement = this.add.rectangle(310, 475, 40, 200, 0xffffff).setStrokeStyle(4, TYPE_STYLES.Management.color);
-        this.StadisticsProgrammings = this.add.rectangle(370, 475, 40, 200, 0xffffff).setStrokeStyle(4, TYPE_STYLES.Programming.color);
+        // //Crea la capsula 
+        // this.StadisticsDesign = this.add.rectangle(250, 475, 40, 200, 0xffffff).setStrokeStyle(4, TYPE_STYLES.Design.color);
+        // this.StadisticsManagement = this.add.rectangle(310, 475, 40, 200, 0xffffff).setStrokeStyle(4, TYPE_STYLES.Management.color);
+        // this.StadisticsProgrammings = this.add.rectangle(370, 475, 40, 200, 0xffffff).setStrokeStyle(4, TYPE_STYLES.Programming.color);
 
-        //la barra de energia se llene dependiendo de los puntos del jugador
-        this.BarraDesign = this.add.rectangle(230, 575, 40, this.designPoints, 0xf29f96).setOrigin(0, 1);
-        this.BarraManagement = this.add.rectangle(290, 575, 40, this.managementPoints, 0x87ecb1).setOrigin(0, 1);
-        this.BarraProgrammings = this.add.rectangle(350, 575, 40, this.programmingPoints, 0xf7f0aa).setOrigin(0, 1);
+        // //la barra de energia se llene dependiendo de los puntos del jugador
+        // this.BarraDesign = this.add.rectangle(230, 575, 40, this.designPoints, 0xf29f96).setOrigin(0, 1);
+        // this.BarraManagement = this.add.rectangle(290, 575, 40, this.managementPoints, 0x87ecb1).setOrigin(0, 1);
+        // this.BarraProgrammings = this.add.rectangle(350, 575, 40, this.programmingPoints, 0xf7f0aa).setOrigin(0, 1);
+        this.profStadisticsContainer = this.add.container(300, 400);
+        this.managementText = this.add.text(0, 0, `gestión: ${this.managementPoints}`, {
+            font: 'bold 18px Arial',        
+            color: TYPE_STYLES['Management'].hex
+        }).setOrigin(0.5);
+
+        this.programmingText = this.add.text(0, 75, `programación: ${this.programmingPoints}`, {
+            font: 'bold 18px Arial',        
+            color: TYPE_STYLES['Programming'].hex
+        }).setOrigin(0.5);
+
+        this.designText = this.add.text(0, 150, `diseño: ${this.designPoints}`, {
+            font: 'bold 18px Arial',        
+            color: TYPE_STYLES['Design'].hex
+        }).setOrigin(0.5);
+
+        this.profStadisticsContainer.add([this.managementText, this.designText, this.programmingText]);
 
     }
 
