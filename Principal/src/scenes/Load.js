@@ -54,7 +54,7 @@ export default class Load extends Phaser.Scene{
         this.load.image('obstacles', 'MinijuegoDesign/obstacles.png');
         this.load.image('player', 'MinijuegoDesign/player.png');
         this.load.image('backgroundMenuChooseMiniGame', 'MinijuegoDesign/BackgroundMenuChooseMiniGame.jpg');
-        this.load.image('BackgroundDesign', 'MinijuegoDesign/backgroundDesign.jpg');
+        this.load.image('BackgroundDesign', 'MinijuegoDesign/backgroundDesign.png');
         // Minijuego Programacion
         this.load.spritesheet('playerprog','MinijuegoProgramming/playerprog.png',{frameWidth:64,frameHeight:64});
         this.load.image('objectprog', 'MinijuegoProgramming/objectprog.png');
@@ -63,6 +63,11 @@ export default class Load extends Phaser.Scene{
         this.load.image('enemyFace1', 'RPG/enemyFace1.png');
         this.load.image('enemyFace2', 'RPG/enemyFace2.png');
         this.load.image('enemyFace3', 'RPG/enemyFace3.png');
+        //Dialogue
+        this.load.image('dialogueBackground', 'Dialogue/backgroundCafe.png');
+        //ChooseMinigame
+        this.load.image('chooseMinigameBackground', 'ChooseMinigame/backgroundLab.png');
+        this.load.image('storeBackground', 'Store/background.png');
         // cargamos los json
         this.load.setPath("./Principal/assets/JSON/");
         this.load.json('skillsData', 'skills.json'); //Compendio de habilidades

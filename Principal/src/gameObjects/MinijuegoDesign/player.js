@@ -20,7 +20,8 @@ export default class Player extends Phaser.GameObjects.Sprite {
         // queremos que el jugador tenga fisicas y cosas etc...
         this.scene.physics.add.existing(this);
         this.body.setGravityY(gravity); // gravedad del jugador
-        this.body.setCollideWorldBounds();// no queremos que el jugador se salga de los límites del mundo
+
+        this.body.setCollideWorldBounds(true);// no queremos que el jugador se salga de los límites del mundo
 
         // tecla espaciadora para saltar, se añade a la escena
         this.space = this.scene.input.keyboard.addKey(Phaser.Input.Keyboard.KeyCodes.SPACE);

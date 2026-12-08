@@ -13,7 +13,10 @@ export default class dialogueScene extends Phaser.Scene{
         this.dialogueIndex = data.dialogueIndex || 0;
     }
     create(){
-        
+        let background = this.add.image(0, 0, 'dialogueBackground');
+        background.setOrigin(0, 0);
+        background.setDisplaySize(this.scale.width,this.scale.height);
+
         this.dialoguesData = this.cache.json.get('dialogues');
         this.player = this.registry.get('playerData');
         this.characters = this.cache.json.get('characterData');

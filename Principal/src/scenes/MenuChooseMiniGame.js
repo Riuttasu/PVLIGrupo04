@@ -25,6 +25,10 @@ export default class MenuChooseMiniGame extends pausableScene{
         this.playerData = this.registry.get('playerData');
     }
     create() {
+        let background = this.add.image(0, 0, 'chooseMinigameBackground');
+        background.setOrigin(0, 0);
+        background.setDisplaySize(this.scale.width,this.scale.height);
+
         super.create(); // Super de pausablescene para poder pausar
         //fondo de la escena
         //Fondo moradito, ya no es moradito, ahora es emo
@@ -40,13 +44,19 @@ export default class MenuChooseMiniGame extends pausableScene{
         this.programmingPoints = this.playerData.programmingPoints;
 
         //titulo
-        let textTitle =
-        new Phaser.GameObjects.Text(this, this.scale.width / 3.5, 100, "ELIGE UN MINIJUEGO", 
-        { fontFamily: 'Georgia, "Goudy Bookletter 1911", Times, serif' });
-        textTitle.setOrigin(0.5, 0.5);
-        textTitle.setScale(2, 2);
-        textTitle.setStroke('#000000', 6)
-        this.add.existing(textTitle);
+        // Bocadillo de diálogo del profesor
+        const bubbleGfx = this.add.graphics();
+        bubbleGfx.fillStyle(0xffffff, 1);
+        bubbleGfx.fillRoundedRect(400, 35, 300, 175, 45);
+        bubbleGfx.lineStyle(4, 0x2c3e50, 1);
+        bubbleGfx.strokeRoundedRect(400, 35, 300, 175, 45);
+        //Texto inicial del bocadillo, se puede cambiar con la función pushChat(msg)
+        this.speechText = this.add.text(550, 122, `¡Elige un Minijuego ${this.currentProf.name}!`, {
+            font: 'bold 30px Arial',
+            color: '#2c3e50',
+            align: 'center',
+            wordWrap: { width: 200 }
+        }).setOrigin(0.5);
 
         //metodos
         this.ButtonMinigame();
@@ -59,32 +69,32 @@ export default class MenuChooseMiniGame extends pausableScene{
     // (mira los q hay en la descripcion de arriba para saber que hacen los botones).
     ButtonMinigame(){
         //boton para ir al minijuego de gestion
-        let BotonManagement = this.add.rectangle(550,400,250,50,0x2ecc71).setStrokeStyle(4, 0x000000);
+        let BotonManagement = this.add.rectangle(200,300,250,50,0x2ecc71).setStrokeStyle(4, 0x000000);
         BotonManagement.setInteractive();
 
         let textManagement = 
-        this.add.text(550, 400, `Gestión`, {
+        this.add.text(200, 300, `Gestión`, {
             font: 'bold 18px Arial',        
             color: '#000000'
         }).setOrigin(0.5);
 
         //boton para ir al minijuego de programación
-        let Botonprogramming = this.add.rectangle(550,475,250,50,0xe7d63c).setStrokeStyle(4, 0x000000);
+        let Botonprogramming = this.add.rectangle(550,300,250,50,0xe7d63c).setStrokeStyle(4, 0x000000);
         Botonprogramming.setInteractive();
 
         let textProgramming = 
-        this.add.text(550, 475, `Programación`, {
+        this.add.text(550, 300, `Programación`, {
             font: 'bold 18px Arial',        
             color: '#000000'
         }).setOrigin(0.5);
 
 
         //boton para ir al minijuego de diseño
-        let BotonDesign = this.add.rectangle(550,550,250,50,0xe74c3c).setStrokeStyle(4, 0x000000);
+        let BotonDesign = this.add.rectangle(900,300,250,50,0xe74c3c).setStrokeStyle(4, 0x000000);
         BotonDesign.setInteractive();
 
         let textDesign = 
-        this.add.text(550, 550, `Diseño`, {
+        this.add.text(900, 300, `Diseño`, {
             font: 'bold 18px Arial',        
             color: '#000000'
         }).setOrigin(0.5);
@@ -118,7 +128,7 @@ export default class MenuChooseMiniGame extends pausableScene{
         // this.BarraDesign = this.add.rectangle(230, 575, 40, this.designPoints, 0xf29f96).setOrigin(0, 1);
         // this.BarraManagement = this.add.rectangle(290, 575, 40, this.managementPoints, 0x87ecb1).setOrigin(0, 1);
         // this.BarraProgrammings = this.add.rectangle(350, 575, 40, this.programmingPoints, 0xf7f0aa).setOrigin(0, 1);
-        this.profStadisticsContainer = this.add.container(300, 400);
+        this.profStadisticsContainer = this.add.container(300, 50);
         this.managementText = this.add.text(0, 0, `gestión: ${this.managementPoints}`, {
             font: 'bold 18px Arial',        
             color: TYPE_STYLES['Management'].hex
@@ -142,7 +152,7 @@ export default class MenuChooseMiniGame extends pausableScene{
     //Esto lo hago cogiendo la informacion de JSON.
     TeacherPhoto(){
         //foto de profesor, nombre del profesor, y estilo del profesor (color)
-        this.profPhotoContainer = this.add.container(120, 475);
+        this.profPhotoContainer = this.add.container(100, 125);
         const profCard = this.add.rectangle(0, 0, 170, 200, 0xdfe6e9);
         profCard.setStrokeStyle(5, TYPE_STYLES[this.currentProf.style].color);
 
@@ -164,18 +174,18 @@ export default class MenuChooseMiniGame extends pausableScene{
 
     //descripcion del minijuego de programación
     DescriptionProgramming(){
-        this.DescriptionContainer = this.add.container(900, 310);
-        const descriptionCard = this.add.rectangle(0, 0, 350, 600, 10, 0xdfe6e9);
+        this.DescriptionContainer = this.add.container(550, 475);
+        const descriptionCard = this.add.rectangle(0, 0, 900, 250, 10, 0xdfe6e9);
         descriptionCard.setStrokeStyle(5, TYPE_STYLES.Programming.color);
 
-        this.imgProg = this.add.image(0, -175, 'ProgramingMinigame').setDisplaySize(300, 200);
+        this.imgProg = this.add.image(-250, 0, 'ProgramingMinigame').setDisplaySize(300, 200);
 
-        this.DescriptionText = this.add.text(0, 50, 
-            "Minijuego de Programación:\nEste minijuego mejora tus habilidad de programación.\n\nControles:\nPulsa las teclas A, D para moverte", {
+        this.DescriptionText = this.add.text(175, 0, 
+            "Minijuego de Programación:\nAquí tendrás que recoger TODOS los conocimientos de programación\n\nControles:\nPulsa las teclas A, D para moverte", {
             font: 'bold 18px Arial',        
             color: '#ffffff',
             wordWrap: {
-                width: 330
+                width: 500
             }
         }).setOrigin(0.5);
         this.DescriptionContainer.add([descriptionCard, this.DescriptionText, this.imgProg]);
@@ -183,36 +193,36 @@ export default class MenuChooseMiniGame extends pausableScene{
 
     //descripcion del minijuego de diseño
     DescriptionDesign(){
-        this.DescriptionContainer = this.add.container(900, 310);
-        const descriptionCard = this.add.rectangle(0, 0, 350, 600, 10, 0xdfe6e9);
+        this.DescriptionContainer = this.add.container(550, 475);
+        const descriptionCard = this.add.rectangle(0, 0, 900, 250, 10, 0xdfe6e9);
         descriptionCard.setStrokeStyle(5, TYPE_STYLES.Design.color);
 
-        this.imgDesign = this.add.image(0, -175, 'DesignMinigame').setDisplaySize(300, 200);
+        this.imgDesign = this.add.image(-250, 0, 'DesignMinigame').setDisplaySize(300, 200);
 
-        this.DescriptionText = this.add.text(0, 50, 
-            "Minijuego de Diseño:\nEste minijuego mejora tus habilidad de diseño.\n\nControles:\nPulsa la tecla espaciadora para saltar", {
+        this.DescriptionText = this.add.text(175, 0, 
+            "Minijuego de Diseño:\nTendrás que esquivar los obstáculos malvados durante 10 segundos.\n\nControles:\nPulsa la tecla espaciadora para saltar", {
             font: 'bold 18px Arial',        
             color: '#ffffff',
             wordWrap: {
-                width: 330
+                width: 500
             }
         }).setOrigin(0.5);
         this.DescriptionContainer.add([descriptionCard, this.DescriptionText, this.imgDesign]);
     }
     //descripcion del minijuego de gestión
     DescriptionManagement(){
-        this.DescriptionContainer = this.add.container(900, 310);
-        const descriptionCard = this.add.rectangle(0, 0, 350, 600, 10, 0xdfe6e9);
+        this.DescriptionContainer = this.add.container(550, 475);
+        const descriptionCard = this.add.rectangle(0, 0, 900, 250, 10, 0xdfe6e9);
         descriptionCard.setStrokeStyle(5, TYPE_STYLES.Management.color);
 
-        this.imgManagement = this.add.image(0, -175, 'ManagementMinigame').setDisplaySize(300, 200);
+        this.imgManagement = this.add.image(-250, 0, 'ManagementMinigame').setDisplaySize(300, 200);
 
-        this.DescriptionText = this.add.text(0, 50, 
-            "Minijuego de Gestión:\nEste minijuego mejora tus habilidad de gestión.\n\nControles:\nPulsa las teclas A y D para mover la flechita y W para lanzar la bola", {
+        this.DescriptionText = this.add.text(175, 0, 
+            "Minijuego de Gestión:\nTendrás que intentar colocar cada bola en una posición para que se desacumule\n\nControles:\nPulsa las teclas A y D para mover la flechita y W para lanzar la bola", {
             font: 'bold 18px Arial',        
             color: '#ffffff',
             wordWrap: {
-                width: 330
+                width: 500
             }
         }).setOrigin(0.5);
         this.DescriptionContainer.add([descriptionCard, this.DescriptionText, this.imgManagement]);
