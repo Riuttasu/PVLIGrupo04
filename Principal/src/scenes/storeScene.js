@@ -89,12 +89,8 @@ export default class StoreScene extends pausableScene {
             this.salir.setFillStyle(0x0d4239)});
         this.salir.on('pointerout', ()=> {
             this.salir.setFillStyle(0x00120f)});
-<<<<<<< HEAD
-        this.salir.on('pointerdown', ()=> { this.musicBackground.stop();
-=======
         this.salir.on('pointerdown', ()=> {
             this.sound.stopAll();
->>>>>>> ce526c097b60a51d29d0e3d4d7d9c0fc4625ceec
            this.scene.start('MenuScene');});
 
     }

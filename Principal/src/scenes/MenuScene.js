@@ -45,20 +45,13 @@ export default class MenuScene extends Phaser.Scene{
    if (this.lastGameResult == 'DesignGame') this.playerData.designPoints += 10;
    if (this.lastGameResult == 'ManagementGame') this.playerData.managementPoints += 10;
 
-<<<<<<< HEAD
-   BotonManagement.on('pointerdown', ()=>{this.scene.start('ManagementGame')}) // usamos flechi inportante ehhhh
-   Boton1.on('pointerdown', ()=>{this.scene.start('programmingMinigame')}) // usamos flechi inportante ehhhh
-   Boton2.on('pointerdown', ()=>{this.scene.start('DesignGame')}) // usamos flechi inportante ehhhh
-   Boton3.on('pointerdown', ()=>{this.scene.start('RPGScene')}) // usamos flechi inportante ehhhh
-   Boton4.on('pointerdown', ()=>{this.scene.start('StoreScene')}) // usamos flechi inportante ehhhh
-   Boton5.on('pointerdown', ()=>{this.scene.start('MenuChooseMiniGame')}) // usamos flechi inportante ehhhh
-=======
    BotonManagement.on('pointerdown', ()=>{this.sound.stopAll(); this.scene.start('ManagementGame')}) // usamos flechi inportante ehhhh
    Boton1.on('pointerdown', ()=>{this.sound.stopAll(); this.scene.start('programmingMinigame')}) // usamos flechi inportante ehhhh
    Boton2.on('pointerdown', ()=>{this.sound.stopAll(); this.scene.start('DesignGame')}) // usamos flechi inportante ehhhh
    Boton3.on('pointerdown', ()=>{this.sound.stopAll(); this.scene.start('RPGScene')}) // usamos flechi inportante ehhhh
    Boton4.on('pointerdown', ()=>{this.sound.stopAll(); this.scene.start('StoreScene')}) // usamos flechi inportante ehhhh
->>>>>>> ce526c097b60a51d29d0e3d4d7d9c0fc4625ceec
+   Boton5.on('pointerdown', ()=>{this.sound.stopAll(); this.scene.start('MenuChooseMiniGame')}) // usamos flechi inportante ehhhh
+
    //Registro de playerData para proximas escenas
    this.registry.set('playerData', this.playerData);
    }
