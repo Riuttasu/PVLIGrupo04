@@ -3,10 +3,15 @@
   font-family: comicFont; 
   src: url(/Principal/assets/TTF/ChirumiruPapercutFont-lDLe.ttf);
 }
+@font-face {
+  font-family: pixelFont;
+  src: url(/Principal/assets/TTF/boldspixels.ttf);
+}
 /*HTML*/
 /*Fondo del todo*/
 body {
-  background-color: rgb(255, 211, 227);
+  background-image: url(/ImagesWeb/webBackground.png);
+  background-repeat:repeat;
   display: flex;
   flex-direction: column;
   margin: 0;
@@ -28,7 +33,7 @@ h1 {
   color: white;
   /*Tamano letra y su estilo*/
   font-size: 50px;
-  font-family: comicFont; /*Jejejejeje comic sans*/
+  font-family: comicFont;
   /*Espaciado de contenido*/
   padding: 1px;
   margin: 0;
@@ -41,21 +46,30 @@ h2 {
   font-size: 50px;
   background: rgb(15, 121, 170);
   color: rgb(255, 255, 255);
+  -webkit-text-stroke: 1.5px #000000;
   text-align: center;
+  font-family: pixelFont;
+  border: 5px solid #030742;
+  border-radius: 5px;
 }
 h3{
   font-size: 35px;
   background: rgb(45, 159, 212);
   color: rgb(0, 0, 0);
+  font-family: comicFont;
+}
+p{
+  color:rgb(0, 0, 0);
+  font-family: pixelFont;
+  font-size: 35px;
+  font-weight: 200;
+  -webkit-text-stroke: 0.5px #ffffff;
 }
 /*Secciones*/
 /* Para las secciones con texto */
 #textcontainer{
   margin:auto;
   width: 75%;
-  font-weight: 400;
-  font-size: 30px;
-  font-family: comicFont;
   font-style: normal;
   text-align: justify;
 }
@@ -90,10 +104,56 @@ h3{
   background-size: 100% 100%;
   border: 0px;
 }
+/*Controles*/
+#controls{
+  max-width: 100%;
+  border: 10px solid #1f062e;
+}
 /*Redes*/
 .socialmedia{
   width: 50px;
   height: 50px;
+}
+.socialmediaText{
+  -webkit-text-stroke: 1px #000000;
+  font-size: 50px;
+  font-family: pixelFont;
+}
+#InstagramBox{
+  /*Random bullshit go*/
+  position: relative;
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  background-color: #b35597;
+  border: 10px solid #640243;
+  border-radius: 10px;
+  padding: 20px 60px;     
+  color:rgb(240, 180, 255);
+  text-decoration: none;
+  margin-bottom: 20px;
+}
+#InstagramBox img{
+  position: absolute;
+  left: 20px;     
+}
+#GitHubBox{
+  /*Random bullshit go*/
+  position: relative;
+  display: flex;
+  justify-content: center; 
+  align-items: center;     
+  background-color: #5d5764;
+  border: 10px solid #1f062e;
+  border-radius: 10px;
+  padding: 20px 60px;     
+  text-decoration: none;
+  color:rgb(206, 206, 243);
+  margin-bottom: 20px;
+}
+#GitHubBox img{
+  position: absolute;
+  left: 20px;     
 }
 /*Creditos*/
 .sushiicon{
