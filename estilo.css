@@ -20,6 +20,8 @@ body {
 /*Lo que tiene todos los elementos importantes*/
 main {
   background-color: rgb(223, 178, 57);
+  border-right: 5px solid #cd6128;
+  border-left: 5px solid #cd6128;
   width: 1200px;
   height: auto;
   min-height: 100vh;
@@ -130,7 +132,6 @@ p{
   border-radius: 10px;
   padding: 20px 60px;     
   color:rgb(240, 180, 255);
-  text-decoration: none;
   margin-bottom: 20px;
 }
 #InstagramBox img{
@@ -147,7 +148,6 @@ p{
   border: 10px solid #1f062e;
   border-radius: 10px;
   padding: 20px 60px;     
-  text-decoration: none;
   color:rgb(206, 206, 243);
   margin-bottom: 20px;
 }
@@ -156,14 +156,23 @@ p{
   left: 20px;     
 }
 /*Creditos*/
-.sushiicon{
-  width: 128px;
-  height: 128px;
-}
 .creditbox{
+  /*Random bullshit go*/
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 8px;
+  justify-content: center; 
+  align-items: center;     
+  border: 10px solid #980c7e;
+  border-radius: 10px;
+  color:rgb(206, 206, 243);
+  margin-bottom: 20px;
+}
+.creditbox img {
+  position: absolute;
+  left: 20px;
+  height: 64px;
+  width: 64px;
+  border: 3px solid #000000;
 }
 /*misc*/
 #Juego canvas {
