@@ -9,12 +9,8 @@ export default class ProgPlayer extends Phaser.GameObjects.Sprite
 
         let currentProf = characters[playerData.characterID]; 
 
-         let chibi = currentProf.sprite + 'C';
-       
-
-
-
-
+        let chibi = currentProf.sprite + 'C';
+        
         super(scene, x, y, chibi);
       
         // Parametros
@@ -41,7 +37,7 @@ export default class ProgPlayer extends Phaser.GameObjects.Sprite
         // Movimiento
         if (dir != 0)
         {
-             this.setFlipX(dir < 0);
+            this.setFlipX(dir >= 0);
             this.body.setVelocityX(this.speed*dir); // Velocidad, no va con dt por fisicas
         }
         else  // Falta de movimiento
