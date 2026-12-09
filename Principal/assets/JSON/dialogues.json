@@ -2,80 +2,364 @@
     [
         [
             {
-                "character" : "Toni",
-                "text" : "hola"
+                "character": "Narrador",
+                "text": "¡Hola, Toni!"
             },
             {
-                "character" : "Pablo",
-                "text" : "adios, qué evil soy"
+                "character": "Toni",
+                "text": "¿Quién eres? ¿Por qué estoy en la FDI? ¿Dónde está Juan?"
             },
             {
-                "character" : "Ruben",
-                "text" : "jejej"
+                "character": "Narrador",
+                "text": "Has sido elegido por una entidad superior para combatir la maldad de los gemelos y demostrar que tienes más aura que nadie."
             },
             {
-                "character" : "PedroPablo",
-                "text" : "Who I am"
+                "character": "Narrador",
+                "text": "Se acerca la ConJamón y tú eres el único que puede evitar que Pedro Pablo y Marco Antonio recolecten todo el aura de la FDI. ¡ASCII confía en ti!"
+            },
+            {
+                "character": "Toni",
+                "text": "¡¡¡ESPERAAAA!!!"
+            },
+            {
+                "character": "Narrador",
+                "text": "¿Qué sucede, pequeño mortal?"
+            },
+            {
+                "character": "Toni",
+                "text": "¿Podré jubilarme si gano?"
+            },
+            {
+                "character": "Narrador",
+                "text": "..."
+            },
+            {
+                "character": "Narrador",
+                "text": "Adiós, Toni."
             }
         ],
         [
             {
-                "character" : "Pablo",
-                "text" : "hola"
+                "character": "Narrador",
+                "text": "¡Hola, Pablo!"
             },
             {
-                "character" : "Ruben",
-                "text" : "adios, qué evil soy"
+                "character": "Pablo",
+                "text": "¿Quién eres? ¿Por qué estoy en la FDI? ¡AYYY, QUÉ COSITA! ¡Qué gatete más mono!"
             },
             {
-                "character" : "Toni",
-                "text" : "jejej"
+                "character": "Narrador",
+                "text": "¡Concéntrate, simple mortal!"
+            },
+            {
+                "character": "Narrador",
+                "text": "Has sido elegido por una entidad superior para combatir la maldad de los gemelos y demostrar que tienes más aura que nadie."
+            },
+            {
+                "character": "Narrador",
+                "text": "Se acerca la ConJamón y tú eres el único que puede evitar que Pedro Pablo y Marco Antonio recolecten todo el aura de la FDI. ¡ASCII confía en ti!"
+            },
+            {
+                "character": "Pablo",
+                "text": "Oh, no..."
+            },
+            {
+                "character": "Narrador",
+                "text": "Si aceptas, tendrás todos los durum que tu malvado corazón desee."
+            },
+            {
+                "character": "Pablo",
+                "text": "¿Quién podría rechazar semejante oferta?"
             }
         ],
         [
             {
-                "character" : "Ruben",
-                "text" : "hola"
+                "character": "Ruben",
+                "text": "Hola, ¿quién eres?"
             },
             {
-                "character" : "Toni",
-                "text" : "adios, qué evil soy"
+                "character": "Narrador",
+                "text": "Tranquilo, cariño, no te agobies. Siéntate, tómate un ColaCao y ahora te cuento."
             },
             {
-                "character" : "Pablo",
-                "text" : "jejej"
+                "character": "Ruben",
+                "text": "Vale."
+            },
+            {
+                "character": "Narrador",
+                "text": "Has sido elegido por una entidad superior para combatir la maldad de los gemelos y demostrar que tienes más aura que nadie."
+            },
+            {
+                "character": "Narrador",
+                "text": "Se acerca la ConJamón y tú eres el único que puede evitar que Pedro Pablo y Marco Antonio recolecten todo el aura de la FDI. ¡ASCII confía en ti!"
+            },
+            {
+                "character": "Ruben",
+                "text": "¿Podré automatizar los juegos?"
+            },
+            {
+                "character": "Narrador",
+                "text": "¡Claro que sí, mi vida!"
+            },
+            {
+                "character": "Ruben",
+                "text": "¡¡¡SÍÍÍ!!!"
             }
         ]
     ],
     [
         [
             {
-                "character" : "Toni",
-                "text" : "hola"
+                "character": "Toni",
+                "text": "Eso ha sido bastante duro, la verdad."
             },
             {
-                "character" : "Pablo",
-                "text" : "adios, qué evil es"
+                "character": "Toni",
+                "text": "Pero no tanto como ver a mis alumnos usando la Claudia y negándomelo con esos ojos de cordero degollado."
+            },
+            {
+                "character": "Toni",
+                "text": "Por cierto, ¿quién comenta el código con emojis?"
+            },
+            {
+                "character": "Narrador",
+                "text": "¡Hola, Toni!"
+            },
+            {
+                "character": "Narrador",
+                "text": "Veo que sigues prosperando en tu camino hacia la iluminación."
+            },
+            {
+                "character": "Toni",
+                "text": "Narrador, entonces... ¿ya me puedo jubilar?"
+            },
+            {
+                "character": "Narrador",
+                "text": "No, todavía te queda un largo camino por recorrer para vencer a Marco Antonio y Pedro Pablo."
+            },
+            {
+                "character": "Pablo",
+                "text": "¡¡¡Holaaaa, Toni!!!"
+            },
+            {
+                "character": "Toni",
+                "text": "¿Pablo? ¿Qué haces aquí?"
+            },
+            {
+                "character": "Narrador",
+                "text": "Lo he traído yo."
+            },
+            {
+                "character": "Narrador",
+                "text": "Verás, Toni, a partir de ahora tu camino será mucho más complicado. Puede que fracases e incluso que mueras."
+            },
+            {
+                "character": "Pablo",
+                "text": "Oh, no..."
+            },
+            {
+                "character": "Narrador",
+                "text": "Si mueres, tendrás que empezar desde el principio. Además, si la entidad superior considera que no te has esforzado lo suficiente, podría elegir a otro sucesor."
+            },
+            {
+                "character": "Narrador",
+                "text": "En ese caso, algunas de tus habilidades podrán ser heredadas por tu sucesor o incluso por ti mismo. Sin embargo, el resto de los conocimientos adquiridos se perderán."
+            },
+            {
+                "character": "Toni",
+                "text": "¿Y si me muero me jubilo?"
+            },
+            {
+                "character": "Narrador",
+                "text": "No, Toni. No."
+            },
+            {
+                "character": "Toni",
+                "text": "Jo..."
+            },
+            {
+                "character": "Pablo",
+                "text": "¡¡¡Muerte y destrucción!!! ¡JAJAJAJAJA!"
             }
         ],
         [
             {
-                "character" : "Pablo",
-                "text" : "hola"
+                "character": "Pablo",
+                "text": "¡¡¡Muerte y destrucción para todo el mundo!!! ¡JAJAJAJAJA!"
             },
             {
-                "character" : "Ruben",
-                "text" : "adios, qué evil es"
+                "character": "Narrador",
+                "text": "¡Hola, Pablo! Veo que prosperas en tu camino hacia la iluminación."
+            },
+            {
+                "character": "Pablo",
+                "text": "¡¡¡SÍÍÍ!!! ¡Sobre la sangre de mis enemigos!"
+            },
+            {
+                "character": "Narrador",
+                "text": "Me alegro mucho, pequeño diablo, aunque traigo malas noticias."
+            },
+            {
+                "character": "Pablo",
+                "text": "¿A Andrés se le ha acabado el pincho de tortilla?"
+            },
+            {
+                "character": "Narrador",
+                "text": "Tranquilo, no es tan mala noticia."
+            },
+            {
+                "character": "Narrador",
+                "text": "Verás, Pablo, a partir de ahora tu camino será mucho más complicado. Puede que fracases e incluso que mueras."
+            },
+            {
+                "character": "Pablo",
+                "text": "Oh, no..."
+            },
+            {
+                "character": "Narrador",
+                "text": "Si mueres, tendrás que empezar desde el principio. Además, si la entidad superior considera que no te has esforzado lo suficiente, podría elegir a otro sucesor."
+            },
+            {
+                "character": "Pablo",
+                "text": "Oh, no..."
+            },
+            {
+                "character": "Narrador",
+                "text": "En ese caso, algunas de tus habilidades podrán ser heredadas por tu sucesor o incluso por ti mismo. Sin embargo, el resto de los conocimientos adquiridos se perderán."
+            },
+            {
+                "character": "Pablo",
+                "text": "Oh, no..."
+            },
+            {
+                "character": "Ruben",
+                "text": "Hola, ¿esta es la reunión para el puesto de redactor de galletas de la fortuna?"
+            },
+            {
+                "character": "Narrador",
+                "text": "No, pequeño Padawan. Espera sentadito, que ahora voy contigo."
+            },
+            {
+                "character": "Narrador",
+                "text": "Adiós, Pablo. ¡Suerte en tu búsqueda de aura!"
+            },
+            {
+                "character": "Pablo",
+                "text": "Oh, six seven."
             }
         ],
         [
             {
-                "character" : "Ruben",
-                "text" : "hola"
+                "character": "Ruben",
+                "text": "¿Esta es la reunión para el puesto de redactor de galletas de la fortuna?"
             },
             {
-                "character" : "Toni",
-                "text" : "adios, qué evil es"
+                "character": "Narrador",
+                "text": "¡Hola, pequeño Padawan! Siéntate y escúchame con atención."
+            },
+            {
+                "character": "Ruben",
+                "text": "Vale."
+            },
+            {
+                "character": "Narrador",
+                "text": "Verás, Rubén, a partir de ahora tu camino será mucho más complicado. Puede que fracases e incluso que mueras."
+            },
+            {
+                "character": "Toni",
+                "text": "Eso nos lo dice a todos, Rubén. No te preocupes, para él somos todos iguales."
+            },
+            {
+                "character": "Narrador",
+                "text": "¡Calla, ser del averno! ¡Rubén, escucha con atención!"
+            },
+            {
+                "character": "Narrador",
+                "text": "Si mueres, tendrás que empezar desde el principio. Además, si la entidad superior considera que no te has esforzado lo suficiente, podría elegir a otro sucesor."
+            },
+            {
+                "character": "Narrador",
+                "text": "En ese caso, algunas de tus habilidades podrán ser heredadas por tu sucesor o incluso por ti mismo. Sin embargo, el resto de los conocimientos adquiridos se perderán."
+            },
+            {
+                "character": "Ruben",
+                "text": "Vale."
+            },
+            {
+                "character": "Narrador",
+                "text": "Y dime, Rubén, ¿por qué quieres ser redactor de galletas de la fortuna?"
+            },
+            {
+                "character": "Ruben",
+                "text": "Si te lo dijera, tendría que matarte."
+            },
+            {
+                "character": "Narrador",
+                "text": "Oh..."
+            },
+            {
+                "character": "Pablo",
+                "text": "Oh, no..."
+            }
+        ]
+    ],
+    [
+        [
+            {
+                "character": "Narrador",
+                "text": "¡Bien hecho, pequeño diablo! Ahora la FDI puede descansar en paz sabiendo que el reinado del aura de los gemelos por fin ha terminado."
+            },
+            {
+                "character": "Toni",
+                "text": "¿Entonces ya me puedo jubilar?"
+            },
+            {
+                "character": "Narrador",
+                "text": "Eso depende de lo que decida el ser superior. Puede que vuelvas a jugar y, si quiere torturarte por toda la eternidad, te elegirá una y otra y otra vez... ¡Hasta el fin de Internet!"
+            },
+            {
+                "character": "Toni",
+                "text": "Pues me voy a ASCII."
+            }
+        ],
+        [
+            {
+                "character": "Narrador",
+                "text": "¡Bien hecho, pequeño torbellino! Ahora la FDI puede descansar en paz sabiendo que el reinado del aura de los gemelos por fin ha terminado."
+            },
+            {
+                "character": "Pablo",
+                "text": "¿Entonces ya no habrá más muerte y destrucción?"
+            },
+            {
+                "character": "Narrador",
+                "text": "Eso depende de lo que decida el ser superior. Puede que vuelvas a jugar y, si quiere torturarte por toda la eternidad, te elegirá una y otra y otra vez... ¡Hasta el fin de Internet!"
+            },
+            {
+                "character": "Pablo",
+                "text": "¡Fabuloso! Entonces traeré la locura a mis enemigos mientras me como un pincho de tortilla. ¡JAJAJAJAJA!"
+            }
+        ],
+        [
+            {
+                "character": "Narrador",
+                "text": "¡Bien hecho, pequeño Padawan! Ahora la FDI puede descansar en paz sabiendo que el reinado del aura de los gemelos por fin ha terminado."
+            },
+            {
+                "character": "Ruben",
+                "text": "Pues me voy a la reunión de redactores de galletas de la fortuna."
+            },
+            {
+                "character": "Narrador",
+                "text": "¡Espera! ¿No quieres saber si este ciclo volverá a repetirse?"
+            },
+            {
+                "character": "Ruben",
+                "text": "No, que llego tarde a la reunión. Además, si se repite, lo automatizo y listo."
+            },
+            {
+                "character": "Narrador",
+                "text": "Dios mío... ¡Está loco!"
             }
         ]
     ]

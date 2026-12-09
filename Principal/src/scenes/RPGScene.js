@@ -32,9 +32,11 @@ export default class RPGScene extends pausableScene {
         this.cooldown = 0;
         this.turns = 1;
         this.isEnemyTurn = false;
+        this.tutorialStep = 0;
     }
 
     create() {
+        this.sound.play('rpgMusic', { loop: true }); // Música
         super.create(); // Create de la escena pausable para escuchar
         this.isGameOver = false; //Flag que determina el fin del juego
         //Fondo moradito, ya no es moradito, ahora es emo
@@ -48,6 +50,7 @@ export default class RPGScene extends pausableScene {
         for (let i = 0; i < this.playerData.playerSkillsID.length; i++) {
             this.skillsList.push(skills[this.playerData.playerSkillsID[i]]);
         }
+        
         this.enemyDatabase = this.cache.json.get('enemiesData'); 
         const levelsData = this.cache.json.get('levelsData'); 
         this.enemyQueue = [...levelsData[this.playerData.level - 1]]; //LLeva los indices de los enemigos del nivel del jugador
@@ -89,22 +92,28 @@ export default class RPGScene extends pausableScene {
         this.setupCharacterPanel(); //Crea el bocadillo, la imagen del profe y el chat
         this.setupControls(); //Crea todos los eventos de input de teclas
 
-
+        if (this.playerData.isTutorialRPG) {
+            this.startTutorial();
+        } else {
         // Poner los enemigos, la vida y las habilidades inicilmente
         this.fillEmptySlots(); //Coloca los primeros 3 enemigos
         this.updateHealthBar(); //Coloca los datos en la barra de vida
         this.updateCarouselDisplay(); //Coloca las habilidades correspondientes a la seleccionada por defecto
         this.updateTurnVisuals(true)
+        }
     }
     /** Crea los objetos necesarios para la barra de energía y las tres barras de objetivos. Todo depende del  */
     setupHealthBar() {
         // Barra de energia
+        this.healthBarContainer = this.add.container(0, 0);
         this.energyGraphics = this.add.graphics(); //Objeto vacío donde describiremos la forma de la barra
         this.energyText = this.add.text(160, 52, '', {
             font: 'bold 16px Arial',
             color: '#2c3e50'
         }).setOrigin(0.5);
+        this.healthBarContainer.add([this.energyGraphics, this.energyText]);
         // Las 3 barras de progreso
+        this.statBarsContainer = this.add.container(0, 0);
         this.statBars = {};
         const types = ['Programming', 'Design', 'Management'];// Cada vuelta usa la key de TYPE_STYLES para crear la barra de progreso de cada tipo 
         types.forEach((type, idx) => {
@@ -127,7 +136,7 @@ export default class RPGScene extends pausableScene {
                 font: 'bold 18px Arial',
                 color: style.hex
             }).setOrigin(0.5);
-
+            this.statBarsContainer.add([bg, fill, goalText, valText]);
             this.statBars[type] = { fill, valText }; // nos llevamos los que vamos a necesitar actualizar
         });
     }
@@ -577,7 +586,7 @@ export default class RPGScene extends pausableScene {
 
         this.input.keyboard.on('keydown-Z', () => this.handleConfirm());
         this.input.keyboard.on('keydown-ENTER', () => this.handleConfirm());
-        this.input.keyboard.on('keydown-ESC', () => this.cancelTargetSelection());
+        this.input.keyboard.on('keydown-X', () => this.cancelTargetSelection());
         this.input.keyboard.on('keydown-Q', ()=>{this.scene.start('defeatScene')});
     }
     /** Si pulsa ESC y está seleccionando el enemigo al que atacar, deja de hacerlo */
@@ -585,11 +594,12 @@ export default class RPGScene extends pausableScene {
         if (this.isSelectingTarget) {
             this.isSelectingTarget = false;
             this.targetPointer.setVisible(false);
-            this.speechText.setText('Selección cancelada.');
+            this.speechText.setText('Mejor que no');
         }
     }
     /** Asigna los siguientes enemigos en los slots vacíos y llama a refreshSlotsDisplay para actualizar el aspecto */
     fillEmptySlots() {
+        if (this.playerData.isTutorialRPG) return;
         for (let i = 0; i < 3; i++) {
             if (this.activeSlots[i] === null && this.enemyQueue.length > 0) {
                 const enemyIndex = this.enemyQueue.shift();
@@ -601,6 +611,7 @@ export default class RPGScene extends pausableScene {
     /**Si no esta atacando cambia la habilidad actual por la de arriba*/
     handleUp() {
         if (this.isGameOver || this.isEnemyTurn || this.isSelectingTarget) return;
+        if (this.playerData.isTutorialRPG && this.tutorialActionRequired === 'ATTACK_PROG') return; // Si estamos en tutorial no hacemos nada
 
         this.selectedSkillIndex = (this.selectedSkillIndex - 1 + this.skillsList.length) % this.skillsList.length;
         this.updateCarouselDisplay();
@@ -608,6 +619,7 @@ export default class RPGScene extends pausableScene {
     /**Si no esta atacando cambia la habilidad actual por la de abajo*/
     handleDown() {
         if (this.isGameOver || this.isEnemyTurn || this.isSelectingTarget) return;
+        if (this.playerData.isTutorialRPG && this.tutorialActionRequired === 'ATTACK_PROG') return; // Si estamos en tutorial no hacemos nada
 
         this.selectedSkillIndex = (this.selectedSkillIndex + 1) % this.skillsList.length;
         this.updateCarouselDisplay();
@@ -659,7 +671,18 @@ export default class RPGScene extends pausableScene {
     /** Si no está atacando entre en estado de ataque, si ya lo estaba ejecuta el ataque */
     handleConfirm() {
         if (this.isGameOver || this.isEnemyTurn) return;
+        
+        if (this.playerData.isTutorialRPG && this.tutorialActionRequired === 'NEXT') {
+            this.advanceTutorial();
+            return;
+        }
         const currentSkill = this.skillsList[this.selectedSkillIndex];
+        if (this.isTutorialRPG && this.tutorialActionRequired === 'ATTACK_PROG') {
+            if (currentSkill.type !== 'Programming') {
+                this.speechText.setText('¡Usa el ataque amarillo de Programación!\n(Pulsa Z / ENTER)');
+                return;
+            }
+        }
         //Comprueba si le queda energía al jugador para usar la habilidad, si no le queda energía, no hace nada
         //if (this.currentEnergy < currentSkill.energyCost) {
         //    this.speechText.setText('PERO QUÉ HACES?????\n¡NO QUEDA ENERGÍA!');
@@ -682,7 +705,14 @@ export default class RPGScene extends pausableScene {
                 // Target 'all'
                 this.executeSkill(currentSkill, -1);
             }
-        } else {
+        } else 
+        {
+            if (this.playerData.isTutorialRPG && this.tutorialRequiredSlot === 'number') {
+                if (this.selectedTargetSlot !== this.tutorialRequiredSlot) {
+                    this.speechText.setText('¡Apunta al enemigo indicado con las flechas y pulsa Z!');
+                    return;
+                }
+            }
             // Confirma que la posicion en la que esta la flecha es el target correcto
             this.executeSkill(currentSkill, this.selectedTargetSlot);
             this.isSelectingTarget = false;
@@ -703,10 +733,12 @@ export default class RPGScene extends pausableScene {
         switch(skill.typedamage){
             case "basic":{
                 targets.forEach(idx => this.damageSlot(idx, skill.damage, skill.type));
-                this.pushChat("Basic")
+                this.pushChat("Muy básico profe", "Nerd1y287" , "#0959aa");
+                if(!this.playerData.isTutorialRPG)this.speechText.setText("Probemos con la vieja confiable");
             }; break;
             case "Split Attack":{
-                this.pushChat("Split Attack")
+                this.pushChat("No para el tío, que máquina", "diXty" , "#ff0000");
+                this.speechText.setText("Si no nos queda otra, habrá que sacar la artillería pesada");
                 targets.forEach(idx => {
                 this.damageSlot(idx, skill.damage, skill.type);
                 const leftIdx = (idx + 1) % 3;
@@ -717,28 +749,33 @@ export default class RPGScene extends pausableScene {
             }; break;
             case "Restoration":{
                 this.currentEnergy += skill.damage;
-                this.pushChat("Restoration")
+                this.pushChat("Vaya presupuesto macho", "envidia_company", "#7025b7");
+                this.speechText.setText("Como nuevo, vamos de vuelta a la carga");
             }; break;
             case "Freeze":{
                 targets.forEach(idx => {
                 if (this.activeSlots[idx]) this.activeSlots[idx].freeze += skill.damage;
                 });
-                this.pushChat("Freeze")
+                this.pushChat("Soy el pato Portugués Kuakkkkk", "DuckLovin", "#a69d3a");
+                this.speechText.setText("No es un pato, es una oca y se llama la Ocarina del tiempo, ¿Queda claro?");
             }; break;
             case "Double Attack":{
                 this.damageSlot(targetSlotIndex, skill.damage, skill.type);
-                this.pushChat("Double Attack")
+                this.pushChat("Eso tiene que ser trampa", "Nerd1y287", "#0859aa");
+                this.speechText.setText("Y me sobra tiempo para un café");
                 if(!this.doubleAttackActive) {this.turns++; this.doubleAttackActive = true;}
             }; break;
             case "Effective":{
                 targets.forEach(idx => this.damageSlot(idx, skill.damage, skill.type, 3));
-                this.pushChat("Effective")
+                this.pushChat("Menudo palo se ha llevado", "Nerd1y287", "#0c57a1");
+                this.speechText.setText("¡Vaya! Eso sí que ayuda");
             }; break;
             case "Bomb":{
             targets.forEach(idx => {
                 this.slotBomb[idx] = { damage: skill.damage, type: skill.type };
             });
-            this.pushChat("BOMBA");
+            this.pushChat("Esto va para largo", "Nerd1y287", "#0958a7");
+            this.speechText.setText("Mira mamá, sin manos");
             }; break;
             default:console.log("QUE ES ESTO?????"); break;
         }
@@ -833,6 +870,9 @@ export default class RPGScene extends pausableScene {
 
             this.isEnemyTurn = false;
             this.updateTurnVisuals(true); // Vuelve a iluminar al profe y las habilidades
+            if (this.playerData.isTutorialRPG) {
+                this.advanceTutorial();
+            }
         });
     }
     checkVictory() {
@@ -855,6 +895,7 @@ export default class RPGScene extends pausableScene {
             this.playerData.level++;
             // Tras un ratin, vuelve al menú
             this.time.delayedCall(4000, () => {
+                this.sound.stopAll();
                 //this.playerData.characterID++; //Debug para ver a todos los profes en combate
                 this.scene.start('dialogueScene', {dialogueIndex: 1});
             });
@@ -872,8 +913,137 @@ export default class RPGScene extends pausableScene {
             }).setOrigin(0.5);
             //Tras un ratín vuelve al menú
             this.time.delayedCall(3000, () => {
+                this.sound.stopAll();
                 this.scene.start('defeatScene', { isWin: false, backgroundScene: 'RPGScene' });
             });
+        }
+    }
+    highlightZones({ health = false, stats = false, enemies = false, skills = false }) {
+        this.tweens.add({ targets: this.healthBarContainer, alpha: health ? 1 : 0.25, duration: 250 });
+        this.tweens.add({ targets: this.statBarsContainer, alpha: stats ? 1 : 0.25, duration: 250 });
+        this.tweens.add({ targets: this.skillsPanelContainer, alpha: skills ? 1 : 0.25, duration: 250 });
+        this.tweens.add({ targets: this.profContainer, alpha: 1, duration: 250 });
+
+        this.slotContainers.forEach(slot => {
+            this.tweens.add({ targets: slot.container, alpha: enemies ? 1 : 0.25, duration: 250 });
+        });
+    }
+
+    /** Crea enemigos para el tutorial */
+    createTutorialEnemy(name, type, hp) {
+        const baseSprite = (this.enemyDatabase && this.enemyDatabase[0]) ? this.enemyDatabase[0].sprite : 'enemyFace1';
+        return new Enemy({
+            name: name,
+            type: type,
+            maxHp: hp,
+            sprite: baseSprite
+        });
+    }
+
+    startTutorial() {
+        // Colocamos los enemigos iniciales de ejemplo
+        this.activeSlots[0] = this.createTutorialEnemy('Tildes en el código', 'Programming', 10);
+        this.activeSlots[2] = this.createTutorialEnemy('Scrum Master', 'Management', 20);
+        this.refreshSlotsDisplay();
+        this.updateHealthBar();
+        this.updateCarouselDisplay();
+
+        this.tutorialStep = 0;
+        this.runTutorialStep();
+    }
+
+    advanceTutorial() {
+        this.tutorialStep++;
+        this.runTutorialStep();
+    }
+
+    runTutorialStep() {
+        this.tutorialRequiredSlot = null;
+
+        switch (this.tutorialStep) {
+            case 0: // 1. Explicar el objetivo
+                this.tutorialActionRequired = 'NEXT'; // Bandera para el estado de tutorial
+                this.highlightZones({ stats: true });
+                this.speechText.setText('¡Bienvenido al la prueba del DESAFIO!\nTu objetivo es rellenar estas 3 barras de progreso para que tu juego tenga de todo.\n[Pulsa Z / ENTER]');
+                break;
+
+            case 1: // 2. Explicar los tipos
+                this.tutorialActionRequired = 'NEXT';
+                this.highlightZones({ stats: true });
+                this.speechText.setText('Cada barra es de un tipo:\nProgramación (amarillo/círculo), Diseño (rojo/triángulo) y Gestión (verde/Cuadrado).');
+                break;
+
+            case 2: // 3. Explicar los enemigos
+                this.tutorialActionRequired = 'NEXT';
+                this.highlightZones({ enemies: true });
+                this.speechText.setText('Estas tarjetas son las tareas que debes completar. Cada una tiene su tipo y sus puntos de progreso.');
+                break;
+
+            case 3: // 4. Explicar las habilidades
+                this.tutorialActionRequired = 'NEXT';
+                this.highlightZones({ skills: true });
+                this.speechText.setText('Aquí abajo tienes tus habilidades. Con ellas podrás avanzar en las tareas.\nMuévete con ARRIBA/ABAJO o W/S y mira su tipo y daño.');
+                break;
+
+            case 4: // 5. Hacer que ataque con Programación al enemigo de Programación 
+                this.tutorialActionRequired = 'ATTACK_PROG';
+                this.tutorialRequiredSlot = 0;
+                this.selectedSkillIndex = 0; // Seleccionamos la habilidad de Programación
+                this.updateCarouselDisplay();
+                this.highlightZones({ skills: true, enemies: true });
+                this.speechText.setText('¡Prueba a atacar! Usa tu habilidad de Programación (Z/ENTER) contra el enemigo amarillo.');
+                break;
+
+            case 5: // 6. Tras el ataque: muere el enemigo de Prog, atacan los enemigos -> Explicar vida (10 daño)
+                this.tutorialActionRequired = 'NEXT';
+                this.highlightZones({ health: true });
+                this.speechText.setText('¡Tarea completada de un golpe! Al pasar turno las tareas pendientes influyen en tu energía: TODOS hacen 10 de daño a tu energía.');
+                break;
+
+            case 6: // 7. Explicar que la barra de objetivo ha avanzado
+                this.tutorialActionRequired = 'NEXT';
+                this.highlightZones({ stats: true });
+                this.speechText.setText('¡Mira arriba! Al completar la tarea de Programación, su barra de objetivo ha subido +10, que es el progreso de la tarea.');
+                break;
+
+            case 7: // 8. Aparece un enemigo de Diseño de 10 HP y pide atacarle con el mismo ataque
+                this.activeSlots[1] = this.createTutorialEnemy('Boceto Feo', 'Design', 10);
+                this.refreshSlotsDisplay();
+                this.tutorialActionRequired = 'ATTACK_PROG';
+                this.tutorialRequiredSlot = 1;
+                this.selectedSkillIndex = 0;
+                this.updateCarouselDisplay();
+                this.highlightZones({ skills: true, enemies: true });
+                this.speechText.setText('¡Ha aparecido una tarea de Diseño! Prueba a atacarle con la MISMA habilidad de Programación.');
+                break;
+
+            case 8: // 9. Explicar que ha hecho la mitad de daño (piedra-papel-tijera) y pedir probar con el de Gestión (20 HP)
+                this.tutorialActionRequired = 'ATTACK_PROG';
+                this.tutorialRequiredSlot = 2;
+                this.selectedSkillIndex = 0;
+                this.updateCarouselDisplay();
+                this.highlightZones({ skills: true, enemies: true });
+                this.speechText.setText('¡Solo le hiciste 5 de daño! Por el sistema de tipos, Programación es débil ante Diseño.\nAhora ataca al de Gestión para ver qué pasa.');
+                break;
+
+            case 9: // 10. Fin del tutorial -> Reiniciar todo en Nivel 1
+                this.tutorialActionRequired = 'NEXT';
+                this.highlightZones({ health: true, stats: true, enemies: true, skills: true });
+                this.speechText.setText('¡El doble de daño (20)! Programación vence a Gestión, Gestión a Diseño y Diseño a Programación.\nSaber qué tipo de problema te espera es casi tan importante como saber qué herramientas tienes');
+                break;
+            case 10:
+                this.tutorialActionRequired = 'NEXT';
+                this.speechText.setText('¡Enhorabuena! Has completado el tutorial. Elije bien tus estrategias e intenta llegar a lo más alto.\n¡Buena suerte!');
+                break;
+
+            case 11:
+                // Marcamos que ya completó el tutorial y reiniciamos la escena limpia en el nivel 1
+                this.playerData.isTutorialRPG = false;
+                this.playerData.level = 1;
+                this.sound.stopAll();
+                this.registry.set('playerData', this.playerData);
+                this.scene.restart({ levelKey: 'level1' });
+                break;
         }
     }
 }   

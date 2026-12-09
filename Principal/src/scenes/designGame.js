@@ -18,14 +18,23 @@ export default class DesignGame extends pausableScene{
     }
         
     create() {
+
+        this.physics.world.setBounds(
+            0, // x inicial
+            0,
+            this.cameras.main.width, // ancho
+            this.cameras.main.height/ 1.5, // alto
+        );
+
+        this.sound.play('minigameMusic', { loop: false });
         super.create(); // Create de pausablescene para poder pausar
         // fondo de la escena
         let background = this.add.image(0, 0, 'BackgroundDesign');
         background.setOrigin(0, 0);
-        background.setDisplaySize(1100, 620);
+        background.setDisplaySize(this.scale.width,this.scale.height);
 
         // creamos objetos del juego
-        this.player = new Player(this, 100, 500, 600); 
+        this.player = new Player(this, 100, 275, 600); 
         this.obstacles = this.add.group();
         //times en segundos
         this.timeMax = 2; // tiempo maximo para generar obstaculos
@@ -55,7 +64,7 @@ export default class DesignGame extends pausableScene{
     // Uso: es llamado en el metodo update() cuando el tiempo transcurrido desde la ultima 
     // generacion de obstaculos es mayor o igual al tiempo aleatorio generado entre el minimo y el maximo.
     spawnObstacles() {
-        this.obstacles.add(new Obstacles(this, 800, 550, this.player)); 
+        this.obstacles.add(new Obstacles(this, 1000, 325, this.player)); 
         this.randomTime = Phaser.Math.RND.between(this.timeMin * 1000, this.timeMax * 1000); 
     }
     // metodo para eliminar un obstaculo del grupo "Obstacles" y de la escena.

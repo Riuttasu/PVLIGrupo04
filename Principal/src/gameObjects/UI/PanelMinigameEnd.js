@@ -18,6 +18,8 @@ export default class PanelMinigameEnd extends Phaser.GameObjects.Container
         // add
         this.scene.add.existing(this);
         this.setDepth(100);
+        // Musica
+        if(!isWin){this.scene.sound.stopAll(); this.scene.sound.play('minigameDefeatMusic', { loop: false });}
         // rectangulo con el color de fondo
         let bgColor = 0x000000;
         isWin ? bgColor=0x00ff00 : bgColor=0xff0000;

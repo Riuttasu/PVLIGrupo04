@@ -182,6 +182,7 @@ while(i<levels.length)
     }
     create() //Feo pero feo el codigo este
     {
+        this.sound.play('minigameMusic', { loop: false });
       super.create(); // Create de pausableScene para poder pausar
         let Background =this.add.image(0,0,'BackgroundManagment'); // Cargo el fondo
         Background.setOrigin(0,0);  //Pongo su origen en el 0

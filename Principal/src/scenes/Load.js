@@ -41,6 +41,10 @@ export default class Load extends Phaser.Scene{
         this.load.image('Toni', 'Prof/Toni.png');
         this.load.image('Pablo', 'Prof/Pablo.png');
         this.load.image('Ruben', 'Prof/Ruben.png');
+          //shop
+         this.load.image("designPanel",'Shop/desingpanel.png' );
+           this.load.image("managementPanel",'Shop/gestpanel.png' );
+             this.load.image("programmingPanel",'Shop/programpanel.png' );
         // Minijuego Gestion 
         this.load.image('BackgroundManagment', 'MinijuegoManagement/Fondo.jpg');
         this.load.image('Player', 'MinijuegoManagement/Player.png');
@@ -50,7 +54,7 @@ export default class Load extends Phaser.Scene{
         this.load.image('obstacles', 'MinijuegoDesign/obstacles.png');
         this.load.image('player', 'MinijuegoDesign/player.png');
         this.load.image('backgroundMenuChooseMiniGame', 'MinijuegoDesign/BackgroundMenuChooseMiniGame.jpg');
-        this.load.image('BackgroundDesign', 'MinijuegoDesign/backgroundDesign.jpg');
+        this.load.image('BackgroundDesign', 'MinijuegoDesign/backgroundDesign.png');
         // Minijuego Programacion
         this.load.spritesheet('playerprog','MinijuegoProgramming/playerprog.png',{frameWidth:64,frameHeight:64});
         this.load.image('objectprog', 'MinijuegoProgramming/objectprog.png');
@@ -59,6 +63,11 @@ export default class Load extends Phaser.Scene{
         this.load.image('enemyFace1', 'RPG/enemyFace1.png');
         this.load.image('enemyFace2', 'RPG/enemyFace2.png');
         this.load.image('enemyFace3', 'RPG/enemyFace3.png');
+        //Dialogue
+        this.load.image('dialogueBackground', 'Dialogue/backgroundCafe.png');
+        //ChooseMinigame
+        this.load.image('chooseMinigameBackground', 'ChooseMinigame/backgroundLab.png');
+        this.load.image('storeBackground', 'Store/background.png');
         // cargamos los json
         this.load.setPath("./Principal/assets/JSON/");
         this.load.json('skillsData', 'skills.json'); //Compendio de habilidades
@@ -70,6 +79,34 @@ export default class Load extends Phaser.Scene{
         this.load.json('levelsGestion', 'levelgestion1.json'); // Datos base de los profesores
         this.load.json('chat', 'chat.json'); // Mensajes aleatorios del chat
         this.load.json('dialogues', 'dialogues.json') //Todos los diálogos del juego
+        // Cargamos la musica
+        this.load.setPath("../Principal/assets/AUDIO/music/") // Path
+        this.load.audio('mainMenuMusic', 'mainMenu/mainMenu.mp3');
+        this.load.audio('musicMenuToni', 'mainMenu/menuToni.mp3');
+        this.load.audio('musicMenuPablo', 'mainMenu/menuPablo.mp3');
+        this.load.audio('musicMenuRuben', 'mainMenu/menuRuben.mp3');
+        this.load.audio('dialogueMusic', 'dialogue/dialogue.mp3');
+        this.load.audio('dialogueToniMusic', 'dialogue/dialogueToni.mp3');
+        this.load.audio('dialoguePabloMusic', 'dialogue/dialoguePablo.mp3');
+        this.load.audio('dialogueRubenMusic', 'dialogue/dialogueRuben.mp3');
+        this.load.audio('minigameSelectionMusic', 'minigameSelection.mp3');
+        this.load.audio('minigameMusic', 'minigame.mp3');
+        this.load.audio('minigameDefeatMusic', 'minigameDefeat.mp3');
+        this.load.audio('shopMusic', 'shop.mp3');
+        this.load.audio('rpgMusic', 'RPGBattle.mp3');
+
+    
+
+        //Musica
+         this.load.setPath("../Principal/assets/AUD/")
+          this.load.audio("shopsong", 'shop.mp3')
+            this.load.audio("getskill", 'getskill.mp3')
+
+        this.load.setPath("../ImagesWeb/IMG_Readme/")
+        this.load.image('ProgramingMinigame', 'Programinggame.png');
+        this.load.image('DesignMinigame', 'DesingGame.png');
+        this.load.image('ManagementMinigame', 'Managementgame.png');
+
 
         this.load.start(); 
         this.load.on('complete', () => {

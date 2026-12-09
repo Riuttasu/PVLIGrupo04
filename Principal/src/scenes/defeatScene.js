@@ -29,6 +29,22 @@ export default class defeatScene extends Phaser.Scene {
         //    this.currentProf.skillsLevels = new Array(this.baseProf.skills.length).fill(0);
         //}
 
+        //musica
+        this.sound.stopAll();
+        switch(this.player.characterID) {
+            case 0:
+                this.sound.play('dialogueToniMusic', { loop: true });
+                break;
+            case 1:
+                this.sound.play('dialoguePabloMusic', { loop: true });
+                break;
+            case 2:
+                this.sound.play('dialogueRubenMusic', { loop: true });
+                break;
+            default:
+                this.sound.play('dialogueMusic', { loop: true });
+        }
+
         //Preparar ventajas
         //Habilidades que entre en la ventaja programación
         this.progOptions = this.player.playerSkillsID 
@@ -50,7 +66,7 @@ export default class defeatScene extends Phaser.Scene {
         // Habilidades que entre en la ventaja de gestión
         this.hpGain = Math.round(this.player.maxHealth * 0.15); //la vida que conseguirían
         this.maxAllowedHp = this.baseProf.iniHealth * 10; //Máximo de HP que puede tener cualquier profe
-        this.newBaseHp = Math.min(this.maxAllowedHp, this.baseProf.iniHealth + this.hpGain); //La vida que tendría en la siguiente partida
+        this.newBaseHp = Math.min(this.maxAllowedHp, this.player.maxHealth + this.hpGain); //La vida que tendría en la siguiente partida
 
         // Estado de selección
         this.selectedSection = 0; // 0: Programación, 1: Diseño, 2: Gestión

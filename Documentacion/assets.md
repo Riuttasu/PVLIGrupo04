@@ -30,4 +30,10 @@ Por este motivo, la mayoría de los placeholders utilizados durante el desarroll
 ### Autoría y procedencia
 
 La mayoría de los recursos gráficos utilizados hasta el momento se han obtenido de Internet, en páginas  que ofrecen recursos de libre uso. Y el savavidas de cualquier estudiantes pinterest
+
+### Musica
+https://www.fesliyanstudios.com/es/royalty-free-music/downloads-c/techno-music/42 música del fondo de la tienda
+https://www.myinstants.com/es/instant/minecraft-xp-sound-1-30960/ sonido cuando compras la habilidad
+
 ###  Enlaces a los recursos externos concedidos
+

@@ -17,6 +17,7 @@ export default class programmingMinigame extends pausableScene {
         data.numObjects ? this.numObjects = minigameObjects : this.numObjects = 25;
     }
     create(){    
+        this.sound.play('minigameMusic', { loop: false });
         super.create();
         // Tiempo transcurrido
         this.timePassed = 0; 
