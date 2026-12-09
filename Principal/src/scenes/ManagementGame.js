@@ -65,6 +65,21 @@ while(i<levels.length)
             this.placeball(ball, f, c);
         }
     }
+    let primera = this.balls[0][0];
+    let ultima = this.balls[0][this.columnas - 1];
+    let mitad = primera.displayWidth / 2;
+
+    let izquierda = primera.x - mitad+20;
+    let derecha = ultima.x + mitad+20;
+
+    this.WallLeft = this.add.rectangle(izquierda - 5, 310, 10, 620);
+    this.physics.add.existing(this.WallLeft, true);
+
+    this.WallRight = this.add.rectangle(derecha + 5, 310, 10, 620);
+    this.physics.add.existing(this.WallRight, true);
+
+   
+
 }
     constructor()
     {
@@ -75,10 +90,13 @@ while(i<levels.length)
     {
       
         
-         let ball= new Ball(this,this.player.x,this.player.y,1000,this.color,this.player.angleFlecha);
+        let ball = new Ball(this, this.player.x + this.player.arrow.x, this.player.y + this.player.arrow.y, 1000, this.color, this.player.angleFlecha);
          
         this.ballsDisparadas.push(ball);  // push como los vectores amo los vectoresç
          this.physics.add.collider(ball,this.Wall,() =>{ this.stopball(ball); });
+ball.body.setBounce(1, 1);
+this.physics.add.collider(ball, this.WallLeft);
+this.physics.add.collider(ball, this.WallRight);
 
          let i = 0; 
          let j = 0; 
@@ -206,11 +224,11 @@ while(i<levels.length)
         Background.setDisplaySize(1100,620);
       
         this.extracolumnas = 0; 
-        this.extrafilas = 4; 
+        this.extrafilas = 3; 
         this.nivel //Nivel en el que estoy
         this.limit = 1800 // Tiempo expresado en segundos // esto se leria de un archivo mejor
         this.player =  new Player(this,500,400,'player');
-
+        this.end = false; 
         this.teclado = this.input.keyboard.createCursorKeys();
 
          
@@ -232,6 +250,11 @@ while(i<levels.length)
        
        this.Wall = this.add.rectangle(300,50,10000,10); // Provisional
        this.physics.add.existing(this.Wall,true);
+       this.WallLeft = this.add.rectangle(0, 310, 10, 620);
+this.physics.add.existing(this.WallLeft, true);
+
+this.WallRight = this.add.rectangle(1100, 310, 10, 620);
+this.physics.add.existing(this.WallRight, true);
        this.StartX = (1100 - this.columnas * this.espacioX) / 2; //Donde empieza la cuadricula
        this.StartY =  this.Wall.y + this.Wall.height; //Donde empeiza la cuadricula
     
@@ -268,9 +291,9 @@ while(i<levels.length)
        ball.body.moves = false;
        this.balls[fila][columnas] = ball; //No me gusta java decidido
      }
-   GetNeighbors(fila, columna)
+  GetNeighbors(fila, columna)
 {
-   let vecinos = [];
+    let vecinos = [];
     let direcciones = [[-1, 0], [1, 0], [0, -1], [0, 1]];
 
     for(let i = 0; i < direcciones.length; i++)
@@ -285,10 +308,48 @@ while(i<levels.length)
     }
 
     return vecinos;
-    
-
-
 }
+ColumnaLlena(columna)
+{
+    let f = 0;
+    while(f < this.filas)
+    {
+        if(this.balls[f][columna] === null)
+        {
+            return false;
+        }
+        f++;
+    }
+    return true;
+}
+
+HayColumnaLlena()
+{
+    let c = 0;
+    while(c < this.columnas)
+    {
+        if(this.ColumnaLlena(c))
+        {
+            return true;
+        }
+        c++;
+    }
+    return false;
+}
+
+Terminar(win)
+{
+    if(this.end)
+    {
+        return;
+    }
+    this.end = true; 
+    this.scene.launch('minigameEndScene', {
+        win: win,
+        key: 'ManagementGame'
+    });
+}
+  
     GetConnectedBalls(fila, columna, color, visitadas, grupo)
     {
        if (!(fila >= 0 && fila<this.filas && columna >= 0 && columna<this.columnas))
@@ -325,6 +386,11 @@ while(i<levels.length)
 
     Match(fila,columna)
     {
+
+      if(this.HayColumnaLlena())
+        {
+           this.Terminar(false);
+        }
           let col = this.balls[fila][columna].color; 
           let visitadas = new Set(); //VIVA EL SET LOS VECTORES Y TODO LO YA CREADO
           let grupo =[]; 
@@ -347,30 +413,51 @@ while(i<levels.length)
 
     }
 
-    update(dt)
+    update(time, delta)
+{
+    if(this.end)
     {
-      this.limit-= dt/1000;
-        if (this.minigameTime <= 0) { this.EndMinigame(false);}; 
-
-      if (this.info.Score == this.Goal)
-      {
-         this.scene.launch('minigameEndScene', {
-    win: true,
-    key: 'ManagementGame'
-});
-      }
-      this.info.update(); 
-        let disparoActual = this.player.key.W.isDown;
-       if(disparoActual && !this.PreviousShot)
-       {
-        this.CreateBall();
-        
-       }
-        this.PreviousShot = disparoActual;
-
-      this.player.move();
-      
+        return;
     }
+
+    this.limit -= delta / 1000; // delta en ms -> segundos
+
+    if(this.limit <= 0)
+    {
+        this.Terminar(false);
+        return;
+    }
+
+    if(this.info.Score >= this.Goat)
+    {
+        this.Terminar(true);
+        return;
+    }
+
+    this.info.update();
+
+    let disparoActual = this.player.key.W.isDown;
+    if(disparoActual && !this.PreviousShot)
+    {
+        this.CreateBall();
+    }
+    this.PreviousShot = disparoActual;
+
+    this.player.move();
+    for(let i = this.ballsDisparadas.length - 1; i >= 0; i--)
+{
+    let b = this.ballsDisparadas[i];
+
+    if(!b.active || b.y > 640)
+    {
+        if(b.active)
+        {
+            b.destroy(); // solo la destruimos si sigue viva
+        }
+        this.ballsDisparadas.splice(i, 1);
+    }
+}
+}
 
     LevelRandom()
     {
