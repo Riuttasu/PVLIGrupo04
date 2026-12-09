@@ -71,6 +71,7 @@ export default class Load extends Phaser.Scene{
         this.load.image('enemyFace3', 'RPG/enemyFace3.png');
         //Dialogue
         this.load.image('dialogueBackground', 'Dialogue/backgroundCafe.png');
+        this.load.image('BackgroundChoose', 'Dialogue/backgroundChoose.png');
         //ChooseMinigame
         this.load.image('chooseMinigameBackground', 'ChooseMinigame/backgroundLab.png');
         this.load.image('storeBackground', 'Store/background.png');

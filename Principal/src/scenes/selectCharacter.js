@@ -5,6 +5,10 @@ export default class selectCharacter extends Phaser.Scene{
     }
     create()
     {
+        let background = this.add.image(0, 0, 'BackgroundChoose');
+        background.setOrigin(0, 0);
+        background.setDisplaySize(this.scale.width,this.scale.height);
+
         this.selecting = false;
         const selecteffect = ['effectToni', 'effectPablo','jump']; 
         const musicKeys = ["musicMenuToni", "musicMenuPablo", "musicMenuPablo"];
