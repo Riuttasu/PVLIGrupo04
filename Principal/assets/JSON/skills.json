@@ -5,7 +5,7 @@
     "type": "Programming",
     "typedamage": "basic",
     "damage": [10, 15, 20, 30],
-    "cost": [10, 15, 20, 30],
+    "cost": [0, 10, 15, 20],
     "targetType": "single",
     "descriptionshort": "Inflije daño de proframación a un objetivo.",
     "descriptionlarge": "Miky desciende de los cielo de EDA para hacer tu algoritmo  más eficiente."
@@ -16,7 +16,7 @@
     "type": "Management",
     "typedamage": "basic",
     "damage": [10, 15, 20, 30],
-    "cost": [10, 15, 20, 30],
+    "cost": [0, 10, 15, 20],
     "targetType": "single",
     "descriptionshort": "Inflige daño de diseño a un enemigo activo.",
     "descriptionlarge": "Juegas al póker con Ismael y Marco Crespo. Después de compartir ideas y debatir, tu mente se siente más relajada."
@@ -27,7 +27,7 @@
     "type": "Design",
     "typedamage": "basic",
     "damage": [10,15,20,30],
-    "cost": [10,15,20,30],
+    "cost": [0, 10,15,20],
     "targetType": "single",
     "descriptionshort": "Inflige daño de diseño a un enemigo activo.",
     "descriptionlarge": "Pídele consejo a Fede sobre cómo engañar convincentemente a los jugadores durante el juego. ¡Él llama al CEO de NVIDIA para pedir ayuda!"

@@ -259,13 +259,20 @@ export default class StoreScene extends pausableScene {
         */
         for (let i = 0; i < this.skillsList.length;++i){
             // determinar en que estado esta la habilidad (comprada, no comprada o maxeada)
-            this.color = HABILITY_STATUSES['NotPurchased'].color;
-            this.hex = HABILITY_STATUSES['NotPurchased'].hex
-            for(let j = 0; j < this.currentProf.skillsAble.length; ++j){
-                if (this.currentProf.skillsAble[j] == this.skillsList[i].id - 1){
+            if(this.playerData.playerSkillsID.includes(this.skillsList[i].id - 1)){
+                //Que si está al máxima la habilidad
+                if(this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(this.skillsList[i].id - 1)] === this.skillsList[i].cost.length - 1){
+                    this.color = HABILITY_STATUSES['MaxedOut'].color;
+                    this.hex = HABILITY_STATUSES['MaxedOut'].hex;
+                }
+                else{
                     this.color = HABILITY_STATUSES['Purchased'].color;
                     this.hex = HABILITY_STATUSES['Purchased'].hex;
                 }
+            }
+            else{
+            this.color = HABILITY_STATUSES['NotPurchased'].color;
+            this.hex = HABILITY_STATUSES['NotPurchased'].hex
             }
             // aqui empieza a crear los botones de cada habilidad que esta en el JSON
             if (this.skillsList[i].type == "Management"){
@@ -335,15 +342,14 @@ export default class StoreScene extends pausableScene {
     //TODO: hacer que apareza un paner de la habilidad escogida y que tengo un boton de quitar.
     Description(skill, rect, text){
         //primero destruye si ya ha escrito algo
-        if (this.descriptionTitle) { // titulo que solo va a poner "DESCRITION"
-            this.descriptionTitle.destroy();
-        }
-        if (this.descriptionText) { // la descripcion de verdad
-            this.descriptionText.destroy();
-        }
-        if (this.icon) { // la descripcion de verdad
-            this.icon.destroy();
-        }
+        if (this.descriptionTitle) this.descriptionTitle.destroy();
+        if (this.descriptionText) this.descriptionText.destroy();
+        if (this.icon) this.icon.destroy();
+        if (this.botonQuitar) this.botonQuitar.destroy();
+        if (this.quitarText) this.quitarText.destroy();
+        if (this.botonComprar) this.botonComprar.destroy();
+        if(this.comprarText) this.comprarText.destroy();
+        if(this.descriptionMarco) this.descriptionMarco.destroy();
 
         this.descriptionMarco = this.add.rectangle(550, 310, 500, 450, 0x00120f).setOrigin(0.5).setStrokeStyle(5, 0xFFFFFF);
         // titulo
@@ -382,7 +388,7 @@ export default class StoreScene extends pausableScene {
         //descripcion 
         console.log(skill.cost)
         this.descriptionText = this.add.text(550, 300, 
-            `Tipo: ${skill.type}\nObjetivo: ${skill.targetType}\n\n${skill.descriptionshort}\n\n${skill.descriptionlarge}\n\nCoste: ${skill.cost[this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)] + 1 || 0]}\n`
+            `Tipo: ${skill.type}\nObjetivo: ${skill.targetType}\n\n${skill.descriptionshort}\n\n${skill.descriptionlarge}\n\nCoste: ${skill.cost[this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)] + 1 || 0] || "max"}\n`
             , {
             font: 'bold 14px Arial',        
             color: '#ffffff',
@@ -436,7 +442,7 @@ export default class StoreScene extends pausableScene {
         let cost = 0
 
         // Miramos si ya tienes la habilidad
-        if(this.currentProf.skills.includes(skill.id - 1))
+        if(this.playerData.playerSkillsID.includes(skill.id - 1))
         {
             cost = skill.cost[this.currentProf.skillsLevels[skill.id - 1] + 1];
             point = this.designPoints
@@ -446,6 +452,11 @@ export default class StoreScene extends pausableScene {
                 // Aqui tendriamos que cambiarlo del archivo
                 this.designText.setText(`Diseño: ${this.designPoints}`);
                 this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)]++;
+                if(this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)] === skill.cost.length - 1){
+                    rect.setFillStyle(HABILITY_STATUSES['MaxedOut'].color);
+                    text.setColor(HABILITY_STATUSES['MaxedOut'].hex);
+                }
+                this.Description(skill, rect, text)
             }
             else{return}
         }
@@ -458,6 +469,7 @@ export default class StoreScene extends pausableScene {
                 this.programmingText.setText(`Programación: ${this.programmingPoints}`);
                 this.playerData.playerSkillsID.push(skill.id - 1);
                 this.playerData.skillsLevels.push(0);
+                this.Description(skill, rect, text)
             }
             else{return}
         }
