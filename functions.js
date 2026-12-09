@@ -1,3 +1,4 @@
+// Para las secciones de la web
 function openSection(sectionName)
 {
     let sections = document.getElementsByClassName("section");

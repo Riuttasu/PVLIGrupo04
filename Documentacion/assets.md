@@ -18,6 +18,8 @@ Los assets disponibles actualmente son, en su mayoría, placeholders que no lleg
 - **obstacles:** obstáculo que aparece en el minijuego de diseño.
 - **Sala de técnicos** en el menú de opciones, sacada de [https://informatica.ucm.es/servicios-fdi](https://informatica.ucm.es/servicios-fdi)
 - **Facultad de Informatica** en el menú inicial, sacada de [https://informatica.ucm.es/bienvenida](https://informatica.ucm.es/bienvenida)
+- **Fuente pixel usada en la web** BoldPixels by YukiPixels (@YukiPixels).
+- **Fuente comic usada en la web** [https://www.fontspace.com/chirumiru-papercut-font-f35112](https://www.fontspace.com/chirumiru-papercut-font-f35112)
 
 ### Decisiones artísticas
 

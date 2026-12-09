@@ -21,8 +21,20 @@ export default class MenuChooseMiniGame extends pausableScene{
     constructor() {
         super({key: 'MenuChooseMiniGame'});
     }
-    init() {
+    init(data) {
         this.playerData = this.registry.get('playerData');
+        // Data de si se ha vuelto de acabar un minijuego
+        this.isWin = data.isWin;
+        this.lastMinigame = data.backgroundScene;
+        // Añadir los puntos del minijuego
+        if(this.isWin != undefined && this.lastMinigame != undefined && this.isWin){
+            // Suma los puntos dependiendo del minijuego
+            switch(this.lastMinigame){
+                case "programmingMinigame": this.playerData.programmingPoints+=10; break;
+                case "DesignGame": this.playerData.designPoints+=10; break;
+                case "ManagementGame": this.playerData.managementPoints+=10; break;
+            }
+        }
     }
     create() {
         let background = this.add.image(0, 0, 'chooseMinigameBackground');
