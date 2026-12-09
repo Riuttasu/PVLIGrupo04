@@ -41,6 +41,10 @@ export default class Load extends Phaser.Scene{
         this.load.image('Toni', 'Prof/Toni.png');
         this.load.image('Pablo', 'Prof/Pablo.png');
         this.load.image('Ruben', 'Prof/Ruben.png');
+          this.load.image('ToniC', 'Prof/ToniChibi.png');
+        this.load.image('PabloC', 'Prof/PabloChibi.png');
+        this.load.image('RubenC', 'Prof/RubenChibi.png');
+        
         //Extras
         this.load.image('Narrador', 'Extras/gato.png'); 
         // Minijuego Gestion 
