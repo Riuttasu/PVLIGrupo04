@@ -18,8 +18,8 @@ export default class Player extends Phaser.GameObjects.Container{
      
         super(scene,x,y)
   
-        this.arrow= scene.add.image(0,-100,'Arrow'); 
-        this.profe = scene.add.image(0,0,chibi); 
+        this.arrow= scene.add.image(50,100,'Arrow'); 
+        this.profe = scene.add.image(-500,100,chibi); 
         this.add([this.arrow, this.profe]); 
         scene.add.existing(this);
 

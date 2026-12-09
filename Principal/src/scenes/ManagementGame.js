@@ -32,10 +32,27 @@ while(i<levels.length)
      this.LevelRandom(); 
       return; 
   }
+  
 
    this.nivel = LevelSelected.Level; 
-   console.log(this.nive + " " + LevelSelected.Level);
    this.limit = LevelSelected.Time; 
+   this.Goat = LevelSelected.Goat; 
+
+   this.filas = this.nivel.length + this.extrafilas; 
+   this.columnas = this.nivel[0].length + this.extracolumnas; 
+    this.StartX = (1100 - this.columnas * this.espacioX) / 2;
+
+     this.balls = [];
+
+    for(let f = 0; f < this.filas; f++)
+    {
+        this.balls[f] = [];
+
+        for(let c = 0; c < this.columnas; c++)
+        {
+            this.balls[f][c] = null;
+        }
+    }
 
     for(let f = 0; f < this.nivel.length; f++) // lo relleno
     {
@@ -102,8 +119,8 @@ while(i<levels.length)
         return; 
       }
       ball.Placed = true;
-       let columna = Math.round((ball.x - this.StartX) / ball.displayWidth);
-       let fila = Math.round((ball.y - this.StartY) / ball.displayHeight);
+       let columna = Math.round((ball.x - this.StartX) / this.espacioX);
+       let fila = Math.round((ball.y - this.StartY) / this.espacioY);
 
        let celda = this.SearchFreeCell(fila,columna); // busco la celda libre
     if (celda == null) // sino hay libre elimino
@@ -173,12 +190,12 @@ while(i<levels.length)
 
     GetX(columna, ball) //Metodo para traducir cordenada x a pos pantalla
     {
-       return  this.StartX + columna * ball.displayWidth;
+           return this.StartX + columna * this.espacioX;
        
     }
      GetY(fila, ball) //Metodo para traducir cordenada y a pos pantalla
     {
-       return this.StartY + fila* ball.displayHeight; 
+         return this.StartY + fila * this.espacioY;
     }
     create() //Feo pero feo el codigo este
     {
@@ -188,43 +205,36 @@ while(i<levels.length)
         Background.setOrigin(0,0);  //Pongo su origen en el 0
         Background.setDisplaySize(1100,620);
       
-        
+        this.extracolumnas = 0; 
+        this.extrafilas = 4; 
         this.nivel //Nivel en el que estoy
         this.limit = 1800 // Tiempo expresado en segundos // esto se leria de un archivo mejor
         this.player =  new Player(this,500,400,'player');
 
         this.teclado = this.input.keyboard.createCursorKeys();
 
-        this.balls = []; 
+         
          this.info = new InfoBar(this); 
 
         this.color = 0; 
         this.info.UpdateColor(this.color);
+        this.espacioX = 39; 
+        this.espacioY = 48
 
         this.ballsDisparadas = [];
         this.Point = 1; 
         this.Goat = 2; 
        
 
-       this.filas = 5;  // preguntar a toni sobre los array bidimensionales en java
-       this.columnas = 22; 
+      
 
        this.PreviousShot = false; // Para no spwanear
        
        this.Wall = this.add.rectangle(300,50,10000,10); // Provisional
        this.physics.add.existing(this.Wall,true);
-       this.StartX = 30; //Donde empieza la cuadricula
+       this.StartX = (1100 - this.columnas * this.espacioX) / 2; //Donde empieza la cuadricula
        this.StartY =  this.Wall.y + this.Wall.height; //Donde empeiza la cuadricula
-       for(let f = 0; f<this.filas;f++)
-       {
-        this.balls[f] =[];
-         for(let c = 0; c<this.columnas;c++)
-         {
-            this.balls[f][c] = null; // preguntar  a toni sobre las matrices
-            
-         }
-       
-       }
+    
        this.LeerArchivo();
       
        
@@ -258,27 +268,27 @@ while(i<levels.length)
        ball.body.moves = false;
        this.balls[fila][columnas] = ball; //No me gusta java decidido
      }
-    GetNeighbors(filas,columnas)
+   GetNeighbors(fila, columna)
+{
+   let vecinos = [];
+    let direcciones = [[-1, 0], [1, 0], [0, -1], [0, 1]];
+
+    for(let i = 0; i < direcciones.length; i++)
     {
-      let vecino =  []; 
-        for(let i = -1;  i <= 1; i++)
+        let f = fila + direcciones[i][0];
+        let c = columna + direcciones[i][1];
+
+        if(f >= 0 && f < this.filas && c >= 0 && c < this.columnas)
         {
-          for(let j = -1;  j <= 1; j++)
-          {
-               if( i != 0 || j != 0)
-               {
-                if (filas+i >= 0 && filas+i<this.filas)
-                {
-                  if (columnas+j >= 0 && columnas+j<this.columnas)
-                  {
-                      vecino.push([filas+i, columnas + j]);
-                  }
-                }
-               }
-          }
+            vecinos.push([f, c]);
         }
-        return vecino; 
     }
+
+    return vecinos;
+    
+
+
+}
     GetConnectedBalls(fila, columna, color, visitadas, grupo)
     {
        if (!(fila >= 0 && fila<this.filas && columna >= 0 && columna<this.columnas))
@@ -342,7 +352,7 @@ while(i<levels.length)
       this.limit-= dt/1000;
         if (this.minigameTime <= 0) { this.EndMinigame(false);}; 
 
-      if (this.info.Score == this.Goat)
+      if (this.info.Score == this.Goal)
       {
          this.scene.launch('minigameEndScene', {
     win: true,
@@ -364,7 +374,10 @@ while(i<levels.length)
 
     LevelRandom()
     {
-        
+        this.filas = 3 + this.extrafilas;
+        this.columnas = 8 + this.extracolumnas;
+
+       this.balls = [];
       for(let i = 0; i < 2; i++)
       {
         for(let j= 0; j < this.columnas; j++)
