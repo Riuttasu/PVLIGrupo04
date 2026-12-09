@@ -5,7 +5,7 @@
         "style": "Design",
         "skills":[0,1,2,9],
         "skillsAble":[0,1,2,8,9,10],
-        "skillsLevels":[0,0,0,0,0,0,0,0,0,0,0],
+        "skillsLevels":[0,0,0,0],
         "iniHealth": 300
     },
     {
@@ -13,7 +13,7 @@
         "sprite": "Pablo",
         "style": "Management",
         "skills":[0,1,2,4],
-        "skillsAble":[0,1,2,4],
+        "skillsAble":[0,1,2,4,5,6],
         "skillsLevels":[0,0,0,0],
         "iniHealth": 300
     },
@@ -22,7 +22,7 @@
         "sprite": "Ruben",
         "style": "Programming",
         "skills":[0,1,2,3],
-        "skillsAble":[0,1,2,3,5,6,7],
+        "skillsAble":[0,1,2,3,7],
         "skillsLevels":[0,0,0,0],
         "iniHealth": 300
     }

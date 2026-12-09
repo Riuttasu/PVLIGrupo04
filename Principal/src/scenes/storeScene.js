@@ -30,7 +30,6 @@ export default class StoreScene extends pausableScene {
     }
     init() {
         this.playerData = this.registry.get('playerData');
-        this.skillsData = this.registry.get('skillsData');
     }
     create(){
         this.sound.play('shopMusic', { loop: true });
@@ -43,8 +42,8 @@ export default class StoreScene extends pausableScene {
 
 
         //jugador actual (esto esta en el json de characterData)
-        const characters = this.cache.json.get('characterData');
-        this.currentProf = characters[this.playerData.characterID ];
+        this.characters = this.registry.get('characterData');
+        this.currentProf = this.characters[this.playerData.characterID ];
 
         //la energia de cada tipo:
         this.managementPoints =this.playerData.managementPoints;
@@ -55,9 +54,10 @@ export default class StoreScene extends pausableScene {
         const skills = this.cache.json.get('skillsData').map(data => new Skill(data));
         //lista de habilidades que tiene el jugador
         this.skillsList = [];
-        for (let i = 0; i < skills.length; i++) {
-            this.skillsList.push(skills[i]);
+        for (let i = 0; i < this.currentProf.skillsAble.length; i++) {
+            this.skillsList.push(skills[this.currentProf.skillsAble[i]]);
         } 
+        
 
         //energia que tiene actualmente el jugador
         this.maxEnergy = this.playerData.maxHealth; //Energía máxima
@@ -84,7 +84,25 @@ export default class StoreScene extends pausableScene {
             this.salir.setFillStyle(0x00120f)});
         this.salir.on('pointerdown', ()=> {
             this.sound.stopAll();
+            this.registry.set('playerData', this.playerData)
            this.scene.start('MenuScene');});
+
+        //Chetos(Qué rico)
+        this.input.keyboard.on('keydown-ONE', () => {
+            this.programmingPoints += 10;
+            this.programmingText.setText(`programación: ${this.programmingPoints}`);
+            console.log(this.programmingPoints);
+        });
+        this.input.keyboard.on('keydown-TWO', () => {
+            this.designPoints += 10;
+            this.designText.setText(`diseño: ${this.designPoints}`);
+            console.log(this.designPoints); 
+        })
+        this.input.keyboard.on('keydown-THREE', () => {
+            this.managementPoints += 10;
+            this.managementText.setText(`gestión: ${this.managementPoints}`);
+            console.log(this.managementPoints);
+        })
 
     }
     //metodo que crea el panel de la tienda
@@ -105,17 +123,17 @@ export default class StoreScene extends pausableScene {
         //TODO: poner los simbolos al lado
         // Los puntos que tiene de cada tipo
         this.profStadisticsContainer = this.add.container(300, 50)
-        this.managementText = this.add.text(0, 0, `gestión: ${this.managementPoints}`, {
+        this.managementText = this.add.text(0, 0, `Gestión: ${this.managementPoints}`, {
             font: 'bold 18px Arial',        
             color: TYPE_STYLES['Management'].hex
         }).setOrigin(0.5);
 
-        this.designText = this.add.text(0, 50, `diseño: ${this.designPoints}`, {
+        this.designText = this.add.text(0, 50, `Diseño: ${this.designPoints}`, {
             font: 'bold 18px Arial',        
             color: TYPE_STYLES['Design'].hex
         }).setOrigin(0.5);
 
-        this.programmingText = this.add.text(0, 100, `programación: ${this.programmingPoints}`, {
+        this.programmingText = this.add.text(0, 100, `Programación: ${this.programmingPoints}`, {
             font: 'bold 18px Arial',        
             color: TYPE_STYLES['Programming'].hex
         }).setOrigin(0.5);
@@ -123,41 +141,42 @@ export default class StoreScene extends pausableScene {
 
         // este es el boton para mejorar la energia 
         //forma que va a terner el boton
-        this.managementButton = this.add.circle(  780, 90, 20, 0x00120f).setStrokeStyle(2, 0x2ecc71);
-        this.managementButtonText = this.add.text(  780, 90, "+", {
+        this.managementContainer = this.add.container(780, 90);
+        let managementButton = this.add.circle(  0, 0, 20, 0x00120f).setStrokeStyle(2, 0x2ecc71)
+        let managementButtonText = this.add.text(  0, 0, "+", {
             font: 'bold 25px Arial',
             color: '#2ecc71'
         }).setOrigin(0.5);
 
-        this.managementButton.setInteractive(); 
-
-        this.managementButton.on('pointerdown', () =>{ this.upgradeManagement(); })
+        managementButton.setInteractive(); 
+        managementButton.on('pointerdown', () =>{ this.upgradeManagement(); })
+        this.managementContainer.add([managementButton, managementButtonText])
 
     }
 
     upgradeManagement()
     {
     
-        let cost = 10;
+        let cost = 20;
         if(this.managementPoints < cost)
         {
-        
             return; 
         }
 
     
-        this.managementPoint -= cost; 
+        this.managementPoints -= cost; 
     // aumentamos el aura
-        this.maxEnergy +=10; 
-        this.currentEnergy += 10; 
-        this.displayedEnergy += 10; 
+        this.maxEnergy += 45; 
+        this.currentEnergy += 45; 
+        this.displayedEnergy += 45; 
+        this.playerData.maxHealth += 45;
 
 
         //Reproducimos sonido de compra
         this.sound.play('getskill', {
         volume: 0.5}); 
 
-        this.managementText.setText(`${this.managementPoints}`); 
+        this.managementText.setText(`Gestión: ${this.managementPoints}`); 
 
         this.energyGraphics.clear(); 
         this.drawOnlyHealthBar(); 
@@ -242,15 +261,15 @@ export default class StoreScene extends pausableScene {
             // determinar en que estado esta la habilidad (comprada, no comprada o maxeada)
             this.color = HABILITY_STATUSES['NotPurchased'].color;
             this.hex = HABILITY_STATUSES['NotPurchased'].hex
-            for(let j = 0; j < this.currentProf.skills.length; ++j){
-                if (this.currentProf.skills[j] == this.skillsList[i].id){
+            for(let j = 0; j < this.currentProf.skillsAble.length; ++j){
+                if (this.currentProf.skillsAble[j] == this.skillsList[i].id - 1){
                     this.color = HABILITY_STATUSES['Purchased'].color;
                     this.hex = HABILITY_STATUSES['Purchased'].hex;
                 }
             }
             // aqui empieza a crear los botones de cada habilidad que esta en el JSON
             if (this.skillsList[i].type == "Management"){
-                let skill = this.add.rectangle(90, 280 + (single * 50), 250, 30, 0x00120f).setOrigin(0).
+                let skill = this.add.rectangle(90, 280 + (single * 50), 250, 30, 0x00120f).setOrigin(0,0).
             
                 setStrokeStyle(2, this.color);
 
@@ -305,6 +324,7 @@ export default class StoreScene extends pausableScene {
                     this.Description(this.skillsList[i], skill, skillText)});
 
                 ++all;
+                this.buttonSkill.push(skill)
             }
         }
     }
@@ -360,8 +380,9 @@ export default class StoreScene extends pausableScene {
             this.descriptionMarco.destroy();
         });
         //descripcion 
+        console.log(skill.cost)
         this.descriptionText = this.add.text(550, 300, 
-            `Tipo: ${skill.type}\nObjetivo: ${skill.targetType}\n\n${skill.descriptionshort}\n\n${skill.descriptionlarge}\n\nCoste: ${skill.cost}\n`
+            `Tipo: ${skill.type}\nObjetivo: ${skill.targetType}\n\n${skill.descriptionshort}\n\n${skill.descriptionlarge}\n\nCoste: ${skill.cost[this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)] + 1 || 0]}\n`
             , {
             font: 'bold 14px Arial',        
             color: '#ffffff',
@@ -412,36 +433,35 @@ export default class StoreScene extends pausableScene {
     // esto es llamado cada vez que pulsas el boton de comprar
     buy(skill, rect, text){
         let point = 0;
-        let cost = skill.cost;
+        let cost = 0
 
         // Miramos si ya tienes la habilidad
-        if(this.currentProf.skills.includes(skill.id))
+        if(this.currentProf.skills.includes(skill.id - 1))
         {
+            cost = skill.cost[this.currentProf.skillsLevels[skill.id - 1] + 1];
             point = this.designPoints
-            if(point>= skill.cost)
+            if(point>= cost)
             {
                 this.designPoints -= cost; 
                 // Aqui tendriamos que cambiarlo del archivo
-                this.designText.setText(`${this.designPoints}`);
-                console.log("Habilidad mejorada");
+                this.designText.setText(`Diseño: ${this.designPoints}`);
+                this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)]++;
             }
             else{return}
         }
         else{
             point = this.programmingPoints;
-            if(point>= skill.cost)
+            if(point>= skill.cost[cost])
             {
-                this.programmingPoints -= cost; 
+                this.programmingPoints -= skill.cost[cost]; 
                 // Aqui tendriamos que cambiarlo del archivo
-                this.programmingText.setText(`${this.programmingPoints}`);
-                console.log("Habilidad comprada");
+                this.programmingText.setText(`Programación: ${this.programmingPoints}`);
+                this.playerData.playerSkillsID.push(skill.id - 1);
+                this.playerData.skillsLevels.push(0);
             }
             else{return}
         }
-        // añadir a la lista de habilidades del profe la nueva habilidad
-        this.currentProf.skills.push(skill.id);
-        console.log(this.currentProf.skills);
-
+        console.log(this.playerData)
         //Reproducimos sonido de compra
         this.sound.play('getskill', {
             volume: 0.5});

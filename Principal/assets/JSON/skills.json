@@ -5,6 +5,7 @@
     "type": "Programming",
     "typedamage": "basic",
     "damage": [10, 15, 20, 30],
+    "cost": [10, 15, 20, 30],
     "targetType": "single",
     "descriptionshort": "Inflije daño de proframación a un objetivo.",
     "descriptionlarge": "Miky desciende de los cielo de EDA para hacer tu algoritmo  más eficiente."
@@ -15,6 +16,7 @@
     "type": "Management",
     "typedamage": "basic",
     "damage": [10, 15, 20, 30],
+    "cost": [10, 15, 20, 30],
     "targetType": "single",
     "descriptionshort": "Inflige daño de diseño a un enemigo activo.",
     "descriptionlarge": "Juegas al póker con Ismael y Marco Crespo. Después de compartir ideas y debatir, tu mente se siente más relajada."
@@ -25,6 +27,7 @@
     "type": "Design",
     "typedamage": "basic",
     "damage": [10,15,20,30],
+    "cost": [10,15,20,30],
     "targetType": "single",
     "descriptionshort": "Inflige daño de diseño a un enemigo activo.",
     "descriptionlarge": "Pídele consejo a Fede sobre cómo engañar convincentemente a los jugadores durante el juego. ¡Él llama al CEO de NVIDIA para pedir ayuda!"
@@ -36,6 +39,7 @@
     "typedamage": "Split Attack",
     "damage": [10,10,10,20],
     "secondDamage": [4,6,8,10],
+    "cost": [10,15,20,30],
     "targetType": "single",
     "descriptionshort": "Inflige daño a los tres enemigos. El enemigo seleccionado recibe daño aumentado, mientras que los demás reciben una fracción reducida del daño original.",
     "descriptionlarge": "Cubre tu juego de manchas amarillas para que el jugador no se pierda ni se frustre."
@@ -46,6 +50,7 @@
     "type": "Management",
     "typedamage": "Restoration",
     "damage": [10,15,20],
+    "cost": [10,15,20],
     "targetType": "you",
     "descriptionshort": "Recuperas parte de tu energía.",
     "descriptionlarge": "Te sientas y hablas con tu pato sobre las dificultades y los problemas de la vida."
@@ -56,6 +61,7 @@
     "type": "Management",
     "typedamage": "Freeze",
     "damage": [2,3],
+    "cost": [10,15],
     "targetType": "single",
     "descriptionshort": "Congela al enemigo seleccionado en su posición actual, impidiéndole atacarte.",
     "descriptionlarge": "Le gritas a tu pato en la cafetería. Todo el mundo se queda mirando, pero ¿a quién le importa? Tienes un mojito y un pato."
@@ -66,6 +72,7 @@
     "type": "Management",
     "typedamage": "Bomb",
     "damage": [2,4,8],
+    "cost": [10,15,20],
     "targetType": "single",
     "descriptionshort": "Seleciona una casilla para que reciba daño constante durante x turnos",
     "descriptionlarge": "Vas a la cafeteria y en la maquina caen DOS PEDAZOS DE BOLSAS CHOCOBOMBS es hora de atacar"
@@ -76,6 +83,7 @@
     "type": "Programming",
     "typedamage": "Double Attack",
     "damage": [4,6,8,10],
+    "cost": [10,15,20,30],
     "targetType": "single",
     "descriptionshort": "Inflige daño de programación al objetivo seleccionado y te concede un turno adicional para volver a atacar.",
     "descriptionlarge": "¡Escribes una función recursiva que hace que tu código sea más eficiente y elegante! Jaime estaría orgulloso"
@@ -87,6 +95,7 @@
     "type": "Design",
     "typedamage": "Effective",
     "damage": [12,15,20,25],
+    "cost": [10,15,20,30],
     "targetType": "single",
     "descriptionshort": "Inflige daño de diseño supereficaz a un enemigo activo.",
     "descriptionlarge": "Obliga a Camilo a dibujar el arte de tu juego. Sus impresionantes ilustraciones mejoran la calidad de la experiencia de juego."
@@ -97,6 +106,7 @@
     "type": "Programming",
     "typedamage": "Effective",
     "damage": [12,15,20,25],
+    "cost": [10,15,20,30],
     "targetType": "single",
     "descriptionshort": "Inflige daño de programación supereficaz a un enemigo activo",
     "descriptionlarge": "Cansado de no avanzar, llamas a Celia, que ya programó todo tu juego hace dos semanas y te da pistas sobre cómo continuar."
@@ -107,6 +117,7 @@
     "type": "Management",
     "typedamage": "Effective",
     "damage": [12,15,20,25],
+    "cost": [10,15,20,30],
     "targetType": "single",
     "descriptionshort": "Inflige daño de gestión supereficaz a un enemigo activo.",
     "descriptionlarge": "Agobiado por la falta de ayuda, Arturo llega con sus goblins para organizar tu proyecto. ¡Nunca habías visto un Product Backlog tan ordenado!"
