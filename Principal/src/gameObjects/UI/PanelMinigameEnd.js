@@ -50,7 +50,7 @@ export default class PanelMinigameEnd extends Phaser.GameObjects.Container
             {
                 if(backgroundscene!=undefined) this.scene.scene.stop(`${backgroundscene}`);
 
-                this.scene.scene.start('MenuScene', { isWin: isWin, backgroundScene: backgroundscene});
+                this.scene.scene.start('MenuChooseMiniGame', { isWin: isWin, backgroundScene: backgroundscene});
             }
         );
         // Añadir todo
