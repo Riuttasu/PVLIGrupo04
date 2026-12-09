@@ -24,6 +24,7 @@ export default class Load extends Phaser.Scene{
         this.load.font('paperFont','ChirumiruPapercutFont-lDLe.ttf')
         // Load Imagenes
         this.load.setPath("../Principal/assets/IMG/") // Path
+
         // UI
         this.load.image('SceneButton', 'UI/buttonscene.png');
         this.load.image('GithubBackground', 'UI/GithubBackground.png');
@@ -32,11 +33,10 @@ export default class Load extends Phaser.Scene{
         this.load.image('optionsButton', 'UI/optionsButton.png');
         this.load.image('exitButton', 'UI/exitButton.png');
         this.load.image('backButton','UI/backButton.png');
-        // Start, opciones y creditos
-        this.load.image('gameLogo','UI/logo.png');
-        this.load.image('startBackground','UI/startBackground.png');
-        this.load.image('optionsBackground','UI/optionsBackground.png');
         this.load.image('soundBall','UI/soundBall.png');
+        // Start, opciones y creditos
+        this.load.image('startBackground','UI/startBackgroud.png');
+        this.load.image('optionsBackground','UI/optionsBackground.png');
         // Profesores 
         this.load.image('Toni', 'Prof/Toni.png');
         this.load.image('Pablo', 'Prof/Pablo.png');
@@ -45,6 +45,12 @@ export default class Load extends Phaser.Scene{
          this.load.image("designPanel",'Shop/desingpanel.png' );
            this.load.image("managementPanel",'Shop/gestpanel.png' );
              this.load.image("programmingPanel",'Shop/programpanel.png' );
+          this.load.image('ToniC', 'Prof/ToniChibi.png');
+        this.load.image('PabloC', 'Prof/PabloChibi.png');
+        this.load.image('RubenC', 'Prof/RubenChibi.png');
+        
+        //Extras
+        this.load.image('Narrador', 'Extras/gato.png'); 
         // Minijuego Gestion 
         this.load.image('BackgroundManagment', 'MinijuegoManagement/Fondo.jpg');
         this.load.image('Player', 'MinijuegoManagement/Player.png');
@@ -106,6 +112,17 @@ export default class Load extends Phaser.Scene{
         this.load.image('ProgramingMinigame', 'Programinggame.png');
         this.load.image('DesignMinigame', 'DesingGame.png');
         this.load.image('ManagementMinigame', 'Managementgame.png');
+
+
+       
+       // Efectos sonidos
+        this.load.setPath("../Principal/assets/AUDIO/effect/") // Path
+
+        this.load.audio('effectPablo', 'pabloeffect.mp3')
+        this.load.audio('effectToni', 'tonieffect.mp3')
+         this.load.audio('toniattack', 'toniattack.mp3')
+        this.load.audio('jump', 'jump.mp3')
+        this.load.audio('clashing','marble.mp3')
 
 
         this.load.start(); 

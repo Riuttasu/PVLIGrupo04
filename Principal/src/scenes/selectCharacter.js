@@ -5,7 +5,9 @@ export default class selectCharacter extends Phaser.Scene{
     }
     create()
     {
-        const musicKeys = ["musicMenuToni", "musicMenuPablo", "musicMenuRuben"];
+        this.selecting = false;
+        const selecteffect = ['effectToni', 'effectPablo','jump']; 
+        const musicKeys = ["musicMenuToni", "musicMenuPablo", "musicMenuPablo"];
         if (!this.sound.isPlaying('mainMenuMusic')) {
             this.sound.stopAll();
             this.currentMusic = this.sound.add('mainMenuMusic', { loop: true });
@@ -23,15 +25,31 @@ export default class selectCharacter extends Phaser.Scene{
             Management:  { color: 0x2ecc71, hex: '#2ecc71'}
         }
         const names = ["Toni", "Pablo", "Ruben"];
+        
+
         //Creas los botones para cada profe 
         for (let i = 0; i < this.characters.length; i++){
             let button = this.add.rectangle(220 + 330*i,500,220,60, TYPE_STYLES[this.characters[i].style].color)
             button.setInteractive();
             button.setStrokeStyle(3, 0x000000, 1)
-            let buttonText = this.add.text(220 + 330*i, 500, this.characters[i].name, { font: '20px Arial', color: '#000000' }).setOrigin(0.5, 0.5)
+            let selectSounds = this.add.text(220 + 330*i, 500, this.characters[i].name, { font: '20px Arial', color: '#000000' }).setOrigin(0.5, 0.5)
             
             //Les asignamos funciones
-            button.on('pointerdown', ()=> {this.setProfesor(this.characters[i], i)})
+           button.on('pointerdown', () => {
+            if (this.selecting)
+            {
+                return; 
+            }
+            this.selecting = true; 
+    let sound = this.sound.add(selecteffect[i]);
+
+    sound.once('complete', () => {
+        this.currentMusic.stop();
+        this.setProfesor(this.characters[i], i);
+    });
+
+    sound.play();
+});
             
             //Les ponemos las imágenes
             let image = this.add.image(220 + 330*i,225, names[i]).setDisplaySize(300, 400);
@@ -90,7 +108,7 @@ export default class selectCharacter extends Phaser.Scene{
         this.playerData.managementPoints = 0;
         this.playerData.playerSkillsID = [...prof.skills]; //hay que clonarlos para que se modifiquen durante la partida
         this.playerData.skillsLevels = [...prof.skillsLevels];
-        this.sound.stopAll();
+        
         this.scene.start('dialogueScene', {dialogueIndex: 0});
     }
 }

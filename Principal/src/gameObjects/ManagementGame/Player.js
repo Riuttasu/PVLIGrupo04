@@ -1,16 +1,30 @@
 export default class Player extends Phaser.GameObjects.Container{
 
     constructor(scene,x,y)
-    {
-        super(scene,x,y)
+    { 
+             let playerData = scene.registry.get('playerData'); 
 
-        this.arrow= scene.add.image(0,-100,'Arrow'); 
-        this.profe = scene.add.image(0,500,'Player'); 
+        let characters = scene.cache.json.get('characterData'); 
+
+        let currentProf = characters[playerData.characterID]; 
+
+         let chibi = currentProf.sprite + 'C';
+       
+
+
+
+
+        
+     
+        super(scene,x,y)
+  
+        this.arrow= scene.add.image(50,100,'Arrow'); 
+        this.profe = scene.add.image(-500,100,chibi); 
         this.add([this.arrow, this.profe]); 
         scene.add.existing(this);
 
-        this.setScale(0.2);
-        this.profe.setScale(2);
+      this.arrow.setScale(0.2);
+     this.profe.setScale(0.1);
        
       this.angleFlecha = 0;
       this.arrow.setAngle(this.angleFlecha); // para girar solo la flecha
@@ -29,12 +43,10 @@ export default class Player extends Phaser.GameObjects.Container{
         this.angleFlecha += 2;
     }
 
-    if (this.angleFlecha >= -180 && this.angleFlecha <= 0)
-    {
-        this.arrow.setAngle(this.angleFlecha);
-    }
-}
 
+    this.angleFlecha = Phaser.Math.Clamp(this.angleFlecha, -180, 0);
+    this.arrow.setAngle(this.angleFlecha);
+}
     init()
     {
 
