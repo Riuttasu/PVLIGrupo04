@@ -131,11 +131,11 @@ export default class MenuChooseMiniGame extends pausableScene{
         //que los botones sean interactivos y cambien de escena al hacer click
         if(this.playerData.trainings > 0)
             {
-                BotonManagement.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('ManagementGame')}) // usamos flechi inportante ehhhh
-                Botonprogramming.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('programmingMinigame')}) // usamos flechi inportante ehhhh
-                BotonDesign.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('DesignGame')}) // usamos flechi inportante ehhhh
+                BotonManagement.on('pointerdown', ()=>{this.sound.stopAll();this.sound.play('buttonSound');this.scene.start('ManagementGame')}) // usamos flechi inportante ehhhh
+                Botonprogramming.on('pointerdown', ()=>{this.sound.stopAll();this.sound.play('buttonSound');this.scene.start('programmingMinigame')}) // usamos flechi inportante ehhhh
+                BotonDesign.on('pointerdown', ()=>{this.sound.stopAll();this.sound.play('buttonSound');this.scene.start('DesignGame')}) // usamos flechi inportante ehhhh
             }
-        BotonSalir.on('pointerdown', ()=>{this.sound.stopAll();this.registry.set('playerData', this.playerData);this.scene.start('StoreScene')})
+        BotonSalir.on('pointerdown', ()=>{this.sound.stopAll();this.sound.play('buttonSound');this.registry.set('playerData', this.playerData);this.scene.start('StoreScene')})
         
         //que al pasar el mouse por encima del boton que salga la descripcion del minijuego
         BotonManagement.on('pointerover', ()=>{this.DescriptionManagement()})

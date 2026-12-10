@@ -30,16 +30,16 @@ export default class startMenu extends Phaser.Scene{
         let startButton = this.add.image(900,300,'playButton');
         startButton.setDisplaySize(300,120);
         startButton.setInteractive();
-        startButton.on('pointerdown', ()=>{this.scene.start('selectCharacter');});
+        startButton.on('pointerdown', ()=>{this.sound.play('buttonSound');this.scene.start('selectCharacter');});
         // Boton de creditos
         let creditsButton = this.add.image(700,550,'creditsButton');
         creditsButton.setDisplaySize(200,90);
         creditsButton.setInteractive();
-        creditsButton.on('pointerdown', ()=>{this.scene.start('credits');});
+        creditsButton.on('pointerdown', ()=>{this.sound.play('buttonSound');this.scene.start('credits');});
         // Boton de opciones 
         let optionsButton = this.add.image(950,550,'optionsButton');
         optionsButton.setDisplaySize(200,90);
         optionsButton.setInteractive();
-        optionsButton.on('pointerdown', ()=>{this.scene.start('options',{mainMenu: true});})
+        optionsButton.on('pointerdown', ()=>{this.sound.play('buttonSound');this.scene.start('options',{mainMenu: true});})
     }
 }

@@ -80,7 +80,7 @@ export default class dialogueScene extends Phaser.Scene{
         //Inputs
         this.input.keyboard.on('keydown-Z', () => this.pass());
         this.input.keyboard.on('keydown-ENTER', () => this.pass());
-        this.input.keyboard.on('keydown-ESC', ()=>{this.sound.stopAll(); this.endGame ? this.scene.start('credits') : this.scene.start(this.nextScene, { isWin: false, backgroundScene: undefined})})
+        this.input.keyboard.on('keydown-T', ()=>{this.sound.stopAll(); this.endGame ? this.scene.start('credits') : this.scene.start(this.nextScene, { isWin: false, backgroundScene: undefined})})
         //Musica
         this.sound.stopAll()
         switch(this.player.characterID) {

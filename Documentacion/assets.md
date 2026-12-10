@@ -37,7 +37,11 @@ Toda la música utilizada se ha creado de forma casera.
 
 ### Efectos de sonido
 
-Todos los efectos de sonido utilizados en este proyecto han sido creados de manera casera o se utilizan se ofrencen como recursos de libre uso. Los efectos de sonido
+Todos los efectos de sonido utilizados en este proyecto han sido creados de manera casera o se utilizan se ofrencen como recursos de libre uso. Los efectos de sonido son los siguientes:
+- **buttonSound** Sonido para todas las acciones de seleccionar un objeto de la interfaz, sacada de [https://pixabay.com/es/sound-effects/pel%C3%ADculas-y-efectos-especiales-button-press-382713/]
+- **jump** 
+- **LevelUp** Sonido para indicar  que una mejora se ha mejorad de forma existosa, sacado de [https://pixabay.com/es/sound-effects/pel%C3%ADculas-y-efectos-especiales-level-up-523624/]
+- **marble** 
 
 ###  Enlaces a los recursos externos concedidos
 

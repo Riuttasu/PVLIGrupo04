@@ -117,6 +117,7 @@ export default class Load extends Phaser.Scene{
         this.load.audio('jump', 'jump.mp3')
         this.load.audio('clashing','marble.mp3')
         this.load.audio('getskill', 'LevelUp.mp3')
+        this.load.audio('buttonSound', 'buttonSound.mp3')
 
 
         this.load.start(); 
