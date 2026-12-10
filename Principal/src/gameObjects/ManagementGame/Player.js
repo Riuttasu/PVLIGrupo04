@@ -19,12 +19,13 @@ export default class Player extends Phaser.GameObjects.Container{
         super(scene,x,y)
   
         this.arrow= scene.add.image(50,100,'Arrow'); 
-        this.profe = scene.add.image(-500,100,chibi); 
+        this.profe = scene.add.image(-400,-300,chibi); 
         this.add([this.arrow, this.profe]); 
         scene.add.existing(this);
 
       this.arrow.setScale(0.2);
-     this.profe.setScale(0.1);
+     this.profe.setScale(0.05);
+     
        
       this.angleFlecha = 0;
       this.arrow.setAngle(this.angleFlecha); // para girar solo la flecha
