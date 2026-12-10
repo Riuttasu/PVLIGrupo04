@@ -12,5 +12,6 @@
  "include",
  "class",
  "struct",
- "extend"
+ "extend",
+ "size_t"
 ]
