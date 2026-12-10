@@ -157,17 +157,17 @@ export default class MenuChooseMiniGame extends pausableScene{
         // this.BarraManagement = this.add.rectangle(290, 575, 40, this.managementPoints, 0x87ecb1).setOrigin(0, 1);
         // this.BarraProgrammings = this.add.rectangle(350, 575, 40, this.programmingPoints, 0xf7f0aa).setOrigin(0, 1);
         this.profStadisticsContainer = this.add.container(300, 50);
-        this.managementText = this.add.text(0, 0, `gestión: ${this.managementPoints}`, {
+        this.managementText = this.add.text(0, 0, `Gestión: ${this.managementPoints}`, {
             font: 'bold 18px Arial',        
             color: TYPE_STYLES['Management'].hex
         }).setOrigin(0.5);
 
-        this.programmingText = this.add.text(0, 75, `programación: ${this.programmingPoints}`, {
+        this.programmingText = this.add.text(0, 75, `Programación: ${this.programmingPoints}`, {
             font: 'bold 18px Arial',        
             color: TYPE_STYLES['Programming'].hex
         }).setOrigin(0.5);
 
-        this.designText = this.add.text(0, 150, `diseño: ${this.designPoints}`, {
+        this.designText = this.add.text(0, 150, `Diseño: ${this.designPoints}`, {
             font: 'bold 18px Arial',        
             color: TYPE_STYLES['Design'].hex
         }).setOrigin(0.5);

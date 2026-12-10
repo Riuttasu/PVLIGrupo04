@@ -120,9 +120,9 @@ export default class Load extends Phaser.Scene{
        // Efectos sonidos
         this.load.setPath("../Principal/assets/AUDIO/effect/") // Path
 
-        this.load.audio('effectPablo', 'pabloeffect.mp3')
-        this.load.audio('effectToni', 'tonieffect.mp3')
-         this.load.audio('toniattack', 'toniattack.mp3')
+        this.load.audio('effectPablo', 'pablo3.mp3')
+        this.load.audio('effectToni', 'toni3.mp3')
+        this.load.audio('toniattack', 'toni5.mp3')
         this.load.audio('jump', 'jump.mp3')
         this.load.audio('clashing','marble.mp3')
 
