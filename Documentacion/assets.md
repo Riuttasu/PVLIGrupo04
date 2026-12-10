@@ -40,7 +40,20 @@ La mayoría de los recursos gráficos utilizados hasta el momento se han obtenid
 
 ### Musica
 
-Toda la música utilizada se ha creado de forma casera.
+Toda la música utilizada se ha creado por miembros del equipo. Los assets utilizados con este propósito son los siguientes:
+- **mainMenu** es la música que se utiliza en el menu de inicio y la escena de selección de personajes
+- **menuPablo** es la música que se utiliza si pasas por encima del botón de Pablo en la escena de selección de personaje
+- **menuRuben** es la música que se utiliza si pasas por encima del botón de Rubén en la escena de selección de personaje
+- **menuToni** es la música que se utiliza si pasas por encima del botón de Toni en la escena de selección de personaje 
+- **dialogue** es la música que se utiliza en caso de que no haya un tema de diálogo asignado al personaje escogido, actualmente todos los personajes tiene versión del tema por lo que esto no sale en el juego
+- **dialoguePablo** es la música que se utiliza si has elegido a Pablo como personaje y estás en un diálogo
+- **dialogueRuben** es la música que se utiliza si has elegido a Rubén como personaje y estás en un diálogo
+- **dialogueToni** es la música que se utiliza si has elegido a Toni como personaje y estás en un diálogo
+- **miniGameSelection** es la música que se utiliza en la escena de selección de minijuegos
+- **minigame** es la música que se utiliza en los minijuegos que termina de sonar si has ganado
+- **minigameDefeat** es la música que se utiliza a la hora de perder un minijuego
+- **RPGBattle** es la música que se utiliza en la escena de desafío RPG
+- **shop** es la música que se utiliza en la escena de la tienda de mejoras
 
 ### Efectos de sonido
 
