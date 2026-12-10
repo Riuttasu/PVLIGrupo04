@@ -44,11 +44,13 @@ export default class RPGScene extends pausableScene {
 
         //Guardamos en variables los jsons
         this.messagesList = this.cache.json.get('chat');
-        const skills = this.cache.json.get('skillsData').map(data => new Skill(data, this.playerData.skillsLevels[0]));
+        const skillsData = this.cache.json.get('skillsData')
         this.skillsList = []; 
         //Asignamos a la lista de habilidades de la batalla las habilidades que tiene el jugador en su json
         for (let i = 0; i < this.playerData.playerSkillsID.length; i++) {
-            this.skillsList.push(skills[this.playerData.playerSkillsID[i]]);
+            const skillIndex = this.playerData.playerSkillsID[i];
+            const skillLevel = this.playerData.skillsLevels[i];
+                this.skillsList.push(new Skill(skillsData[skillIndex], skillLevel));
         }
         
         this.enemyDatabase = this.cache.json.get('enemiesData'); 

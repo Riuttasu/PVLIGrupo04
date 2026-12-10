@@ -30,7 +30,6 @@ export default class StoreScene extends pausableScene {
     }
     init() {
         this.playerData = this.registry.get('playerData');
-        console.log(this.playerData)
     }
     create(){
         this.sound.play('shopMusic', { loop: true });
@@ -449,6 +448,7 @@ export default class StoreScene extends pausableScene {
                 this.designPoints -= cost; 
                 this.playerData.designPoints = this.designPoints
                 // Aqui tendriamos que cambiarlo del archivo
+                console.log(this.playerData)
                 this.designText.setText(`Diseño: ${this.designPoints}`);
                 this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)]++;
                 if(this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)] === skill.cost.length - 1){
