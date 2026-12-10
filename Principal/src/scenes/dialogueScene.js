@@ -2,7 +2,9 @@ const TYPE_STYLES = {
     Toni: { color: 0xe7d63c, hex: '#e7d63c'},
     Pablo: { color: 0xe74c3c, hex: '#e74c3c'},
     Ruben: { color: 0x2ecc71, hex: '#2ecc71'},
-    Narrador: { color: 0x7acbf5, hex: '#7acbf5'}
+    Narrador: { color: 0x7acbf5, hex: '#7acbf5'},
+    MarcoPedro: { color: 0xa00000, hex: '#a00000'},
+    PedroAntonio: { color: 0xff8c00, hex: '#ff8c00'},
 };
 export default class dialogueScene extends Phaser.Scene{
     constructor()

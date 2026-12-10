@@ -42,6 +42,8 @@ export default class Load extends Phaser.Scene{
         this.load.image('Toni', 'Prof/Toni.png');
         this.load.image('Pablo', 'Prof/Pablo.png');
         this.load.image('Ruben', 'Prof/Ruben.png');
+        this.load.image('MarcoPedro', 'Prof/MarcoPedro.png'); 
+        this.load.image('PedroAntonio', 'Prof/PedroAntonio.png'); 
           //shop
          this.load.image("designPanel",'Shop/desingpanel.png' );
            this.load.image("managementPanel",'Shop/gestpanel.png' );
