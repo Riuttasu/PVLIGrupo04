@@ -30,6 +30,7 @@ export default class StoreScene extends pausableScene {
     }
     init() {
         this.playerData = this.registry.get('playerData');
+        console.log(this.playerData)
     }
     create(){
         this.sound.play('shopMusic', { loop: true });
@@ -85,23 +86,20 @@ export default class StoreScene extends pausableScene {
         this.salir.on('pointerdown', ()=> {
             this.sound.stopAll();
             this.registry.set('playerData', this.playerData)
-           this.scene.start('MenuScene');});
+           this.scene.start('RPGScene');});
 
         //Chetos(Qué rico)
         this.input.keyboard.on('keydown-ONE', () => {
             this.programmingPoints += 10;
             this.programmingText.setText(`programación: ${this.programmingPoints}`);
-            console.log(this.programmingPoints);
         });
         this.input.keyboard.on('keydown-TWO', () => {
             this.designPoints += 10;
             this.designText.setText(`diseño: ${this.designPoints}`);
-            console.log(this.designPoints); 
         })
         this.input.keyboard.on('keydown-THREE', () => {
             this.managementPoints += 10;
             this.managementText.setText(`gestión: ${this.managementPoints}`);
-            console.log(this.managementPoints);
         })
 
     }
@@ -165,6 +163,7 @@ export default class StoreScene extends pausableScene {
 
     
         this.managementPoints -= cost; 
+        this.playerData.managementPoints = this.managementPoints
     // aumentamos el aura
         this.maxEnergy += 45; 
         this.currentEnergy += 45; 
@@ -386,7 +385,6 @@ export default class StoreScene extends pausableScene {
             this.descriptionMarco.destroy();
         });
         //descripcion 
-        console.log(skill.cost)
         this.descriptionText = this.add.text(550, 300, 
             `Tipo: ${skill.type}\nObjetivo: ${skill.targetType}\n\n${skill.descriptionshort}\n\n${skill.descriptionlarge}\n\nCoste: ${skill.cost[this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)] + 1 || 0] || "max"}\n`
             , {
@@ -449,6 +447,7 @@ export default class StoreScene extends pausableScene {
             if(point>= cost)
             {
                 this.designPoints -= cost; 
+                this.playerData.designPoints = this.designPoints
                 // Aqui tendriamos que cambiarlo del archivo
                 this.designText.setText(`Diseño: ${this.designPoints}`);
                 this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)]++;
@@ -465,6 +464,7 @@ export default class StoreScene extends pausableScene {
             if(point>= skill.cost[cost])
             {
                 this.programmingPoints -= skill.cost[cost]; 
+                this.playerData.programmingPoints = this.programmingPoints
                 // Aqui tendriamos que cambiarlo del archivo
                 this.programmingText.setText(`Programación: ${this.programmingPoints}`);
                 this.playerData.playerSkillsID.push(skill.id - 1);
@@ -473,7 +473,6 @@ export default class StoreScene extends pausableScene {
             }
             else{return}
         }
-        console.log(this.playerData)
         //Reproducimos sonido de compra
         this.sound.play('getskill', {
             volume: 0.5});

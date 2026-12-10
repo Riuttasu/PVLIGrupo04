@@ -587,12 +587,14 @@ export default class RPGScene extends pausableScene {
         this.input.keyboard.on('keydown-Z', () => this.handleConfirm());
         this.input.keyboard.on('keydown-ENTER', () => this.handleConfirm());
         this.input.keyboard.on('keydown-X', () => this.cancelTargetSelection());
+        //cheats
+        this.input.keyboard.on('keydown-T', ()=>{if(this.playerData.isTutorialRPG){this.tutorialStep = 11; this.runTutorialStep()}})
         this.input.keyboard.on('keydown-Q', ()=>{this.scene.start('defeatScene')});
         this.input.keyboard.on('keydown-E', ()=>{
-                this.registry.set('playerData', this.playerData);
                 this.playerData.level++;
+                this.registry.set('playerData', this.playerData);
                 this.sound.stopAll();
-                this.scene.start('dialogueScene', {dialogueIndex: 1});})
+                this.scene.start('dialogueScene', {dialogueIndex: this.playerData.level - 1});})
     }
     /** Si pulsa ESC y está seleccionando el enemigo al que atacar, deja de hacerlo */
     cancelTargetSelection() {
@@ -902,7 +904,7 @@ export default class RPGScene extends pausableScene {
                 this.playerData.level++;
                 this.registry.set('playerData', this.playerData);
                 this.sound.stopAll();
-                this.scene.start('dialogueScene', {dialogueIndex: 1});
+                this.scene.start('dialogueScene', {dialogueIndex: this.playerData.level - 1});
             });
         }
         else if (this.currentEnergy <= 0 && !this.isGameOver) {
@@ -1049,7 +1051,7 @@ export default class RPGScene extends pausableScene {
                 this.playerData.level = 1;
                 this.sound.stopAll();
                 this.registry.set('playerData', this.playerData);
-                this.scene.restart({ levelKey: 'level1' });
+                this.scene.start('MenuChooseMiniGame');
                 break;
         }
     }

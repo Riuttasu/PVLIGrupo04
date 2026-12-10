@@ -39,7 +39,7 @@
     "typedamage": "Split Attack",
     "damage": [10,10,10,20],
     "secondDamage": [4,6,8,10],
-    "cost": [10,15,20,30],
+    "cost": [20,15,20,30],
     "targetType": "single",
     "descriptionshort": "Inflige daño a los tres enemigos. El enemigo seleccionado recibe daño aumentado, mientras que los demás reciben una fracción reducida del daño original.",
     "descriptionlarge": "Cubre tu juego de manchas amarillas para que el jugador no se pierda ni se frustre."
@@ -83,7 +83,7 @@
     "type": "Programming",
     "typedamage": "Double Attack",
     "damage": [4,6,8,10],
-    "cost": [10,15,20,30],
+    "cost": [30,15,20,30],
     "targetType": "single",
     "descriptionshort": "Inflige daño de programación al objetivo seleccionado y te concede un turno adicional para volver a atacar.",
     "descriptionlarge": "¡Escribes una función recursiva que hace que tu código sea más eficiente y elegante! Jaime estaría orgulloso"
@@ -95,7 +95,7 @@
     "type": "Design",
     "typedamage": "Effective",
     "damage": [12,15,20,25],
-    "cost": [10,15,20,30],
+    "cost": [15,15,20,30],
     "targetType": "single",
     "descriptionshort": "Inflige daño de diseño supereficaz a un enemigo activo.",
     "descriptionlarge": "Obliga a Camilo a dibujar el arte de tu juego. Sus impresionantes ilustraciones mejoran la calidad de la experiencia de juego."
@@ -106,7 +106,7 @@
     "type": "Programming",
     "typedamage": "Effective",
     "damage": [12,15,20,25],
-    "cost": [10,15,20,30],
+    "cost": [15,15,20,30],
     "targetType": "single",
     "descriptionshort": "Inflige daño de programación supereficaz a un enemigo activo",
     "descriptionlarge": "Cansado de no avanzar, llamas a Celia, que ya programó todo tu juego hace dos semanas y te da pistas sobre cómo continuar."
@@ -117,7 +117,7 @@
     "type": "Management",
     "typedamage": "Effective",
     "damage": [12,15,20,25],
-    "cost": [10,15,20,30],
+    "cost": [15,15,20,30],
     "targetType": "single",
     "descriptionshort": "Inflige daño de gestión supereficaz a un enemigo activo.",
     "descriptionlarge": "Agobiado por la falta de ayuda, Arturo llega con sus goblins para organizar tu proyecto. ¡Nunca habías visto un Product Backlog tan ordenado!"

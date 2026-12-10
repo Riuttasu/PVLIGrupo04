@@ -35,8 +35,15 @@ export default class MenuChooseMiniGame extends pausableScene{
                 case "ManagementGame": this.playerData.managementPoints+=10; break;
             }
         }
+        if(this.lastMinigame != undefined)this.playerData.trainings--;
+        else this.playerData.trainings += 4;
     }
     create() {
+        console.log(this.playerData)
+        //Musica
+        this.sound.stopAll();
+        this.sound.play('minigameSelectionMusic', { loop: true });
+
         let background = this.add.image(0, 0, 'chooseMinigameBackground');
         background.setOrigin(0, 0);
         background.setDisplaySize(this.scale.width,this.scale.height);
@@ -63,7 +70,7 @@ export default class MenuChooseMiniGame extends pausableScene{
         bubbleGfx.lineStyle(4, 0x2c3e50, 1);
         bubbleGfx.strokeRoundedRect(400, 35, 300, 175, 45);
         //Texto inicial del bocadillo, se puede cambiar con la función pushChat(msg)
-        this.speechText = this.add.text(550, 122, `¡Elige un Minijuego ${this.currentProf.name}!`, {
+        this.speechText = this.add.text(550, 122, `¡Elige un Minijuego ${this.currentProf.name}!\n Te quedan ${this.playerData.trainings} intentos`, {
             font: 'bold 30px Arial',
             color: '#2c3e50',
             align: 'center',
@@ -72,7 +79,7 @@ export default class MenuChooseMiniGame extends pausableScene{
 
         //metodos
         this.ButtonMinigame();
-        this. Stadistics();
+        this.Stadistics();
         this.TeacherPhoto();
         
     }
@@ -111,10 +118,24 @@ export default class MenuChooseMiniGame extends pausableScene{
             color: '#000000'
         }).setOrigin(0.5);
 
+        //boton para ir al minijuego de diseño
+        let BotonSalir = this.add.rectangle(1000,100,150,50,0xffffff).setStrokeStyle(4, 0x000000);
+        BotonSalir.setInteractive();
+
+        let textSalir = 
+        this.add.text(1000, 100, `Continuar`, {
+            font: 'bold 18px Arial',        
+            color: '#000000'
+        }).setOrigin(0.5);
+
         //que los botones sean interactivos y cambien de escena al hacer click
-        BotonManagement.on('pointerdown', ()=>{this.scene.start('ManagementGame')}) // usamos flechi inportante ehhhh
-        Botonprogramming.on('pointerdown', ()=>{this.scene.start('programmingMinigame')}) // usamos flechi inportante ehhhh
-        BotonDesign.on('pointerdown', ()=>{this.scene.start('DesignGame')}) // usamos flechi inportante ehhhh
+        if(this.playerData.trainings >= 0)
+            {
+                BotonManagement.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('ManagementGame')}) // usamos flechi inportante ehhhh
+                Botonprogramming.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('programmingMinigame')}) // usamos flechi inportante ehhhh
+                BotonDesign.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('DesignGame')}) // usamos flechi inportante ehhhh
+            }
+        BotonSalir.on('pointerdown', ()=>{this.sound.stopAll();this.registry.set('playerData', this.playerData);this.scene.start('StoreScene')})
         
         //que al pasar el mouse por encima del boton que salga la descripcion del minijuego
         BotonManagement.on('pointerover', ()=>{this.DescriptionManagement()})
@@ -141,17 +162,17 @@ export default class MenuChooseMiniGame extends pausableScene{
         // this.BarraManagement = this.add.rectangle(290, 575, 40, this.managementPoints, 0x87ecb1).setOrigin(0, 1);
         // this.BarraProgrammings = this.add.rectangle(350, 575, 40, this.programmingPoints, 0xf7f0aa).setOrigin(0, 1);
         this.profStadisticsContainer = this.add.container(300, 50);
-        this.managementText = this.add.text(0, 0, `gestión: ${this.managementPoints}`, {
+        this.managementText = this.add.text(0, 0, `Gestión: ${this.managementPoints}`, {
             font: 'bold 18px Arial',        
             color: TYPE_STYLES['Management'].hex
         }).setOrigin(0.5);
 
-        this.programmingText = this.add.text(0, 75, `programación: ${this.programmingPoints}`, {
+        this.programmingText = this.add.text(0, 75, `Programación: ${this.programmingPoints}`, {
             font: 'bold 18px Arial',        
             color: TYPE_STYLES['Programming'].hex
         }).setOrigin(0.5);
 
-        this.designText = this.add.text(0, 150, `diseño: ${this.designPoints}`, {
+        this.designText = this.add.text(0, 150, `Diseño: ${this.designPoints}`, {
             font: 'bold 18px Arial',        
             color: TYPE_STYLES['Design'].hex
         }).setOrigin(0.5);
