@@ -62,7 +62,7 @@ export default class ManagementGame extends pausableScene {
         let mitad = primera.displayWidth / 2;
 
         let izquierda = primera.x - mitad + 20;
-        let derecha = ultima.x + mitad + 20;
+        let derecha = ultima.x + mitad + 20; // el mas 20 mentira historica
 
         this.WallLeft = this.add.rectangle( izquierda - 5, 310, 10, 620, 0xaaaaaa ); // Se puede hacer esto es decir creas un rectangulo y le das fisica es la misma logica de los botones
         this.physics.add.existing(this.WallLeft, true);
