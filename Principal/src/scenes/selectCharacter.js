@@ -98,8 +98,9 @@ export default class selectCharacter extends Phaser.Scene{
         let currentTime = 0;
         if (this.currentMusic && this.currentMusic.isPlaying) {
             currentTime = this.currentMusic.seek;
-            this.currentMusic.stop();
         }
+        
+        this.sound.stopAll();
         this.currentMusic = this.sound.add(key, { loop: true });
         this.currentMusic.play({ seek: currentTime });
     }

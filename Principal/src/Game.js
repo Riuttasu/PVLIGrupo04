@@ -35,7 +35,7 @@ let config = {
         default: 'arcade', // elegir motor
         arcade: { // propiedades del motor
             gravity: { y: 300 },
-            debug: true // true para ver info
+            debug: false // true para ver info
         }
     },
 };
