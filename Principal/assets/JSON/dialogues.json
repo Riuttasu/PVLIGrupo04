@@ -2,11 +2,11 @@
     [
         [
             {
-                "character": "MarcoPedro",
+                "character": "Narrador",
                 "text": "¡Hola, Toni!"
             },
             {
-                "character": "PedroAntonio",
+                "character": "Toni",
                 "text": "¿Quién eres? ¿Por qué estoy en la FDI? ¿Dónde está Juan?"
             },
             {
@@ -108,183 +108,7 @@
         ]
     ],
     [
-        [
-            {
-                "character": "Pablo",
-                "text": "TONIIIIIIII, ayudame  por la virgen del cristo del pilar"
-            },
-            {
-                "character": "Toni",
-                "text": "¿Pablo? ¿Qué sucede? Estoy esperando al Narrador, pero si es muy urgente no me importa ayudarte"
-            },
-            {
-                "character": "Pablo",
-                "text": "Es que hay unos estudiantes que estan haciendo su juego sobre la fdi y yo soy uno de los personajes principales"
-            },
-            {
-                "character": "Toni",
-                "text": "WOW, eso es genial"
-            },
-            {
-                "character": "Pablo",
-                "text": "Sii, son los mejores, su juego es increible y además han metido a Ismael"
-            },
-            {
-                "character": "Toni",
-                "text": "¿Entonces cual es el problema?"
-            },
-            {
-                "character": "Pablo",
-                "text": "Que han hecho a Ismael furro y a mi no ¿Te lo puedes creer?"
-            },
-            {
-                "character": "Toni",
-                "text": "Pues diles que te hagan furro"
-            },
-            {
-                "character": "Pablo",
-                "text": "Que buena idea Toni"
-            },
-            {
-                "character": "Narrador",
-                "text": "Ya he llegado, perdon llegue tarde porque sorte los cuerpos inertes de los estudiantes de segundo de tpv"
-            },
-            {
-                "character": "Toni",
-                "text": "Vale, que me tienes que decir el neko este"
-            },
-            {
-                "character": "Narrador",
-                "text": "Ya tienes todos los conocimeintos suficientes para sobrevivir a los que viene Toni"
-            },
-            {
-                "character": "Narrador",
-                "text": " Pero recuerda el peor minijuego es el de gestión, como en la vida real ¿A quien le gusta hablar con la gente?"
-            },
-            {
-                "character": "Toni",
-                "text": "¿Enserio? No me había dado cuenta"
-            },
-            {
-                "character": "Pablo",
-                "text": "¡¡¡Muerte y destrucción!!! ¡JAJAJAJAJA!"
-            }
-        ],
-        [
-            {
-                "character": "Pablo",
-                "text": "¡¡¡Muerte y destrucción para todo el mundo!!!"
-            },
-            {
-                "character": "Ruben",
-                "text": "Oye Pablo ¿Has visto a algun alumno de tpv tirado más por el suelo? Es que los estoy reuniendo"
-            },
-            {
-                "character": "Pablo",
-                "text": "Probablemente esten haciendo pvli o pidiendole a Celia que les explique como hacer tpv"
-            },
-            {
-                "character": "Ruben",
-                "text": "Si ves a Celia dile que se reuna conmigo, que me tiene que decir como va a ser el examen de tpv y darme la demo"
-            },
-            {
-                "character": "Pablo",
-                "text": "uff No eres el unico que la busca, Miky la estaba buscando antes para probar nuevos ejercicios del juez"
-            },
-            {
-                "character": "Narrador",
-                "text": "¿Aqui esta Celia"
-            },
-            {
-                "character": "Narrador",
-                "text": "Es que me tiene que dar el guión de mis dialogos"
-            },
-            {
-                "character": "Pablo",
-                "text": "No la verdad, pero seguro que esta creando un nuevo lenguaje de programacion o algo asi"
-            },
-            {
-                "character": "Narrador",
-                "text": "Ire a buscarla entonces"
-            },
-            {
-                "character": "Pablo",
-                "text": "Oh, no..."
-            },
-            {
-                "character": "Narrador",
-                "text": "En ese caso, algunas de tus habilidades podrán ser heredadas por tu sucesor o incluso por ti mismo. Sin embargo, el resto de los conocimientos adquiridos se perderán."
-            },
-            {
-                "character": "Pablo",
-                "text": "Oh, no... Esta repitiendo dialogo porque nos hemos quedado sin guión"
-            },
-            {
-                "character": "Pablo",
-                "text": "Oh, six seven."
-            }
-        ],
-        [
-            {
-                "character": "Ruben",
-                "text": "Marco Antonio o Pedro Pablo estan ganando demasiado aura, a este paso no podre vencerlos"
-            },
-            {
-                "character": "Narrador",
-                "text": "Tranquilo pequeño mio, ellos puedes que te ganen en inteligencia, agilidad, fuerza y en otras habilidades básicas pero tu tienes algo que ellos no"
-            },
-            {
-                "character": "Ruben",
-                "text": "¿El que?"
-            },
-            {
-                "character": "Narrador",
-                "text": "Mira en tu interior y lo encontraras"
-            },
-            {
-                "character": "Ruben",
-                "text": "Tienes razon, tengo la capacidad de automatizar cualquier programa que quiera"
-            },
-            {
-                "character": "Narrador",
-                "text": "no me referia a eso exactamente... me referia a...."
-            },
-            {
-                "character": "Ruben",
-                "text": "Puedo automatizar la obtención de aura, puedo automatizat la subida de nivel INCLUSO el combate"
-            },
-            {
-                "character": "Narrador",
-                "text": "Me referia al corazón"
-            },
-            {
-                "character": "Ruben",
-                "text": "¿Mi corazón?"
-            },
-            {
-                "character": "Narrador",
-                "text": "Si veras..."
-            },
-            {
-                "character": "Ruben",
-                "text": "Puedo automatizar mi corazón, que buena idea"
-            },
-            {
-                "character": "Narrador",
-                "text": "Oh..."
-            },
-            {
-                "character": "Pablo",
-                "text": "Oh, no..."
-            }
-        ]
-    ],
-
-
-
-
-   
-  [
+        
         [
             {
                 "character": "Toni",
@@ -292,7 +116,7 @@
             },
             {
                 "character": "Toni",
-                "text": "Pero no tanto como ver a mis alumnos usando la Claudia y negándomelo con esos ojos de cordero degollado."
+                "text": "Pero no tanto como ver a mis alumnos usando a  la Claudia y negándomelo con esos ojos de cordero degollado."
             },
             {
                 "character": "Toni",
@@ -480,8 +304,199 @@
             }
         ]
     ],
-
-
+    [
+        [
+            {
+                "character": "Pablo",
+                "text": "¡TONIIIIIIII, ayúdame, por la Virgen del Cristo del Pilar!"
+            },
+            {
+                "character": "Toni",
+                "text": "¿Pablo? ¿Qué sucede? Estoy esperando al Narrador, pero si es muy urgente, no me importa ayudarte."
+            },
+            {
+                "character": "Pablo",
+                "text": "Es que hay unos estudiantes que están haciendo su juego sobre la FDI y yo soy uno de los personajes principales."
+            },
+            {
+                "character": "Toni",
+                "text": "¡WOW, eso es genial!"
+            },
+            {
+                "character": "Pablo",
+                "text": "¡Siii, son los mejores! Su juego es increíble y, además, han metido a Ismael."
+            },
+            {
+                "character": "Toni",
+                "text": "¿Entonces cuál es el problema?"
+            },
+            {
+                "character": "Pablo",
+                "text": "Que han hecho a Ismael furro y a mí no. ¿Te lo puedes creer?"
+            },
+            {
+                "character": "Toni",
+                "text": "Pues diles que te hagan furro."
+            },
+            {
+                "character": "Pablo",
+                "text": "¡Qué buena idea, Toni!"
+            },
+            {
+                "character": "MarcoPedro",
+                "text": "Jajajaja, ni con furros podréis vencer a nuestro juego para la Jam."
+            },
+            {
+                "character": "PedroAntonio",
+                "text": "Ni siquiera teniendo a Ismael y sus brazos de vuestro lado, ¡muajajajaja!"
+            },
+            {
+                "character": "Pablo",
+                "text": "Dios mío, ¡cuánta aura desprenden!"
+            },
+            {
+                "character": "Toni",
+                "text": "No podréis vencerme. Vuestro juego no tiene alma, no tiene bugs ni errores que te impidan pasarte los niveles."
+            },
+            {
+                "character": "Toni",
+                "text": "Esas cosas son las que dan alma a un videojuego."
+            },
+            {
+                "character": "MarcoPedro",
+                "text": "¿Seguro? Al final del día veremos quién tiene el mejor videojuego. ¡Jajajajajaj!"
+            },
+            {
+                "character": "PedroAntonio",
+                "text": "¡Vamos a por ti, Toniii! Jajajaja."
+            }
+        ],
+        [
+            {
+                "character": "Pablo",
+                "text": "¡¡¡Muerte y destrucción para todo el mundo!!!"
+            },
+            {
+                "character": "Ruben",
+                "text": "Oye, Pablo, ¿has visto a algún alumno de TPV tirado por el suelo? Es que los estoy reuniendo."
+            },
+            {
+                "character": "Pablo",
+                "text": "Probablemente estén haciendo PVLI o pidiéndole a Celia que les explique cómo hacer TPV."
+            },
+            {
+                "character": "Ruben",
+                "text": "Si ves a Celia, dile que se reúna conmigo, que me tiene que decir cómo va a ser el examen de TPV y darme la demo."
+            },
+            {
+                "character": "MarcoPedro",
+                "text": "Ni siquiera con la ayuda de Celia podréis superarnos."
+            },
+            {
+                "character": "PedroAntonio",
+                "text": "Ni aunque la tengáis de aliada es suficiente para vencernos."
+            },
+            {
+                "character": "Ruben",
+                "text": "Oh, no, los gemelos del terror."
+            },
+            {
+                "character": "Pablo",
+                "text": "Puede que tengáis mucha aura, pero yo no me quedo atrás y cada vez tengo más."
+            },
+            {
+                "character": "MarcoPedro",
+                "text": "Sigue soñando, pero al final del día tu aura no tiene nada que hacer contra nuestra aura combinada."
+            },
+            {
+                "character": "Pablo",
+                "text": "Ya veremos. Traeré muerte y destrucción a vuestros despachos."
+            },
+            {
+                "character": "Pablo",
+                "text": "six seven."
+            }
+        ],
+        [
+            {
+                "character": "Ruben",
+                "text": "Marco Pablo y Pedro Antonio están ganando demasiada aura. A este paso no podré vencerlos."
+            },
+            {
+                "character": "Narrador",
+                "text": "Tranquilo, pequeño mío. Ellos puede que te ganen en inteligencia, agilidad, fuerza y otras habilidades básicas, pero tú tienes algo que ellos no."
+            },
+            {
+                "character": "Ruben",
+                "text": "¿El qué?"
+            },
+            {
+                "character": "Narrador",
+                "text": "Mira en tu interior y lo encontrarás."
+            },
+            {
+                "character": "Ruben",
+                "text": "Tienes razón, tengo la capacidad de automatizar cualquier programa que quiera."
+            },
+            {
+                "character": "Narrador",
+                "text": "No me refería a eso exactamente... Me refería a..."
+            },
+            {
+                "character": "Ruben",
+                "text": "¡Puedo automatizar la obtención de aura, puedo automatizar la subida de nivel e incluso el combate!"
+            },
+            {
+                "character": "Narrador",
+                "text": "Me refería al corazón."
+            },
+            {
+                "character": "Ruben",
+                "text": "¿Mi corazón?"
+            },
+            {
+                "character": "Narrador",
+                "text": "Sí, verás..."
+            },
+            {
+                "character": "Ruben",
+                "text": "¡Puedo automatizar mi corazón, qué buena idea!"
+            },
+            {
+                "character": "Narrador",
+                "text": "Oh..."
+            },
+            {
+                "character": "Pablo",
+                "text": "Oh, no..."
+            },
+            {
+                "character": "MarcoPedro",
+                "text": "Ni siquiera automatizando tu corazón podrás vencernos."
+            },
+            {
+                "character": "PedroAntonio",
+                "text": "Toda esta facultad, incluso la Juan Carlos, sabe quién farmea más aura."
+            },
+            {
+                "character": "Ruben",
+                "text": "Lo dudo. Eso es porque no han visto la eficiencia de mis scripts o mi uso del polimorfismo."
+            },
+            {
+                "character": "PedroAntonio",
+                "text": "Pobrecito, cree que con sus flechas y globos podrá vencernos."
+            },
+            {
+                "character": "MarcoPedro",
+                "text": "Jajajajaj."
+            },
+            {
+                "character": "Ruben",
+                "text": "Seguid riendo, que yo pondré el último punto y coma."
+            }
+        ]
+    ],
+    
     [
         [
             {
