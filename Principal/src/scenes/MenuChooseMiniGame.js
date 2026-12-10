@@ -129,7 +129,7 @@ export default class MenuChooseMiniGame extends pausableScene{
         }).setOrigin(0.5);
 
         //que los botones sean interactivos y cambien de escena al hacer click
-        if(this.playerData.trainings >= 0)
+        if(this.playerData.trainings > 0)
             {
                 BotonManagement.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('ManagementGame')}) // usamos flechi inportante ehhhh
                 Botonprogramming.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('programmingMinigame')}) // usamos flechi inportante ehhhh
