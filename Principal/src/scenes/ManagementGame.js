@@ -5,6 +5,7 @@ import Player from '../gameObjects/ManagementGame/Player.js';
 import Ball from '../gameObjects/ManagementGame/Ball.js';
 import InfoBar from '../gameObjects/ManagementGame/InfoBar.js';
 import pausableScene from './pausableScene.js';
+import Minigametimer from '../gameObjects/UI/MinigameTimer.js';
 export default class ManagementGame extends pausableScene {
 
     // Scena del mimjuego de gestión en esta se controla la lógica del juego. En este juego se carcteriaza porque el jugador debe de lanzar
@@ -214,6 +215,7 @@ export default class ManagementGame extends pausableScene {
 
 
         this.info = new InfoBar(this);
+        
 
         this.color = 0;
         this.info.UpdateColor(this.color);
@@ -241,9 +243,8 @@ export default class ManagementGame extends pausableScene {
         this.LeerArchivo();
 
 
-
-
-
+        this.bar = new Minigametimer(this, 20, 20, this.limit);
+        this.bar.updateBar(0);
 
 
 
@@ -403,8 +404,11 @@ export default class ManagementGame extends pausableScene {
             return;
         }
 
+       
         this.limit -= delta / 1000;
+        console.log("Maximo:", this.bar.maxTime);
 
+        this.bar.updateBar(this.bar.maxTime - this.limit);
         if (this.limit <= 0) {
             this.Terminar(false);
             return;
