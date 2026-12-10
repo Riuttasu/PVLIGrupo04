@@ -110,6 +110,183 @@
     [
         [
             {
+                "character": "Pablo",
+                "text": "TONIIIIIIII, ayudame  por la virgen del cristo del pilar"
+            },
+            {
+                "character": "Toni",
+                "text": "¿Pablo? ¿Qué sucede? Estoy esperando al Narrador, pero si es muy urgente no me importa ayudarte"
+            },
+            {
+                "character": "Pablo",
+                "text": "Es que hay unos estudiantes que estan haciendo su juego sobre la fdi y yo soy uno de los personajes principales"
+            },
+            {
+                "character": "Toni",
+                "text": "WOW, eso es genial"
+            },
+            {
+                "character": "Pablo",
+                "text": "Sii, son los mejores, su juego es increible y además han metido a Ismael"
+            },
+            {
+                "character": "Toni",
+                "text": "¿Entonces cual es el problema?"
+            },
+            {
+                "character": "Pablo",
+                "text": "Que han hecho a Ismael furro y a mi no ¿Te lo puedes creer?"
+            },
+            {
+                "character": "Toni",
+                "text": "Pues diles que te hagan furro"
+            },
+            {
+                "character": "Pablo",
+                "text": "Que buena idea Toni"
+            },
+            {
+                "character": "Narrador",
+                "text": "Ya he llegado, perdon llegue tarde porque sorte los cuerpos inertes de los estudiantes de segundo de tpv"
+            },
+            {
+                "character": "Toni",
+                "text": "Vale, que me tienes que decir el neko este"
+            },
+            {
+                "character": "Narrador",
+                "text": "Ya tienes todos los conocimeintos suficientes para sobrevivir a los que viene Toni"
+            },
+            {
+                "character": "Narrador",
+                "text": " Pero recuerda el peor minijuego es el de gestión, como en la vida real ¿A quien le gusta hablar con la gente?"
+            },
+            {
+                "character": "Toni",
+                "text": "¿Enserio? No me había dado cuenta"
+            },
+            {
+                "character": "Pablo",
+                "text": "¡¡¡Muerte y destrucción!!! ¡JAJAJAJAJA!"
+            }
+        ],
+        [
+            {
+                "character": "Pablo",
+                "text": "¡¡¡Muerte y destrucción para todo el mundo!!!"
+            },
+            {
+                "character": "Ruben",
+                "text": "Oye Pablo ¿Has visto a algun alumno de tpv tirado más por el suelo? Es que los estoy reuniendo"
+            },
+            {
+                "character": "Pablo",
+                "text": "Probablemente esten haciendo pvli o pidiendole a Celia que les explique como hacer tpv"
+            },
+            {
+                "character": "Ruben",
+                "text": "Si ves a Celia dile que se reuna conmigo, que me tiene que decir como va a ser el examen de tpv y darme la demo"
+            },
+            {
+                "character": "Pablo",
+                "text": "uff No eres el unico que la busca, Miky la estaba buscando antes para probar nuevos ejercicios del juez"
+            },
+            {
+                "character": "Narrador",
+                "text": "¿Aqui esta Celia"
+            },
+            {
+                "character": "Narrador",
+                "text": "Es que me tiene que dar el guión de mis dialogos"
+            },
+            {
+                "character": "Pablo",
+                "text": "No la verdad, pero seguro que esta creando un nuevo lenguaje de programacion o algo asi"
+            },
+            {
+                "character": "Narrador",
+                "text": "Ire a buscarla entonces"
+            },
+            {
+                "character": "Pablo",
+                "text": "Oh, no..."
+            },
+            {
+                "character": "Narrador",
+                "text": "En ese caso, algunas de tus habilidades podrán ser heredadas por tu sucesor o incluso por ti mismo. Sin embargo, el resto de los conocimientos adquiridos se perderán."
+            },
+            {
+                "character": "Pablo",
+                "text": "Oh, no... Esta repitiendo dialogo porque nos hemos quedado sin guión"
+            },
+            {
+                "character": "Pablo",
+                "text": "Oh, six seven."
+            }
+        ],
+        [
+            {
+                "character": "Ruben",
+                "text": "Marco Antonio o Pedro Pablo estan ganando demasiado aura, a este paso no podre vencerlos"
+            },
+            {
+                "character": "Narrador",
+                "text": "Tranquilo pequeño mio, ellos puedes que te ganen en inteligencia, agilidad, fuerza y en otras habilidades básicas pero tu tienes algo que ellos no"
+            },
+            {
+                "character": "Ruben",
+                "text": "¿El que?"
+            },
+            {
+                "character": "Narrador",
+                "text": "Mira en tu interior y lo encontraras"
+            },
+            {
+                "character": "Ruben",
+                "text": "Tienes razon, tengo la capacidad de automatizar cualquier programa que quiera"
+            },
+            {
+                "character": "Narrador",
+                "text": "no me referia a eso exactamente... me referia a...."
+            },
+            {
+                "character": "Ruben",
+                "text": "Puedo automatizar la obtención de aura, puedo automatizat la subida de nivel INCLUSO el combate"
+            },
+            {
+                "character": "Narrador",
+                "text": "Me referia al corazón"
+            },
+            {
+                "character": "Ruben",
+                "text": "¿Mi corazón?"
+            },
+            {
+                "character": "Narrador",
+                "text": "Si veras..."
+            },
+            {
+                "character": "Ruben",
+                "text": "Puedo automatizar mi corazón, que buena idea"
+            },
+            {
+                "character": "Narrador",
+                "text": "Oh..."
+            },
+            {
+                "character": "Pablo",
+                "text": "Oh, no..."
+            }
+        ]
+    ],
+
+
+
+
+   
+  [
+        [
+            {
                 "character": "Toni",
                 "text": "Eso ha sido bastante duro, la verdad."
             },
@@ -303,7 +480,9 @@
             }
         ]
     ],
-    [
+
+
+
         [
             {
                 "character": "Narrador",
@@ -363,4 +542,3 @@
             }
         ]
     ]
-]
