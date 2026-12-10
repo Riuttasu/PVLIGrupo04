@@ -103,19 +103,10 @@ export default class Load extends Phaser.Scene{
         this.load.audio('shopMusic', 'shop.mp3');
         this.load.audio('rpgMusic', 'RPGBattle.mp3');
 
-    
-
-        //Musica
-         this.load.setPath("../Principal/assets/AUD/")
-          this.load.audio("shopsong", 'shop.mp3')
-            this.load.audio("getskill", 'getskill.mp3')
-
         this.load.setPath("../ImagesWeb/IMG_Readme/")
         this.load.image('ProgramingMinigame', 'Programinggame.png');
         this.load.image('DesignMinigame', 'DesingGame.png');
         this.load.image('ManagementMinigame', 'Managementgame.png');
-
-
        
        // Efectos sonidos
         this.load.setPath("../Principal/assets/AUDIO/effect/") // Path
@@ -125,6 +116,7 @@ export default class Load extends Phaser.Scene{
         this.load.audio('toniattack', 'toni5.mp3')
         this.load.audio('jump', 'jump.mp3')
         this.load.audio('clashing','marble.mp3')
+        this.load.audio('getskill', 'LevelUp.mp3')
 
 
         this.load.start(); 

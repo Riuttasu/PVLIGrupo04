@@ -112,6 +112,7 @@ export default class selectCharacter extends Phaser.Scene{
         this.playerData.managementPoints = 0;
         this.playerData.playerSkillsID = [...prof.skills]; //hay que clonarlos para que se modifiquen durante la partida
         this.playerData.skillsLevels = [...prof.skillsLevels];
+        this.playerData.trainings = 0;
         
         this.scene.start('dialogueScene', {dialogueIndex: 0});
     }

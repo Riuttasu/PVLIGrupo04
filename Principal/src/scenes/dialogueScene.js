@@ -82,6 +82,7 @@ export default class dialogueScene extends Phaser.Scene{
         this.input.keyboard.on('keydown-ENTER', () => this.pass());
         this.input.keyboard.on('keydown-ESC', ()=>{this.sound.stopAll(); this.endGame ? this.scene.start('credits') : this.scene.start(this.nextScene, { isWin: false, backgroundScene: undefined})})
         //Musica
+        this.sound.stopAll()
         switch(this.player.characterID) {
             case 0:
                 this.sound.play('dialogueToniMusic', { loop: true });

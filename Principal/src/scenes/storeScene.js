@@ -473,7 +473,6 @@ export default class StoreScene extends pausableScene {
             }
             else{return}
         }
-        console.log(this.playerData)
         //Reproducimos sonido de compra
         this.sound.play('getskill', {
             volume: 0.5});

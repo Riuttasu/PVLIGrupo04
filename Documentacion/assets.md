@@ -37,7 +37,7 @@ Toda la música utilizada se ha creado de forma casera.
 
 ### Efectos de sonido
 
-
+Todos los efectos de sonido utilizados en este proyecto han sido creados de manera casera o se utilizan se ofrencen como recursos de libre uso. Los efectos de sonido
 
 ###  Enlaces a los recursos externos concedidos
 

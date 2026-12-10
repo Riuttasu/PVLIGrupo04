@@ -35,6 +35,8 @@ export default class MenuChooseMiniGame extends pausableScene{
                 case "ManagementGame": this.playerData.managementPoints+=10; break;
             }
         }
+        if(this.lastMinigame != undefined)this.playerData.trainings--;
+        else this.playerData.trainings += 4;
     }
     create() {
         console.log(this.playerData)
@@ -68,7 +70,7 @@ export default class MenuChooseMiniGame extends pausableScene{
         bubbleGfx.lineStyle(4, 0x2c3e50, 1);
         bubbleGfx.strokeRoundedRect(400, 35, 300, 175, 45);
         //Texto inicial del bocadillo, se puede cambiar con la función pushChat(msg)
-        this.speechText = this.add.text(550, 122, `¡Elige un Minijuego ${this.currentProf.name}!`, {
+        this.speechText = this.add.text(550, 122, `¡Elige un Minijuego ${this.currentProf.name}!\n Te quedan ${this.playerData.trainings} intentos`, {
             font: 'bold 30px Arial',
             color: '#2c3e50',
             align: 'center',
@@ -77,7 +79,7 @@ export default class MenuChooseMiniGame extends pausableScene{
 
         //metodos
         this.ButtonMinigame();
-        this. Stadistics();
+        this.Stadistics();
         this.TeacherPhoto();
         
     }
@@ -127,9 +129,12 @@ export default class MenuChooseMiniGame extends pausableScene{
         }).setOrigin(0.5);
 
         //que los botones sean interactivos y cambien de escena al hacer click
-        BotonManagement.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('ManagementGame')}) // usamos flechi inportante ehhhh
-        Botonprogramming.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('programmingMinigame')}) // usamos flechi inportante ehhhh
-        BotonDesign.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('DesignGame')}) // usamos flechi inportante ehhhh
+        if(this.playerData.trainings >= 0)
+            {
+                BotonManagement.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('ManagementGame')}) // usamos flechi inportante ehhhh
+                Botonprogramming.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('programmingMinigame')}) // usamos flechi inportante ehhhh
+                BotonDesign.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('DesignGame')}) // usamos flechi inportante ehhhh
+            }
         BotonSalir.on('pointerdown', ()=>{this.sound.stopAll();this.registry.set('playerData', this.playerData);this.scene.start('StoreScene')})
         
         //que al pasar el mouse por encima del boton que salga la descripcion del minijuego
