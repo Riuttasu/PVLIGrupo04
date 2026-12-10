@@ -19,7 +19,7 @@ export default class PanelMinigameEnd extends Phaser.GameObjects.Container
         this.scene.add.existing(this);
         this.setDepth(100);
         // Musica
-        this.scene.sound.stopAll(); 
+        if(!isWin){this.scene.sound.stopAll(); this.scene.sound.play('minigameDefeatMusic', { loop: false });}
         // rectangulo con el color de fondo
         let bgColor = 0x000000;
         isWin ? bgColor=0x00ff00 : bgColor=0xff0000;
@@ -50,7 +50,7 @@ export default class PanelMinigameEnd extends Phaser.GameObjects.Container
             {
                 if(backgroundscene!=undefined) this.scene.scene.stop(`${backgroundscene}`);
 
-                this.scene.scene.start('MenuScene', { isWin: isWin, backgroundScene: backgroundscene});
+                this.scene.scene.start('MenuChooseMiniGame', { isWin: isWin, backgroundScene: backgroundscene});
             }
         );
         // Añadir todo

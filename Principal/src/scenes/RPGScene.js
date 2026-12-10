@@ -588,6 +588,11 @@ export default class RPGScene extends pausableScene {
         this.input.keyboard.on('keydown-ENTER', () => this.handleConfirm());
         this.input.keyboard.on('keydown-X', () => this.cancelTargetSelection());
         this.input.keyboard.on('keydown-Q', ()=>{this.scene.start('defeatScene')});
+        this.input.keyboard.on('keydown-E', ()=>{
+                this.registry.set('playerData', this.playerData);
+                this.playerData.level++;
+                this.sound.stopAll();
+                this.scene.start('dialogueScene', {dialogueIndex: 1});})
     }
     /** Si pulsa ESC y está seleccionando el enemigo al que atacar, deja de hacerlo */
     cancelTargetSelection() {
@@ -707,9 +712,9 @@ export default class RPGScene extends pausableScene {
             }
         } else 
         {
-            if (this.playerData.isTutorialRPG && this.tutorialRequiredSlot === 'number') {
+            if (this.playerData.isTutorialRPG && this.tutorialRequiredSlot !== null) {
                 if (this.selectedTargetSlot !== this.tutorialRequiredSlot) {
-                    this.speechText.setText('¡Apunta al enemigo indicado con las flechas y pulsa Z!');
+                    this.speechText.setText('Bro, ya te vale, que somos de 2º\n Colabora un poco');
                     return;
                 }
             }
@@ -892,11 +897,11 @@ export default class RPGScene extends pausableScene {
                 stroke: '#2c3e50',
                 strokeThickness: 6
             }).setOrigin(0.5);
-            this.playerData.level++;
             // Tras un ratin, vuelve al menú
             this.time.delayedCall(4000, () => {
+                this.playerData.level++;
+                this.registry.set('playerData', this.playerData);
                 this.sound.stopAll();
-                //this.playerData.characterID++; //Debug para ver a todos los profes en combate
                 this.scene.start('dialogueScene', {dialogueIndex: 1});
             });
         }
@@ -913,6 +918,8 @@ export default class RPGScene extends pausableScene {
             }).setOrigin(0.5);
             //Tras un ratín vuelve al menú
             this.time.delayedCall(3000, () => {
+                this.playerData.level = 1;
+                this.registry.set('playerData', this.playerData);
                 this.sound.stopAll();
                 this.scene.start('defeatScene', { isWin: false, backgroundScene: 'RPGScene' });
             });

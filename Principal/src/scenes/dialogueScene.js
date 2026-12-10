@@ -13,7 +13,10 @@ export default class dialogueScene extends Phaser.Scene{
         this.dialogueIndex = data.dialogueIndex || 0;
     }
     create(){
-        
+        let background = this.add.image(0, 0, 'dialogueBackground');
+        background.setOrigin(0, 0);
+        background.setDisplaySize(this.scale.width,this.scale.height);
+
         this.dialoguesData = this.cache.json.get('dialogues');
         this.player = this.registry.get('playerData');
         this.characters = this.cache.json.get('characterData');
@@ -83,9 +86,9 @@ export default class dialogueScene extends Phaser.Scene{
             case 1:
                 this.sound.play('dialoguePabloMusic', { loop: true });
                 break;
-            //case 2:
-            //    this.sound.play('dialogueRubenMusic', { loop: true });
-            //    break;
+            case 2:
+                this.sound.play('dialogueRubenMusic', { loop: true });
+                break;
             default:
                 this.sound.play('dialogueMusic', { loop: true });
         }

@@ -5,6 +5,7 @@ import Player from '../gameObjects/ManagementGame/Player.js';
 import Ball from '../gameObjects/ManagementGame/Ball.js';
 import InfoBar from '../gameObjects/ManagementGame/InfoBar.js';
 import pausableScene from './pausableScene.js';
+import Minigametimer from '../gameObjects/UI/MinigameTimer.js';
 export default class ManagementGame extends pausableScene{
 
    // Scena del mimjuego de gestión en esta se controla la lógica del juego. En este juego se carcteriaza porque el jugador debe de lanzar
@@ -227,6 +228,8 @@ this.physics.add.collider(ball, this.WallRight);
         this.extrafilas = 3; 
         this.nivel //Nivel en el que estoy
         this.limit = 1800 // Tiempo expresado en segundos // esto se leria de un archivo mejor
+        this.timeBar = new Minigametimer(this,20,this.scale.height-40,this.limit); // Temporizador del minijuego
+        this.timePassed = 0; // Tiempo que ha pasado desde el inicio del minijuego
         this.player =  new Player(this,500,400,'player');
         this.end = false; 
         this.teclado = this.input.keyboard.createCursorKeys();
@@ -421,12 +424,14 @@ Terminar(win)
     }
 
     this.limit -= delta / 1000; // delta en ms -> segundos
+    this.timePassed += delta / 1000; // Se añade el tiempo pasado
 
     if(this.limit <= 0)
     {
         this.Terminar(false);
         return;
     }
+    else this.timeBar.updateBar(this.timePassed);
 
     if(this.info.Score >= this.Goat)
     {
