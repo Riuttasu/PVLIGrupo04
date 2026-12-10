@@ -37,6 +37,11 @@ export default class MenuChooseMiniGame extends pausableScene{
         }
     }
     create() {
+        console.log(this.playerData)
+        //Musica
+        this.sound.stopAll();
+        this.sound.play('minigameSelectionMusic', { loop: true });
+
         let background = this.add.image(0, 0, 'chooseMinigameBackground');
         background.setOrigin(0, 0);
         background.setDisplaySize(this.scale.width,this.scale.height);
@@ -111,10 +116,21 @@ export default class MenuChooseMiniGame extends pausableScene{
             color: '#000000'
         }).setOrigin(0.5);
 
+        //boton para ir al minijuego de diseño
+        let BotonSalir = this.add.rectangle(1000,100,150,50,0xffffff).setStrokeStyle(4, 0x000000);
+        BotonSalir.setInteractive();
+
+        let textSalir = 
+        this.add.text(1000, 100, `Continuar`, {
+            font: 'bold 18px Arial',        
+            color: '#000000'
+        }).setOrigin(0.5);
+
         //que los botones sean interactivos y cambien de escena al hacer click
-        BotonManagement.on('pointerdown', ()=>{this.scene.start('ManagementGame')}) // usamos flechi inportante ehhhh
-        Botonprogramming.on('pointerdown', ()=>{this.scene.start('programmingMinigame')}) // usamos flechi inportante ehhhh
-        BotonDesign.on('pointerdown', ()=>{this.scene.start('DesignGame')}) // usamos flechi inportante ehhhh
+        BotonManagement.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('ManagementGame')}) // usamos flechi inportante ehhhh
+        Botonprogramming.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('programmingMinigame')}) // usamos flechi inportante ehhhh
+        BotonDesign.on('pointerdown', ()=>{this.sound.stopAll();this.scene.start('DesignGame')}) // usamos flechi inportante ehhhh
+        BotonSalir.on('pointerdown', ()=>{this.sound.stopAll();this.registry.set('playerData', this.playerData);this.scene.start('StoreScene')})
         
         //que al pasar el mouse por encima del boton que salga la descripcion del minijuego
         BotonManagement.on('pointerover', ()=>{this.DescriptionManagement()})

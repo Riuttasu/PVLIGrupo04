@@ -11,6 +11,7 @@ export default class dialogueScene extends Phaser.Scene{
     }
     init(data){
         this.dialogueIndex = data.dialogueIndex || 0;
+        this.endGame = false;
     }
     create(){
         let background = this.add.image(0, 0, 'dialogueBackground');
@@ -20,8 +21,10 @@ export default class dialogueScene extends Phaser.Scene{
         this.dialoguesData = this.cache.json.get('dialogues');
         this.player = this.registry.get('playerData');
         this.characters = this.cache.json.get('characterData');
+        this.nextScene = this.player.isTutorialRPG ? 'RPGScene' : 'MenuChooseMiniGame';
         //Variables
         this.dialoguesList = this.dialoguesData[this.dialogueIndex][this.player.characterID];
+        if(this.dialogueIndex === this.dialoguesData.length - 1) this.endGame = true;
         this.panelIndex = -1;
         // Nombre del profesor del jugador (siempre va a la izquierda)
         const playerProf = this.characters[this.player.characterID % this.characters.length];
@@ -77,7 +80,7 @@ export default class dialogueScene extends Phaser.Scene{
         //Inputs
         this.input.keyboard.on('keydown-Z', () => this.pass());
         this.input.keyboard.on('keydown-ENTER', () => this.pass());
-        this.input.keyboard.on('keydown-ESC', ()=>{this.sound.stopAll(); this.scene.start('MenuScene')})
+        this.input.keyboard.on('keydown-ESC', ()=>{this.sound.stopAll(); this.endGame ? this.scene.start('credits') : this.scene.start(this.nextScene, { isWin: false, backgroundScene: undefined})})
         //Musica
         switch(this.player.characterID) {
             case 0:
@@ -98,7 +101,7 @@ export default class dialogueScene extends Phaser.Scene{
     pass(){
         this.panelIndex++;
         //Si se acabaron los dialogos se pasa de escena
-        if(this.panelIndex >= this.dialoguesList.length){this.sound.stopAll(); this.scene.start('MenuScene'); return;}
+        if(this.panelIndex >= this.dialoguesList.length){this.sound.stopAll(); this.endGame ? this.scene.start('credits') : this.scene.start(this.nextScene, { isWin: false, backgroundScene: undefined}); return;}
         //Modificar texto
         const currentPanel = this.dialoguesList[this.panelIndex]
         this.panelText.setText(currentPanel.text)
@@ -172,6 +175,7 @@ export default class dialogueScene extends Phaser.Scene{
         this.tweens.add({
             targets: this.rightSprite,
             x: this.rightTargetX,
+            scale: characterName === 'Narrador' ? 0.6 : 0.2,
             duration: 350,
             ease: 'Back.easeOut'
         });
@@ -183,7 +187,7 @@ export default class dialogueScene extends Phaser.Scene{
     applySpeakerFocus(sprite, isSpeaking) {
         this.tweens.add({
             targets: sprite,
-            scale: isSpeaking ? 0.2 : 0.18,
+            scale: sprite.texture.key === 'Narrador' ? isSpeaking ? 0.6 : 0.54 : isSpeaking ? 0.2 : 0.18,
             alpha: isSpeaking ? 1 : 0.65,
             duration: 220,
             ease: 'Power2'
