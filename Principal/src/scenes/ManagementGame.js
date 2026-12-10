@@ -62,7 +62,7 @@ export default class ManagementGame extends pausableScene {
         let ultima = this.balls[0][this.columnas - 1];
         let mitad = primera.displayWidth / 2;
 
-        let izquierda = primera.x - mitad + 20;
+        let izquierda = primera.x - mitad + 20; // El mas 20 es sacado a ojo
         let derecha = ultima.x + mitad + 20; // el mas 20 mentira historica
 
         this.WallLeft = this.add.rectangle( izquierda - 5, 310, 10, 620, 0xaaaaaa ); // Se puede hacer esto es decir creas un rectangulo y le das fisica es la misma logica de los botones
@@ -86,7 +86,7 @@ export default class ManagementGame extends pausableScene {
         this.ballsDisparadas.push(ball);  // push como los vectores amo los vectoresç
         this.physics.add.collider(ball, this.Wall, () => { this.stopball(ball); });
         ball.body.setBounce(1, 1); //Para darle rebote perfecto y asegurarme que llegue al objetivo
-        this.physics.add.collider(ball, this.WallLeft);
+        this.physics.add.collider(ball, this.WallLeft); // Le añado que choque
         this.physics.add.collider(ball, this.WallRight);
 
         let i = 0;
@@ -336,7 +336,8 @@ export default class ManagementGame extends pausableScene {
             let f = fila - i;
             let c = columna - i;
 
-            if (f >= 0 && c >= 0 && this.balls[f][c] != null && this.balls[f][c].color === color) {
+            if (f >= 0 && c >= 0 && this.balls[f][c] != null && this.balls[f][c].color === color)
+             {
                 izquierda.push({ ball: this.balls[f][c], fila: f, columna: c });
             }
         }
@@ -351,12 +352,14 @@ export default class ManagementGame extends pausableScene {
             }
         }
         if (izquierda.length == 2) {
-            for (let i = 0; i < izquierda.length; i++) {
+            for (let i = 0; i < izquierda.length; i++) 
+            {
                 diagonales.push(izquierda[i]);
             }
         }
         if (derecha.length == 2) {
-            for (let i = 0; i < derecha.length; i++) {
+            for (let i = 0; i < derecha.length; i++) 
+            {
                 diagonales.push(derecha[i]);
             }
         }
@@ -406,7 +409,7 @@ export default class ManagementGame extends pausableScene {
 
        
         this.limit -= delta / 1000;
-        console.log("Maximo:", this.bar.maxTime);
+         this.info.update();
 
         this.bar.updateBar(this.bar.maxTime - this.limit);
         if (this.limit <= 0) {
@@ -419,7 +422,7 @@ export default class ManagementGame extends pausableScene {
             return;
         }
 
-        this.info.update();
+       
 
         let disparoActual = this.player.key.W.isDown;
         if (disparoActual && !this.PreviousShot) {
