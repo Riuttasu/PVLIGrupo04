@@ -435,50 +435,66 @@ export default class StoreScene extends pausableScene {
 
     // esto es llamado cada vez que pulsas el boton de comprar
     buy(skill, rect, text){
-        let point = 0;
-        let cost = 0
+        //La posicion dentro del array de la skill en cuestión
+        const playerSkillPos = this.playerData.playerSkillsID.indexOf(skill.id - 1); 
+        //Si ya tienes la habilidad se mejora
+        if (playerSkillPos >= 0) {
+            const currentLevel = this.playerData.skillsLevels[playerSkillPos];
 
-        // Miramos si ya tienes la habilidad
-        if(this.playerData.playerSkillsID.includes(skill.id - 1))
-        {
-            cost = skill.cost[this.currentProf.skillsLevels[skill.id - 1] + 1];
-            point = this.designPoints
-            if(point>= cost)
-            {
-                this.designPoints -= cost; 
-                this.playerData.designPoints = this.designPoints
-                // Aqui tendriamos que cambiarlo del archivo
-                console.log(this.playerData)
-                this.designText.setText(`Diseño: ${this.designPoints}`);
-                this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)]++;
-                if(this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)] === skill.cost.length - 1){
-                    rect.setFillStyle(HABILITY_STATUSES['MaxedOut'].color);
-                    text.setColor(HABILITY_STATUSES['MaxedOut'].hex);
-                }
-                this.Description(skill, rect, text)
+            // Evita mejorar si ya está al nivel máximo
+            if (currentLevel + 1 >= skill.cost.length) {
+                return;
             }
-            else{return}
-        }
-        else{
-            point = this.programmingPoints;
-            if(point>= skill.cost[cost])
-            {
-                this.programmingPoints -= skill.cost[cost]; 
-                this.playerData.programmingPoints = this.programmingPoints
-                // Aqui tendriamos que cambiarlo del archivo
+
+            const cost = skill.cost[currentLevel + 1];
+
+            if (this.designPoints >= cost) {
+                //Se resta la pasta
+                this.designPoints -= cost;
+                this.playerData.designPoints = this.designPoints;
+                this.designText.setText(`Diseño: ${this.designPoints}`);
+
+                // Subimos el nivel en playerData
+                this.playerData.skillsLevels[playerSkillPos] = currentLevel + 1;
+
+                // Actualizar color
+                if (currentLevel + 1 === skill.cost.length - 1) {
+                    rect.setStrokeStyle(2, HABILITY_STATUSES['MaxedOut'].color);
+                    text.setColor(HABILITY_STATUSES['MaxedOut'].hex);
+                } else {
+                    rect.setStrokeStyle(2, HABILITY_STATUSES['Purchased'].color);
+                    text.setColor(HABILITY_STATUSES['Purchased'].hex);
+                }
+
+                this.sound.play('getskill', { volume: 0.5 });
+                this.Description(skill, rect, text);
+            }
+        } 
+    // Si no tienes la habilidad
+        else {
+            const cost = skill.cost[0];
+
+            if (this.programmingPoints >= cost) {
+                //Restar el coste
+                this.programmingPoints -= cost;
+                this.playerData.programmingPoints = this.programmingPoints;
                 this.programmingText.setText(`Programación: ${this.programmingPoints}`);
+
                 this.playerData.playerSkillsID.push(skill.id - 1);
                 this.playerData.skillsLevels.push(0);
-                this.Description(skill, rect, text)
-            }
-            else{return}
-        }
-        //Reproducimos sonido de compra
-        this.sound.play('getskill', {
-            volume: 0.5});
 
-        // cambiar el color del rectangulo
-        rect.setStrokeStyle(2, HABILITY_STATUSES['Purchased'].color);
-        text.setColor(HABILITY_STATUSES['Purchased'].hex);
+                // Actualizar color (por si hubiera alguna habilidad de 1 solo nivel)
+                if (skill.cost.length === 1) {
+                    rect.setStrokeStyle(2, HABILITY_STATUSES['MaxedOut'].color);
+                    text.setColor(HABILITY_STATUSES['MaxedOut'].hex);
+                } else {
+                    rect.setStrokeStyle(2, HABILITY_STATUSES['Purchased'].color);
+                    text.setColor(HABILITY_STATUSES['Purchased'].hex);
+                }
+
+                this.sound.play('getskill', { volume: 0.5 });
+                this.Description(skill, rect, text);
+            }
+        }
     }
 }
