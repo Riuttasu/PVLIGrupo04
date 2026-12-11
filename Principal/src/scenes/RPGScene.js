@@ -590,9 +590,9 @@ export default class RPGScene extends pausableScene {
         this.input.keyboard.on('keydown-ENTER', () => this.handleConfirm());
         this.input.keyboard.on('keydown-X', () => this.cancelTargetSelection());
         //cheats
-        this.input.keyboard.on('keydown-T', ()=>{if(this.playerData.isTutorialRPG){this.tutorialStep = 11; this.runTutorialStep()}})
-        this.input.keyboard.on('keydown-Q', ()=>{this.scene.start('defeatScene')});
-        this.input.keyboard.on('keydown-E', ()=>{
+        this.input.keyboard.on('keydown-FIVE', ()=>{if(this.playerData.isTutorialRPG){this.tutorialStep = 11; this.runTutorialStep()}})
+        this.input.keyboard.on('keydown-ZERO', ()=>{this.scene.start('defeatScene')});
+        this.input.keyboard.on('keydown-NINE', ()=>{
                 this.playerData.level++;
                 this.registry.set('playerData', this.playerData);
                 this.sound.stopAll();
