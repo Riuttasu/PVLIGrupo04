@@ -88,15 +88,15 @@ export default class StoreScene extends pausableScene {
            this.scene.start('RPGScene');});
 
         //Chetos(Qué rico)
-        this.input.keyboard.on('keydown-ONE', () => {
+        this.input.keyboard.on('keydown-SIX', () => {
             this.programmingPoints += 10;
             this.programmingText.setText(`Programación: ${this.programmingPoints}`);
         });
-        this.input.keyboard.on('keydown-TWO', () => {
+        this.input.keyboard.on('keydown-SEVEN', () => {
             this.designPoints += 10;
             this.designText.setText(`Diseño: ${this.designPoints}`);
         })
-        this.input.keyboard.on('keydown-THREE', () => {
+        this.input.keyboard.on('keydown-EIGHT', () => {
             this.managementPoints += 10;
             this.managementText.setText(`Gestión: ${this.managementPoints}`);
         })
