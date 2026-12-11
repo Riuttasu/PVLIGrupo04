@@ -10,7 +10,7 @@ export default class selectCharacter extends Phaser.Scene{
         background.setDisplaySize(this.scale.width,this.scale.height);
 
         this.selecting = false;
-        const selecteffect = ['effectToni', 'effectPablo','jump']; 
+        const selecteffect = ['effectToni', 'effectPablo','effectRuben']; 
         const musicKeys = ["musicMenuToni", "musicMenuPablo", "musicMenuRuben"];
         if (!this.sound.isPlaying('mainMenuMusic')) {
             this.sound.stopAll();

@@ -117,6 +117,7 @@ export default class Load extends Phaser.Scene{
         this.load.audio('effectPablo', 'pablo3.mp3')
         this.load.audio('effectToni', 'toni3.mp3')
         this.load.audio('toniattack', 'toni5.mp3')
+        this.load.audio('effectRuben', 'ruben3.mp3')
         this.load.audio('jump', 'jump.mp3')
         this.load.audio('clashing','marble.mp3')
         this.load.audio('getskill', 'LevelUp.mp3')
