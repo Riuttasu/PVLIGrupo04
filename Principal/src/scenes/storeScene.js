@@ -214,6 +214,12 @@ export default class StoreScene extends pausableScene {
             color: '#2c3e50'
         }).setOrigin(0.5);
         this.energyText.setText(`Energía: ${this.currentEnergy}/${this.maxEnergy}`);
+
+        // texto que dice cuanto cuesta mejorar la energia
+        this.add.text(bx, by + bh + 15, `20 puntos de gestión --> +45 puntos de energía`, {
+            font: 'bold 11px Arial',        
+            color: TYPE_STYLES['Programming'].hex
+        }).setOrigin(0, 0.5);
     }
 
     //metodo que crea el panel de mejoras
@@ -400,8 +406,23 @@ export default class StoreScene extends pausableScene {
         } else if (skill.targetType == 'all') {
             this.target = 'Todos';
         }
+        const playerSkillPos = this.playerData.playerSkillsID.indexOf(skill.id - 1); 
+
+        //Si ya tienes la habilidad se mejora
+        if (playerSkillPos >= 0) {
+            this.typeCost = 'Diseño';
+        } else {
+            this.typeCost = 'Programación';
+        }
+        //espacio en el texto
+        this.space = " ";
+        if ((skill.cost[this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)] + 1 || 0] || "max") === "max") {
+            this.typeCost = undefined;
+            this.space = undefined;
+        }
+
         this.descriptionText = this.add.text(550, 300, 
-            `Tipo: ${this.type}\nObjetivo: ${this.target}\n\n${skill.descriptionshort}\n\n${skill.descriptionlarge}\n\nCoste: ${skill.cost[this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)] + 1 || 0] || "max"}\n`
+            `Tipo: ${this.type}\nObjetivo: ${this.target}\n\n${skill.descriptionshort}\n\n${skill.descriptionlarge}\n\nCoste: ${skill.cost[this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)] + 1 || 0] + this.space + this.typeCost || "max"}\n`
             , {
             font: 'bold 14px Arial',        
             color: '#ffffff',
