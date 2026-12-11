@@ -1,35 +1,53 @@
-export default class Player extends Phaser.GameObjects.Sprite{
+export default class Player extends Phaser.GameObjects.Container{
 
     constructor(scene,x,y)
-    {
-        super(scene,x,y,'Arrow')
-        scene.add.existing(this);
-        this.setScale(0.5);
+    { 
+             let playerData = scene.registry.get('playerData'); 
+
+        let characters = scene.cache.json.get('characterData'); 
+
+        let currentProf = characters[playerData.characterID]; 
+
+         let chibi = currentProf.sprite + 'C';
        
-      this.angleFlecha = -90;
-       this.angle=-this.angleFlecha;
+
+
+
+
+        
+     
+        super(scene,x,y)
+  
+        this.arrow= scene.add.image(50,100,'Arrow'); 
+        this.profe = scene.add.image(-400,-300,chibi); 
+        this.add([this.arrow, this.profe]); 
+        scene.add.existing(this);
+
+      this.arrow.setScale(0.2);
+     this.profe.setScale(0.05);
+     
+       
+      this.angleFlecha = 0;
+      this.arrow.setAngle(this.angleFlecha); // para girar solo la flecha
       this.key = this.scene.input.keyboard.addKeys('W,A,D');
-        this.setScale(0.2);
+        
       
     }
     move()
+{
+    if (this.key.A.isDown)
     {
-       if (this.key.A.isDown)
-        {
         this.angleFlecha -= 2;
-        }
-    else if (this.key.D.isDown)
-       {
-        this.angleFlecha += 2;
-       }
-
-    if (this.angleFlecha >= -180 && this.angleFlecha <= 0)
-       {
-        this.angle = this.angleFlecha;
-       }
-    
-     
     }
+    else if (this.key.D.isDown)
+    {
+        this.angleFlecha += 2;
+    }
+
+
+    this.angleFlecha = Phaser.Math.Clamp(this.angleFlecha, -180, 0);
+    this.arrow.setAngle(this.angleFlecha);
+}
     init()
     {
 

@@ -14,9 +14,11 @@
 </head>
 
 <body>
+  <!--Titulo del juego arriba de la pagina-->
   <div class="header">
-    <h1><img src="./ImagesWeb/misushi.png" width="200" height="200"></img>CÓMO ENTRENAR A TU PROFESOR BY MINI SUSHIS STUDIO</h1>
-  </div> <!--Titulo del juego arriba de la pagina-->
+    <h1><img src="./ImagesWeb/logowide.png" width="1567" height="217"> </h1> <!--sicseven-->
+  </div> 
+  <!--Botones con las secciones-->
   <div id="sectionbuttons">  
     <button class="sectionbutton" onclick="openSection('Juego')">Juego</button>
     <button class="sectionbutton" onclick="openSection('Controles')">Controles</button>
@@ -27,43 +29,57 @@
   <!--Secciones-->
   <main>
   <!--Juego-->
-  <div id="Juego" class="section" style="display: block;"></div> <!--Display block hace que sea la unica visible al principio-->
+  <div id="Juego" class="section" style="display: block;">
+    <img src="./ImagesWeb/chuleta.png" width="50" height="50"> 
+  </div> <!--Display block hace que sea la unica visible al principio-->
   <!--No juego-->
   <div id="textcontainer">
   <!--Controles-->
     <div id="Controles" class="section">
-      <h2>CÓMO JUGAR</h2>
-      <h3>Navegación</h3>
-      <p>Click izquierdo para navegar por los menús</p>
-      <h3>Minijuegos</h3>
-      <p>A-D para moverse (Minijuegos Programación y Gestión)</p>
-      <p>Barra Espaciadora para saltar (Minijuego Diseño)</p>
-      <h3>RPG</h3>
-      <p>WS/flechas arriba abajo para elegir entre las habilidades</p>
-      <p>AD/flechas derecha izquierda para seleccionar el objetivo si se puede</p>
-      <p>z/enter para confirmar</p>
+      <h2 style="align-items: center;justify-content: center;gap: 20px;display: flex;">CÓMO JUGAR<img src="ImagesWeb/tioMartillo.png" style="height: 2em;"></h2>
+      <img src="./ImagesWeb/controles.png" id="controls">
+      <p>pssst, hay controles secretos por si te atascas o quieres pasártelo rápido. Todos los diálogos y el tutorial se puede saltar con la T y si pulsas en la tienda el 1, el 2 o el 3 consigues puntos de programación, diseño y gestión respectivamente, pa que te compres algo bonito.</p>
+      <p>Ahora bien, si ni con esas te lo pasas pues un poco skill issue de tu parte pero no pasa nada, en el combate, puedes ganar automáticamente con la E y puedes perder con la Q. Pero esto no se lo digas a nadie que así no tiene gracia. Nada, un besi de fresi y disfruta.</p>
     </div>
   <!--Descripcion-->
     <div id="Descripcion" class="section">
-      <h2 class=clase>Un juego hecho por Mini Sushis Studio</h2>
-      <p>En este intrepidante, desternillante y gracioso-ante juego eliges a un profesor de la Facultad de Informatica y lo entrenas en diferentes estadisticas.</p>
-      <p>Tras haberte puesto bien cachas (pero del cerebro), te enfrentarás a diferentes desafíos para ganar el título de profesor con más aura de la facultad</p>
-      <p>¿Serás capaz de llegar a la cima y ganar la fama que tu profesor se merece?</p>
+      <h2>Un juego hecho por Mini Sushis Studio</h2>
+      <p>Se aproxima una Game Jam a la facultad, ComJamón (Saludos LAG), y Pedro Antonio y Marco Pablo, dos claramente nuevos profesores gemelos de la FdI tienen demasiada aura. (no nos responden al mail que les mandamos comicamente tarde)</p>
+      <p>Tu objetivo como profesor de la FdI será entrenar y acumular fama para que todo el mundo quiera estar en tu equipo, demostrando tus habilidades en desafios por turnos en los que tendrás que combatir contra los peores enemigos de un desarrollador</p>
+      <h2>Vale pero a que se juega</h2>
+      <ul>
+      <li><p>SELECCIONA TU PERSONAJE (Pero en el juego no aquí, estos son de exposición) <img src="./ImagesWeb/ToniChibi.png" class="chibi"><img src="./ImagesWeb/PabloChibi.png" class="chibi"><img src="./ImagesWeb/RubenChibi.png" class="chibi"></p></li>
+      <li><p>COMPLETA SESIONES DE ENTRENAMIENTOS (haz minijuegos varios) PARA CONSEGUIR PUNTOS (si no eres una pifia, venga que son fáciles tú puedes)</p></li>
+      <li><p>COMPRA Y MEJORA TUS HABILIDADES Y ESTADÍSTICAS (si no tienes puntos literalmente skill issue)</p></li>
+      <li><p>COMPLETA DESAFÍOS</p></li>
+      </ul>
+      <h2>He perdido</h2>
+      <p>Ya te vale, venga como todos los juegos nuevos actuales, tenemos mecánicas roguelite</p>
+      <p>Elige entre una selección de tres mejoras para tu siguiente run, a la decimoquinta va la vencida :)</p>
     </div>
   <!--Creditos-->
     <div id="Creditos" class="section">
-      <h2>Créditos: </h2>
-      <h3>Equipo de desarrollo:</h3>
-      <p class="creditbox"><img src="./ImagesWeb/Sushis/sara.png" class="sushiicon"></img>Sara Quílez Martínez</p>
-      <p class="creditbox"><img src="./ImagesWeb/Sushis/miguel.png" class="sushiicon"></img>Miguel Calderón Barba</p>
-      <p class="creditbox"><img src="./ImagesWeb/Sushis/lune.png" class="sushiicon"></img>Lune Redondo Vaillo</p>
-      <p class="creditbox"><img src="./ImagesWeb/Sushis/xinying.png" class="sushiicon"></img>Xinying Xu</p>
+      <h2>Equipo de desarrollo:</h2>
+      <div class="creditbox" style="background-color: pink;"><img src="./ImagesWeb/Sushis/sara.png"><p> Sara Quílez Martínez</p></div>
+      <div class="creditbox" style="background-color: rgb(195, 94, 195)"><img src="./ImagesWeb/Sushis/miguel.png"><p> Miguel Calderón Barba</p></div>
+      <div class="creditbox" style="background-color: rgb(215, 255, 155)"><img src="./ImagesWeb/Sushis/lune.png"><p>Lune Redondo Vaillo</p></div>
+      <div class="creditbox" style="background-color: salmon"><img src="./ImagesWeb/Sushis/xinying.png"><p>Xinying Xu</p></div>
     </div>
   <!--Redes-->
     <div id="Redes" class="section">
-      <h2>Siguenos porfa:</h2>
-      <p><a href="https://www.instagram.com/minisushisstudio/" Id="Instagram"><img src="./ImagesWeb/instagram.png" class="socialmedia">Instagram</img></a></p>
-      <p><a href="https://github.com/Riuttasu/PVLIGrupo04"><img src="./ImagesWeb/github.png" class="socialmedia">Enlace obligatorio al repo</img></a></p>
+      <h2>Síguenos porfa:</h2>
+      <div>
+      <a id="InstagramBox" href="https://instagram.com/minisushisstudio">
+        <img src="./ImagesWeb/instagram.png" alt="Instagram" class="socialmedia">
+        <span class="socialmediaText">Instagram</span>
+      </a>
+      </div>
+      <div>
+      <a id="GitHubBox" href="https://github.com/Riuttasu/PVLIGrupo04">
+        <img src="./ImagesWeb/github.png" alt="GitHub" class="socialmedia">
+        <span class="socialmediaText">Enlace obligatorio al repo</span>
+      </a>
+      </div>
     </div>
   </div>
   </main>

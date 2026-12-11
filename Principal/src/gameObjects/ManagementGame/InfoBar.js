@@ -9,7 +9,7 @@ constructor(scene)
  this.nextcolor; 
    this.NextBall = scene.add.sprite(50, 450, 'Ball');
    this.NextBall.setScale(0.15); 
-   this.ScoreText = scene.add.text(50, 10, 'Puntos: 0');
+   this.ScoreText = scene.add.text(800, 80, 'Puntos: 0');
    this.ScoreText.setColor('#000000');
 
    this.add([this.NextBall, this.ScoreText]); 

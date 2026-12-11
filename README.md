@@ -20,5 +20,19 @@ la madre fundadora aprueba este proyecto
 
 ![muñequita](./ImagesWeb/IMG_Readme/MadreFundadora.jpg)
 
+## Enlace
+https://riuttasu.github.io/PVLIGrupo04/
+
+
+## architecture
+Enlace al diagrama (Abrir con draw.io)
+https://drive.google.com/file/d/1GsKTFIr_szQzwjhsyloMM4slEGXHZ5_0/view?usp=sharing
+
+
+A continuación se muestra el diagrama de arquitectura del proyecto:
+
+![Diagrama de arquitectura](./ImagesWeb/IMG_Readme/architecture.png)
+
 ## Redes Sociales
 [Instagram](https://www.instagram.com/minisushisstudio/)
+
