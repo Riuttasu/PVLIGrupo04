@@ -15,6 +15,7 @@ import MenuChooseMiniGame from "./scenes/MenuChooseMiniGame.js";
 import StoreScene from "./scenes/storeScene.js";
 import dialogueScene from "./scenes/dialogueScene.js";
 import defeatScene from "./scenes/defeatScene.js";
+import winScene from "./scenes/winScene.js";
 
 let config = {
     parent: 'Juego',
@@ -29,7 +30,7 @@ let config = {
     backgroundColor: '#ff69b4',
     scene: [Load,MenuScene,ManagementGame,programmingMinigame,minigameEndScene, 
             RPGScene, DesignGame, startMenu, selectCharacter, StoreScene, dialogueScene, defeatScene, MenuChooseMiniGame,
-            pauseScene,optionsScene,credits],
+            pauseScene,optionsScene,credits,winScene],
 
     physics: {
         default: 'arcade', // elegir motor

@@ -121,13 +121,17 @@ export default class Load extends Phaser.Scene{
         this.load.audio('getskill', 'LevelUp.mp3')
         this.load.audio('buttonSound', 'buttonSound.mp3')
 
-
+        // Videos
+        this.load.setPath("../Principal/assets/MP4/");
+        this.load.video('winToni','winToni.mp4');
+        this.load.video('winPablo', 'winPablo.mp4');
+        this.load.video('winRuben', 'winRuben.mp4');
+        // Empieza el load 
         this.load.start(); 
         this.load.on('complete', () => {
-            this.registry.set('playerData', structuredClone(this.cache.json.get('playerData')));
-            this.registry.set('characterData', structuredClone(this.cache.json.get('characterData'))); 
-            this.scene.start('startMenu')}); // Esto mira si la escena termino de cargra preguntar a toni si es asi porque los saque con una busqueda rápida
-
+        this.registry.set('playerData', structuredClone(this.cache.json.get('playerData')));
+        this.registry.set('characterData', structuredClone(this.cache.json.get('characterData'))); 
+        this.scene.start('startMenu')}); // Esto mira si la escena termino de cargra preguntar a toni si es asi porque los saque con una busqueda rápida
     }
 
     update(time,delta)
