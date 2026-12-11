@@ -6,7 +6,7 @@ export default class Load extends Phaser.Scene{
     }
     preload()
     {
-         this.load.setPath("../Principal/assets/IMG/") // Path
+         this.load.setPath("./Principal/assets/IMG/") // Path
         // UI
         this.load.image('mini', 'UI/misushi.png');
       
@@ -48,7 +48,7 @@ export default class Load extends Phaser.Scene{
           //shop
          this.load.image("designPanel",'Shop/desingpanel.png' );
            this.load.image("managementPanel",'Shop/gestpanel.png' );
-             this.load.image("programmingPanel",'Shop/programpanel.png' );
+             this.load.image("programmingPanel",'Shop/Programpanel.png' );
           this.load.image('ToniC', 'Prof/ToniChibi.png');
         this.load.image('PabloC', 'Prof/PabloChibi.png');
         this.load.image('RubenC', 'Prof/RubenChibi.png');
@@ -113,10 +113,10 @@ export default class Load extends Phaser.Scene{
        // Efectos sonidos
         this.load.setPath("./Principal/assets/AUDIO/effect/") // Path
 
-        this.load.audio('effectPablo', 'pablo3.mp3')
-        this.load.audio('effectToni', 'toni3.mp3')
-        this.load.audio('toniattack', 'toni5.mp3')
-        this.load.audio('effectRuben', 'ruben3.mp3')
+        this.load.audio('effectPablo', 'Pablo3.mp3')
+        this.load.audio('effectToni', 'Toni3.mp3')
+        this.load.audio('toniattack', 'Toni5.mp3')
+        this.load.audio('effectRuben', 'Ruben3.mp3')
         this.load.audio('jump', 'jump.mp3')
         this.load.audio('clashing','marble.mp3')
         this.load.audio('getskill', 'LevelUp.mp3')
