@@ -123,7 +123,7 @@ export default class MenuChooseMiniGame extends pausableScene{
         BotonSalir.setInteractive();
 
         let textSalir = 
-        this.add.text(1000, 100, `Continuar`, {
+        this.add.text(1000, 100, `Ir a la tienda`, {
             font: 'bold 18px Arial',        
             color: '#000000'
         }).setOrigin(0.5);

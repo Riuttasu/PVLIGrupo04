@@ -72,7 +72,7 @@ export default class StoreScene extends pausableScene {
 
         this.salir = this.add.rectangle (975, 75, 150, 30,0x00120f).setOrigin(0.5).
         setStrokeStyle(2, 0xffffff);
-        this.salirText = this.add.text(975, 75, "Salir", {
+        this.salirText = this.add.text(975, 75, "Ir al combate", {
             font: 'bold 18px Arial',        
             color: '#ffffff',
         }).setOrigin(0.5);
@@ -384,8 +384,24 @@ export default class StoreScene extends pausableScene {
             this.descriptionMarco.destroy();
         });
         //descripcion 
+        this.type = null;
+        if (skill.type == 'Management'){
+            this.type = 'Gestión';
+        } else if (skill.type == 'Programming') {
+            this.type = 'Programación';
+        } else if (skill.type == 'Design') {
+            this.type = 'Diseño';
+        }
+        this.target = null;
+        if (skill.targetType == 'single'){
+            this.target = 'Uno';
+        } else if (skill.targetType == 'you') {
+            this.target = 'Tú';
+        } else if (skill.targetType == 'all') {
+            this.target = 'Todos';
+        }
         this.descriptionText = this.add.text(550, 300, 
-            `Tipo: ${skill.type}\nObjetivo: ${skill.targetType}\n\n${skill.descriptionshort}\n\n${skill.descriptionlarge}\n\nCoste: ${skill.cost[this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)] + 1 || 0] || "max"}\n`
+            `Tipo: ${this.type}\nObjetivo: ${this.target}\n\n${skill.descriptionshort}\n\n${skill.descriptionlarge}\n\nCoste: ${skill.cost[this.playerData.skillsLevels[this.playerData.playerSkillsID.indexOf(skill.id - 1)] + 1 || 0] || "max"}\n`
             , {
             font: 'bold 14px Arial',        
             color: '#ffffff',
