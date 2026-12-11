@@ -7,7 +7,7 @@ export default class credits extends Phaser.Scene{
     create()
     {
         // Fondo
-        let background = this.add.image(0,0,'creditsBackground');
+        let background = this.add.image(this.scale.width/2,this.scale.height/2,'creditsBackground');
         background.setDisplaySize(this.scale.width,this.scale.height);
         // Creditos en si
         

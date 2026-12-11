@@ -34,6 +34,7 @@ export default class Load extends Phaser.Scene{
         this.load.image('exitButton', 'UI/exitButton.png');
         this.load.image('backButton','UI/backButton.png');
         // Start, opciones y creditos
+        this.load.image('creditsBackground','UI/creditsBackground.png');
         this.load.image('gameLogo','UI/logo.png');
         this.load.image('soundBall','UI/soundBall.png');
         this.load.image('startBackground','UI/startBackground.png');
