@@ -105,7 +105,7 @@ export default class Load extends Phaser.Scene{
         this.load.audio('shopMusic', 'shop.mp3');
         this.load.audio('rpgMusic', 'RPGBattle.mp3');
 
-        this.load.setPath("../ImagesWeb/IMG_Readme/")
+        this.load.setPath("./ImagesWeb/IMG_Readme/")
         this.load.image('ProgramingMinigame', 'Programinggame.png');
         this.load.image('DesignMinigame', 'DesingGame.png');
         this.load.image('ManagementMinigame', 'Managementgame.png');
