@@ -1,16 +1,16 @@
 /*Fuente custom*/
 @font-face {
   font-family: comicFont; 
-  src: url(/Principal/assets/TTF/ChirumiruPapercutFont-lDLe.ttf);
+  src: url(./Principal/assets/TTF/ChirumiruPapercutFont-lDLe.ttf);
 }
 @font-face {
   font-family: pixelFont;
-  src: url(/Principal/assets/TTF/boldspixels.ttf);
+  src: url(./Principal/assets/TTF/boldspixels.ttf);
 }
 /*HTML*/
 /*Fondo del todo*/
 body {
-  background-image: url(/ImagesWeb/webBackground.png);
+  background-image: url(./ImagesWeb/webBackground.png);
   background-repeat:repeat;
   display: flex;
   flex-direction: column;
@@ -91,7 +91,7 @@ p{
 /*Los botones en si*/
 .sectionbutton {
   /*Estilo*/
-  background: url(/ImagesWeb/webButton.png);
+  background: url(./ImagesWeb/webButton.png);
   /*Tamaño*/
   height: 60px;
   width: 250px;

@@ -6,7 +6,7 @@ export default class Load extends Phaser.Scene{
     }
     preload()
     {
-         this.load.setPath("../Principal/assets/IMG/") // Path
+         this.load.setPath("./Principal/assets/IMG/") // Path
         // UI
         this.load.image('mini', 'UI/misushi.png');
       
@@ -20,10 +20,10 @@ export default class Load extends Phaser.Scene{
         this.lod = this.add.image( 550, 310,'mini');
         this.lod.setDisplaySize(400,400);
         // Load Fuente
-        this.load.setPath("../Principal/assets/TTF/") // Path
+        this.load.setPath("./Principal/assets/TTF/") // Path
         this.load.font('paperFont','ChirumiruPapercutFont-lDLe.ttf')
         // Load Imagenes
-        this.load.setPath("../Principal/assets/IMG/") // Path
+        this.load.setPath("./Principal/assets/IMG/") // Path
 
         // UI
         this.load.image('SceneButton', 'UI/buttonscene.png');
@@ -48,7 +48,7 @@ export default class Load extends Phaser.Scene{
           //shop
          this.load.image("designPanel",'Shop/desingpanel.png' );
            this.load.image("managementPanel",'Shop/gestpanel.png' );
-             this.load.image("programmingPanel",'Shop/programpanel.png' );
+             this.load.image("programmingPanel",'Shop/Programpanel.png' );
           this.load.image('ToniC', 'Prof/ToniChibi.png');
         this.load.image('PabloC', 'Prof/PabloChibi.png');
         this.load.image('RubenC', 'Prof/RubenChibi.png');
@@ -90,7 +90,7 @@ export default class Load extends Phaser.Scene{
         this.load.json('chat', 'chat.json'); // Mensajes aleatorios del chat
         this.load.json('dialogues', 'dialogues.json') //Todos los diálogos del juego
         // Cargamos la musica
-        this.load.setPath("../Principal/assets/AUDIO/music/") // Path
+        this.load.setPath("./Principal/assets/AUDIO/music/") // Path
         this.load.audio('mainMenuMusic', 'mainMenu/mainMenu.mp3');
         this.load.audio('musicMenuToni', 'mainMenu/menuToni.mp3');
         this.load.audio('musicMenuPablo', 'mainMenu/menuPablo.mp3');
@@ -105,25 +105,25 @@ export default class Load extends Phaser.Scene{
         this.load.audio('shopMusic', 'shop.mp3');
         this.load.audio('rpgMusic', 'RPGBattle.mp3');
 
-        this.load.setPath("../ImagesWeb/IMG_Readme/")
+        this.load.setPath("./ImagesWeb/IMG_Readme/")
         this.load.image('ProgramingMinigame', 'Programinggame.png');
         this.load.image('DesignMinigame', 'DesingGame.png');
         this.load.image('ManagementMinigame', 'Managementgame.png');
        
        // Efectos sonidos
-        this.load.setPath("../Principal/assets/AUDIO/effect/") // Path
+        this.load.setPath("./Principal/assets/AUDIO/effect/") // Path
 
-        this.load.audio('effectPablo', 'pablo3.mp3')
-        this.load.audio('effectToni', 'toni3.mp3')
-        this.load.audio('toniattack', 'toni5.mp3')
-        this.load.audio('effectRuben', 'ruben3.mp3')
+        this.load.audio('effectPablo', 'Pablo3.mp3')
+        this.load.audio('effectToni', 'Toni3.mp3')
+        this.load.audio('toniattack', 'Toni5.mp3')
+        this.load.audio('effectRuben', 'Ruben3.mp3')
         this.load.audio('jump', 'jump.mp3')
         this.load.audio('clashing','marble.mp3')
         this.load.audio('getskill', 'LevelUp.mp3')
         this.load.audio('buttonSound', 'buttonSound.mp3')
 
         // Videos
-        this.load.setPath("../Principal/assets/MP4/");
+        this.load.setPath("./Principal/assets/MP4/");
         this.load.video('winToni','winToni.mp4');
         this.load.video('winPablo', 'winPablo.mp4');
         this.load.video('winRuben', 'winRuben.mp4');
