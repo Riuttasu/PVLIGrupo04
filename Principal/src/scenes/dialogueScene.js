@@ -104,7 +104,7 @@ export default class dialogueScene extends Phaser.Scene{
     pass(){
         this.panelIndex++;
         //Si se acabaron los dialogos se pasa de escena
-        if(this.panelIndex >= this.dialoguesList.length){this.sound.stopAll(); this.endGame ? this.scene.start('credits') : this.scene.start(this.nextScene, { isWin: false, backgroundScene: undefined}); return;}
+        if(this.panelIndex >= this.dialoguesList.length){this.sound.stopAll(); this.endGame ? this.scene.start('winScene') : this.scene.start(this.nextScene, { isWin: false, backgroundScene: undefined}); return;}
         //Modificar texto
         const currentPanel = this.dialoguesList[this.panelIndex]
         this.panelText.setText(currentPanel.text)
