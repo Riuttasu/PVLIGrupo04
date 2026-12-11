@@ -48,20 +48,4 @@ export default class Player extends Phaser.GameObjects.Container{
     this.angleFlecha = Phaser.Math.Clamp(this.angleFlecha, -180, 0);
     this.arrow.setAngle(this.angleFlecha);
 }
-    init()
-    {
-
-    }
-    preload()
-    {
-
-    }
-    create()
-    {
-    
-    }
-    update()
-    {
-
-    }
 }

@@ -44,6 +44,7 @@ export default class pauseScene extends Phaser.Scene{
         this.scene.stop();
     }
     quit(){
+        this.sound.stopAll();
         this.scene.stop(`${this.backgroundKey}`);this.scene.start('startMenu');
     }
     areyousure(){

@@ -402,7 +402,6 @@ export default class ManagementGame extends pausableScene {
     }
 
     update(time, delta) {
-        console.log(this.limit);
         if (this.end) {
             return;
         }

@@ -39,7 +39,6 @@ export default class MenuChooseMiniGame extends pausableScene{
         else this.playerData.trainings += 4;
     }
     create() {
-        console.log(this.playerData)
         //Musica
         this.sound.stopAll();
         this.sound.play('minigameSelectionMusic', { loop: true });

@@ -786,7 +786,7 @@ export default class RPGScene extends pausableScene {
             this.pushChat("Esto va para largo", "Nerd1y287", "#0958a7");
             this.speechText.setText("Mira mamá, sin manos");
             }; break;
-            default:console.log("QUE ES ESTO?????"); break;
+            default: break;//console.log("QUE ES ESTO?????"); break;
         }
         
         this.turns--;
