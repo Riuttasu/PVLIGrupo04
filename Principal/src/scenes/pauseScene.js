@@ -10,6 +10,8 @@ export default class pauseScene extends Phaser.Scene{
         this.backgroundKey = data.key;
     }
     create(){
+         //Para que no se vea el juego de fondo totalmente
+         let overlay = this.add.rectangle(  this.scale.width / 2,  this.scale.height / 2, this.scale.width, this.scale.height,0x6F2AA7, 0.4);
         this.scene.bringToTop(this.scene.key);
         // Pausa de la escena anterior
         this.scene.pause(`${this.backgroundKey}`);
@@ -33,6 +35,9 @@ export default class pauseScene extends Phaser.Scene{
         {
             this.areyousure();
         });
+       
+
+
     }
     unpause(){
         this.scene.resume(`${this.backgroundKey}`);
