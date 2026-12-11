@@ -78,7 +78,6 @@ export default class Load extends Phaser.Scene{
         this.load.image('BackgroundChoose', 'Dialogue/backgroundChoose.png');
         //ChooseMinigame
         this.load.image('chooseMinigameBackground', 'ChooseMinigame/backgroundLab.png');
-        this.load.image('storeBackground', 'Store/background.png');
         // cargamos los json
         this.load.setPath("./Principal/assets/JSON/");
         this.load.json('skillsData', 'skills.json'); //Compendio de habilidades
