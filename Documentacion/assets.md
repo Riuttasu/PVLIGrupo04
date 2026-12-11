@@ -2,27 +2,21 @@
 
 ### Assets disponibles
 
-Los assets disponibles actualmente son, en su mayoría, placeholders que no llegarán a la versión final del proyecto. A continuación, se explica la función de cada uno:
-
 - **Arrow:** flecha que representa al jugador en el minijuego de gestión
-- **BackgroundBlock:** fondo del minijuego de programación.
 - **Balls:** canicas utilizadas en el minijuego de gestión (Management). https://www.pexels.com/es-es/foto/canicas-9321/
 - **ButtonScene:** botón genérico que utilizamos para las diferentes escenas del juego.
 - **FondoGestion:** fondo del minijuego de gestión (*Management*). https://www.magnific.com/free-photos-vectors/pizarra-png#uuid=f71c8012-5dc0-4a65-8172-37d043dab725
-- **FondoRosa:** fondo rosa con purpurina. // No lo usamos
-- **FondoRosaPalo:** fondo de color rosa palo. // No lo usamos ya
 - **MiniSusi:** logotipo de nuestro equipo, Mini Sushis.
-- **ObjectBlock:** comida que aparece y cae en el minijuego de programación.
 - **Player:** imagen genérica del jugador (en distintas carpetas te puedes encontrar con imágenes de jugador distintos).
-- **PlayerProp:** placeholder del jugador para el minijuego de programación.
 - **obstacles:** obstáculo que aparece en el minijuego de diseño.
+- **Minijuego de programación** Todos los assets hechos por nuestro Studio
 - **Sala de técnicos** en el menú de opciones, sacada de [https://informatica.ucm.es/servicios-fdi](https://informatica.ucm.es/servicios-fdi)
 - **Facultad de Informatica** en el menú inicial, sacada de [https://informatica.ucm.es/bienvenida](https://informatica.ucm.es/bienvenida)
 - **Laboratorio** en el menú de elección de minijuegos sacada de [https://www.ucm.es/gespacios?ope=esp&esp=235](https://www.ucm.es/gespacios?ope=esp&esp=235)
 - **Cafetería** en los diálogos, sacada de [https://informatica.ucm.es/servicios-fdi](https://informatica.ucm.es/servicios-fdi)
 - **Hall** en la escena de elección de personajes, sacada de [https://informatica.ucm.es/infraestructuras](https://informatica.ucm.es/infraestructuras)
 - **Fuente pixel usada en la web** BoldPixels by YukiPixels (@YukiPixels).
-- **Fuente comic usada en la web** [https://www.fontspace.com/chirumiru-papercut-font-f35112](https://www.fontspace.com/chirumiru-papercut-font-f35112)
+- **Fuente comic usada en la web y juego** [https://www.fontspace.com/chirumiru-papercut-font-f35112](https://www.fontspace.com/chirumiru-papercut-font-f35112)
 - Marco Antonio Y Pedro Pablo https://www.pexels.com/es-es/foto/pared-muro-planta-sombra-17879990/ con edición de sara
 - PNG de los profesores tanto su versión chibi como grande -> Sara
 

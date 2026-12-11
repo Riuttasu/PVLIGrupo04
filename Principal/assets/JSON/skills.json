@@ -18,7 +18,7 @@
     "damage": [10, 15, 20, 30],
     "cost": [0, 10, 15, 20],
     "targetType": "single",
-    "descriptionshort": "Inflige daño de diseño a un enemigo activo.",
+    "descriptionshort": "Inflige daño de gestión a un enemigo activo.",
     "descriptionlarge": "Juegas al póker con Ismael y Marco Crespo. Después de compartir ideas y debatir, tu mente se siente más relajada."
   },
   {
